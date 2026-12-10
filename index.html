@@ -92,7 +92,7 @@ body.light-mode {
 /* ========================================================================= */
 /* BAGIAN 2: PENERAPAN FONT PADA JUDUL, SUBJUDUL, & TEKS                     */
 /* ========================================================================= */
-- { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 /* 1. TEKS UTAMA -> Menggunakan "Dreaming Outloud Pro" */
 body, p, td, li, input, select, textarea, .callout, .metric-box .label {
@@ -768,7 +768,7 @@ footer {
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="primary" onclick="runLiveWebScraper()">🕷️ Jalankan Live Scraper (200 Baris)</button>
         <button class="success" onclick="downloadScrapingDataset()">⬇ Unduh Hasil Scraping (.CSV)</button>
-        <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+        <a href="https://colab.research.google.com/drive/11x1jissFWtVefi8pa6wGAUhjFdjnh2go?usp=sharing" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
           <button>📓 Buka Google Colab ↗</button>
         </a>
       </div>
@@ -1102,7 +1102,7 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
       <div>
         <div class="eyebrow">PROFIL TIM & UMPAN BALIK</div>
         <h2>Tentang Kami & <span style="color:var(--accent-hover)">Kontak Pembaca</span></h2>
-        <p>Informasi pembagian tugas pengembang proyek Kelompok 9 serta saluran umpan balik untuk pengembangan laboratorium virtual ke depan.</p>
+        <p>Informasi pembagian tugas pengembang proyek Kelompok 9 serta saluran umpan balik yang terhubung langsung ke email tim (<code>physlabdrp@gmail.com</code>).</p>
       </div>
     </div>
 
@@ -1112,7 +1112,7 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
         <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Program Studi Fisika — Universitas Negeri Jakarta</span>
       </div>
       <div class="content">
-    <div class="team-grid">
+        <div class="team-grid">
           <div class="team-card">
             <span class="team-role">Lead Project &amp; Web Simulation Developer</span>
             <h4 style="font-size:16px;margin-bottom:2px;">Ikbal Hasani</h4>
@@ -1144,7 +1144,6 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
             <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">Mengumpulkan data hasil web scraping, menyusun skrip pengolahan data, mengembangkan fitur interaktif di dalam website, menyusun dokumentasi riwayat prompt Log AI.</p>
           </div>
         </div>
-        </div>
       </div>
     </div>
 
@@ -1152,6 +1151,7 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
       <div class="panel">
         <div class="panel-head">
           <h3>✉️ Formulir Feedback Pembaca</h3>
+          <span style="font-size:11.5px;color:var(--accent-hover);font-family:var(--font-kode);">→ physlabdrp@gmail.com</span>
         </div>
         <form class="content" onsubmit="submitFeedback(event)">
           <div class="field">
@@ -1183,8 +1183,9 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
       <div class="panel">
         <div class="panel-head">
           <h3>💬 Riwayat Feedback Masuk</h3>
+          <button onclick="clearFeedbackHistory()" style="padding:4px 8px;font-size:11.5px;">Bersihkan</button>
         </div>
-        <div class="content" id="feedbackList">
+        <div class="content" id="feedbackList" style="max-height:420px;overflow-y:auto;">
           <p id="emptyFeedbackMsg" style="text-align:center;color:var(--muted);font-size:13px;padding:32px 12px;">Belum ada feedback masuk. Silakan kirim masukan Anda melalui formulir di samping.</p>
         </div>
       </div>
@@ -1243,6 +1244,12 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
               <td><strong>Kustomisasi Tipografi & Mode Gelap/Terang</strong></td>
               <td><code>"Ganti font judul menjadi Britannic Bold, subjudul menjadi Bahnschrift SemiBold SemiConden, dan teks menjadi Dreaming Outloud Pro dengan 2 mode gelap dan terang."</code></td>
               <td>Menerapkan hierarki tipografi kustom pada seluruh elemen judul, subjudul, dan paragraf teks yang mendukung mode gelap serta mode terang.</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><strong>Integrasi Google Colab & Email Feedback</strong></td>
+              <td><code>"Hubungkan tombol Google Colab ke notebook tim dan hubungkan formulir feedback ke kotak riwayat sekaligus terkirim otomatis ke physlabdrp@gmail.com."</code></td>
+              <td>Menautkan tombol Google Colab secara langsung dan mengintegrasikan <code>FormSubmit AJAX</code> + <code>localStorage</code> pada formulir feedback.</td>
             </tr>
           </tbody>
         </table>
@@ -1831,28 +1838,108 @@ function renderDashboardCharts() {
 }
 
 /* ------------------------------------------------------------------------- */
-/* 6D. FORMULIR FEEDBACK & UNDUH LAMPIRAN LOG AI                             */
+/* 6D. FORMULIR FEEDBACK (RIWAYAT + KIRIM KE physlabdrp@gmail.com)           */
 /* ------------------------------------------------------------------------- */
-function submitFeedback(e) {
-  e.preventDefault();
-  playBeep(780, 0.12);
-  const name = document.getElementById('fbName').value.trim();
-  const mod = document.getElementById('fbModule').value;
-  const msg = document.getElementById('fbMessage').value.trim();
+const TARGET_FEEDBACK_EMAIL = 'physlabdrp@gmail.com';
+const FEEDBACK_STORAGE_KEY = 'phylab_feedback_history_v1';
 
+function renderFeedbackCard(entry, prepend = true) {
   const emptyMsg = document.getElementById('emptyFeedbackMsg');
   if (emptyMsg) emptyMsg.remove();
 
   const list = document.getElementById('feedbackList');
+  if (!list) return;
+
   const item = document.createElement('div');
   item.className = 'callout';
-  item.innerHTML = `<strong>${name}</strong> — <em>${mod}</em><br><span style="color:var(--muted);font-size:12.5px;">"${msg}"</span>`;
-  list.prepend(item);
+  item.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+      <strong>${entry.name}</strong>
+      <span style="font-size:11px;color:var(--muted);">${entry.time || ''}</span>
+    </div>
+    <div style="font-size:12px;color:var(--accent-hover);margin-bottom:4px;">Modul: <em>${entry.mod}</em> (${entry.email})</div>
+    <span style="color:var(--muted);font-size:12.5px;">"${entry.msg}"</span>
+  `;
+  if (prepend) list.prepend(item);
+  else list.appendChild(item);
+}
 
+function loadSavedFeedback() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(FEEDBACK_STORAGE_KEY) || '[]');
+    saved.forEach(entry => renderFeedbackCard(entry, false));
+  } catch (e) {}
+}
+
+function clearFeedbackHistory() {
+  localStorage.removeItem(FEEDBACK_STORAGE_KEY);
+  const list = document.getElementById('feedbackList');
+  if (list) {
+    list.innerHTML = '<p id="emptyFeedbackMsg" style="text-align:center;color:var(--muted);font-size:13px;padding:32px 12px;">Belum ada feedback masuk. Silakan kirim masukan Anda melalui formulir di samping.</p>';
+  }
+}
+
+async function submitFeedback(e) {
+  e.preventDefault();
+  playBeep(780, 0.12);
+
+  const name = document.getElementById('fbName').value.trim();
+  const email = document.getElementById('fbEmail').value.trim();
+  const mod = document.getElementById('fbModule').value;
+  const msg = document.getElementById('fbMessage').value.trim();
+  const submitBtn = e.target.querySelector('button[type="submit"]');
   const status = document.getElementById('fbStatus');
-  status.textContent = '✓ Terima kasih! Feedback Anda telah berhasil dicatat.';
+
+  const nowStr = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+  const entry = { name, email, mod, msg, time: nowStr };
+
+  // 1. Langsung masukkan ke kotak Riwayat Feedback & simpan di localStorage
+  renderFeedbackCard(entry, true);
+  try {
+    const existing = JSON.parse(localStorage.getItem(FEEDBACK_STORAGE_KEY) || '[]');
+    existing.unshift(entry);
+    localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(existing.slice(0, 50)));
+  } catch (err) {}
+
+  // 2. Kirim otomatis ke physlabdrp@gmail.com melalui FormSubmit AJAX
+  submitBtn.disabled = true;
+  submitBtn.textContent = '⏳ Mengirim ke Email...';
   status.style.display = 'block';
-  e.target.reset();
+  status.style.color = 'var(--accent-hover)';
+  status.textContent = '⏳ Menyimpan ke riwayat & meneruskan ke physlabdrp@gmail.com...';
+
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${TARGET_FEEDBACK_EMAIL}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        _subject: `[PhyLab Feedback] ${mod} — dari ${name}`,
+        _replyto: email,
+        _template: 'table',
+        Nama_Pengirim: name,
+        Email_Instansi: email,
+        Modul_Dinilai: mod,
+        Pesan_Feedback: msg,
+        Waktu_Kirim: nowStr
+      })
+    });
+
+    if (res.ok) {
+      status.textContent = '✓ Berhasil! Feedback tercatat di Riwayat & terkirim ke physlabdrp@gmail.com.';
+    } else {
+      throw new Error('Gagal merespons server email');
+    }
+  } catch (err) {
+    status.style.color = 'var(--amber)';
+    status.innerHTML = `✓ Tersimpan di Riwayat Feedback. Jika pengiriman otomatis tertahan jaringan/lokal, <a href="mailto:${TARGET_FEEDBACK_EMAIL}?subject=${encodeURIComponent('[PhyLab Feedback] ' + mod + ' - ' + name)}&body=${encodeURIComponent('Nama: ' + name + '\nEmail: ' + email + '\nModul: ' + mod + '\n\nPesan:\n' + msg)}" style="color:var(--accent-hover);text-decoration:underline;">klik di sini untuk kirim langsung via aplikasi email</a>.`;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = '📨 Kirim Feedback';
+    e.target.reset();
+  }
 }
 
 function downloadAILog() {
@@ -1862,6 +1949,7 @@ function downloadAILog() {
 2. Prompt 2: Web Scraping 200 Baris Data Primer BMKG dengan BeautifulSoup & Python.
 3. Prompt 3: Pemisahan Halaman Beranda, Buku Data per Simulasi, & Dashboard Grafik.
 4. Prompt 4: Kustomisasi Font (Britannic Bold, Bahnschrift SemiBold SemiConden, Dreaming Outloud Pro) & Mode Gelap/Terang.
+5. Prompt 5: Integrasi Google Colab & Pengiriman Feedback Otomatis ke physlabdrp@gmail.com.
 `;
   const blob = new Blob([logText], { type: 'text/plain;charset=utf-8;' });
   const a = document.createElement('a');
@@ -2140,8 +2228,8 @@ function initModuleUI() {
       </div>
       <div class="callout">
         Hasil Bacaan:<br>
-1. Skala Utama: <strong id="calMain">18.00 mm</strong><br>
-2. Skala Nonius: <strong id="calVern">0.35 mm</strong><br>
+        1. Skala Utama: <strong id="calMain">18.00 mm</strong><br>
+        2. Skala Nonius: <strong id="calVern">0.35 mm</strong><br>
         Total: <strong style="color:var(--accent-hover);font-size:15px;" id="calTotal">18.35 mm</strong>
       </div>
     `;
@@ -2411,6 +2499,7 @@ function onReset() {
 }
 
 populateScrapedTable();
+loadSavedFeedback();
 initModuleUI();
 renderTable();
 animId = requestAnimationFrame(mainLoop);
