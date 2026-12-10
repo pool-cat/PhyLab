@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PhysLab Interactive — Laboratorium Fisika Virtual</title>
+<title>PhyLab Interactive — Laboratorium Fisika Virtual</title>
 
 <!-- ========================================================================= -->
 <!-- BAGIAN 1: PENGATURAN FONT & PALET WARNA (MODE GELAP & MODE TERANG)        -->
@@ -43,16 +43,16 @@
   --surface: #0f172a;
   --surface-alt: #131c31;
   --viewport-bg: radial-gradient(circle at 50% 35%, #162238 0%, #090e1a 100%);
-  --hero-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(15, 23, 42, 0.96) 55%, rgba(56, 189, 248, 0.10) 100%);
+  --hero-bg: linear-gradient(135deg, rgba(59, 130, 246, 0.16) 0%, rgba(15, 23, 42, 0.96) 55%, rgba(56, 189, 248, 0.12) 100%);
   --line: rgba(148, 163, 184, 0.16);
   --line-strong: rgba(148, 163, 184, 0.3);
   --text: #f1f5f9;
   --muted: #94a3b8;
-  --accent: #10b981;
-  --accent-hover: #34d399;
-  --accent-text-on: #042f2e;
-  --accent-soft: rgba(16, 185, 129, 0.14);
-  --accent-border: rgba(16, 185, 129, 0.35);
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-text-on: #eff6ff;
+  --accent-soft: rgba(59, 130, 246, 0.15);
+  --accent-border: rgba(59, 130, 246, 0.38);
   --indigo: #818cf8;
   --amber: #f59e0b;
   --rose: #fb7185;
@@ -70,16 +70,16 @@ body.light-mode {
   --surface: #ffffff;
   --surface-alt: #faf9f6;
   --viewport-bg: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1f5f9 100%);
-  --hero-bg: linear-gradient(135deg, #ecfdf5 0%, #ffffff 55%, #eff6ff 100%);
+  --hero-bg: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%, #e0f2fe 100%);
   --line: #e2e0d8;
   --line-strong: #cbd5e1;
   --text: #182230;
   --muted: #5a6577;
-  --accent: #059669;
-  --accent-hover: #047857;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
   --accent-text-on: #ffffff;
-  --accent-soft: #ecfdf5;
-  --accent-border: #a7f3d0;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
   --indigo: #3730a3;
   --amber: #d97706;
   --rose: #e11d48;
@@ -92,7 +92,7 @@ body.light-mode {
 /* ========================================================================= */
 /* BAGIAN 2: PENERAPAN FONT PADA JUDUL, SUBJUDUL, & TEKS                     */
 /* ========================================================================= */
-* { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
 
 /* 1. TEKS UTAMA -> Menggunakan "Dreaming Outloud Pro" */
 body, p, td, li, input, select, textarea, .callout, .metric-box .label {
@@ -508,7 +508,7 @@ th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-s
 
 .scraper-log {
   background: var(--code-bg);
-  color: #34d399;
+  color: #60a5fa;
   font-size: 11.5px;
   padding: 10px 12px;
   border-radius: 8px;
@@ -538,7 +538,7 @@ footer {
   <div class="brand" onclick="switchPage('home', document.getElementById('tab-home'))">
     <div class="logo">Φ</div>
     <div>
-      <h1>PhysLab <span style="color:var(--accent-hover)">Interactive</span></h1>
+      <h1>PhyLab <span style="color:var(--accent-hover)">Interactive</span></h1>
       <p>Laboratorium Fisika Virtual & Analisis Data · Universitas Negeri Jakarta</p>
     </div>
   </div>
@@ -569,7 +569,7 @@ footer {
     <div class="hero-banner">
       <div>
         <div class="eyebrow">LABORATORIUM FISIKA VIRTUAL INTERAKTIF · KELOMPOK 9 UNJ</div>
-        <h2>PhysLab Interactive: <span style="color:var(--accent-hover)">Experiencing Real Laboratory Practices </span> Through Digital Physics Simulation</h2>
+        <h2>PhyLab Interactive: <span style="color:var(--accent-hover)">Experiencing Real Laboratory Practices </span> Through Digital Physics Simulation</h2>
         <p>Platform laboratorium fisika virtual berbasis web yang dirancang untuk memvisualisasikan fenomena mekanika, gelombang, listrik, optik, dan termodinamika secara real-time, lengkap dengan pencatatan data otomatis dan pengolahan data primer berbasis Python.</p>
         <div class="hero-actions">
           <button class="primary" onclick="openSimulationModule('pendulum')">🚀 Mulai Praktikum Sekarang</button>
@@ -838,7 +838,7 @@ import numpy as np
 
 # 1. Konfigurasi Target & Header Etis
 url = "https://www.bmkg.go.id/gempabumi/gempabumi-dirasakan.bmkg"
-headers = {"User-Agent": "PhysLab-UNJ-AcademicScraper/1.0 (Pendidikan Fisika)"}
+headers = {"User-Agent": "PhyLab-UNJ-AcademicScraper/1.0 (Pendidikan Fisika)"}
 
 # 2. Mengambil Kode HTML Mentah dengan Jeda Etis (1.5 detik)
 time.sleep(1.5)
@@ -952,7 +952,7 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
     <div class="intro">
       <div>
         <div class="eyebrow">DATA STORYTELLING & ARTIKEL POPULER · KELOMPOK 9</div>
-        <h2>Artikel Website: <span style="color:var(--accent-hover)">PhysLab Interactive</span></h2>
+        <h2>Artikel Website: <span style="color:var(--accent-hover)">PhyLab Interactive</span></h2>
         <p>Kajian teori dan rujukan ilmiah untuk seluruh 8 modul praktikum laboratorium fisika virtual — Kelompok 9 Data Raya Pemrograman.</p>
       </div>
     </div>
@@ -1173,7 +1173,7 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
           </div>
           <div class="field">
             <label style="font-size:13px;font-family:var(--font-subjudul);">Saran, Masukan, atau Laporan Bug</label>
-            <textarea id="fbMessage" placeholder="Tuliskan feedback Anda untuk pengembangan PhysLab..." required></textarea>
+            <textarea id="fbMessage" placeholder="Tuliskan feedback Anda untuk pengembangan PhyLab..." required></textarea>
           </div>
           <button type="submit" class="primary" style="justify-content:center;">📨 Kirim Feedback</button>
           <div id="fbStatus" style="font-size:13px;color:var(--accent-hover);font-weight:600;display:none;"></div>
@@ -1253,7 +1253,7 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
 </main>
 
 <footer>
-  PhysLab Interactive · Kelompok 9 Fisika UNJ · Laboratorium Fisika Virtual & Analisis Data
+  PhyLab Interactive · Kelompok 9 Fisika UNJ · Laboratorium Fisika Virtual & Analisis Data
 </footer>
 
 <!-- ========================================================================= -->
@@ -1602,7 +1602,7 @@ function downloadSelf() {
   const blob = new Blob([html], { type: 'text/html;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'physlab-custom-fonts.html';
+  a.download = 'phylab-custom-fonts.html';
   a.click();
 }
 
@@ -1620,7 +1620,7 @@ function drawEmptyCanvasState(canvas, message) {
   ctx.font = 'bold 14px "Britannic Bold", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(message, canvas.width / 2, canvas.height / 2 - 8);
-  ctx.fillStyle = isLightMode ? '#059669' : '#34d399';
+  ctx.fillStyle = isLightMode ? '#2563eb' : '#60a5fa';
   ctx.font = '12px "Dreaming Outloud Pro", sans-serif';
   ctx.fillText('Buka tab Simulasi lalu klik "＋ Catat ke Buku Data"', canvas.width / 2, canvas.height / 2 + 16);
 }
@@ -1670,7 +1670,7 @@ function renderDashboardCharts() {
   const axisCol  = isLightMode ? '#94a3b8' : '#64748b';
   const textCol  = isLightMode ? '#182230' : '#f1f5f9';
   const mutedCol = isLightMode ? '#5a6577' : '#94a3b8';
-  const lineCol  = isLightMode ? '#059669' : '#10b981';
+  const lineCol  = isLightMode ? '#2563eb' : '#3b82f6';
   const barCol   = isLightMode ? '#4f46e5' : '#6366f1';
 
   const yVals = points.map(p => p.rawY);
@@ -1826,7 +1826,7 @@ function renderDashboardCharts() {
   `;
   document.getElementById('chart2Caption').innerHTML = `
     <strong>Ringkasan Kuantitatif (${meta.label}):</strong><br>
-- <strong>Nilai Terendah:</strong> ${minY} ${meta.unitY} &nbsp;|&nbsp; <strong>Nilai Tertinggi (Batang Hijau):</strong> ${maxY} ${meta.unitY}
+- <strong>Nilai Terendah:</strong> ${minY} ${meta.unitY} &nbsp;|&nbsp; <strong>Nilai Tertinggi (Batang Biru Terang):</strong> ${maxY} ${meta.unitY}
   `;
 }
 
@@ -1856,7 +1856,7 @@ function submitFeedback(e) {
 }
 
 function downloadAILog() {
-  const logText = `LAMPIRAN LOG AI — PROYEK WEBSITE PHYSLAB INTERACTIVE (KELOMPOK 9)
+  const logText = `LAMPIRAN LOG AI — PROYEK WEBSITE PHYLAB INTERACTIVE (KELOMPOK 9)
 ===================================================================
 1. Prompt 1: Perancangan UI & 8 Modul Simulasi Fisika Interaktif.
 2. Prompt 2: Web Scraping 200 Baris Data Primer BMKG dengan BeautifulSoup & Python.
@@ -1866,7 +1866,7 @@ function downloadAILog() {
   const blob = new Blob([logText], { type: 'text/plain;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'Lampiran-Log-AI-PhysLab.txt';
+  a.download = 'Lampiran-Log-AI-PhyLab.txt';
   a.click();
 }
 
@@ -1907,7 +1907,7 @@ function initModuleUI() {
   const cStroke = isLightMode ? '#475569' : '#cbd5e1';
   const cStruct = isLightMode ? '#cbd5e1' : '#334155';
   const cGround = isLightMode ? '#e2e8f0' : '#0f172a';
-  const cAccent = isLightMode ? '#059669' : '#34d399';
+  const cAccent = isLightMode ? '#2563eb' : '#60a5fa';
 
   if (currentMod === 'pendulum') {
     title.innerHTML = '🪀 Bandul Sederhana — Harmonik Sederhana';
@@ -1920,7 +1920,7 @@ function initModuleUI() {
         <path d="M 210 270 A 190 190 0 0 0 490 270" fill="none" stroke="${cStruct}" stroke-dasharray="5 5" stroke-width="1.5"/>
         <line id="pendString" x1="350" y1="70" x2="350" y2="260" stroke="${cStroke}" stroke-width="3"/>
         <circle cx="350" cy="70" r="6" fill="${isLightMode ? '#ffffff' : '#0f172a'}" stroke="#64748b" stroke-width="2.5"/>
-        <circle id="pendBob" cx="350" cy="260" r="20" fill="#10b981" stroke="${cAccent}" stroke-width="2"/>
+        <circle id="pendBob" cx="350" cy="260" r="20" fill="#3b82f6" stroke="${cAccent}" stroke-width="2"/>
         <text x="32" y="42" fill="${cText}" font-size="14" font-weight="700" id="pendAngleHud">θ = 25.0°</text>
         <text x="32" y="64" fill="${cMuted}" font-size="13" font-family="monospace" id="pendTimeHud">t = 0.00 s</text>
         <text x="668" y="42" fill="${cMuted}" font-size="12" text-anchor="end">Periode Teori</text>
@@ -1980,7 +1980,7 @@ function initModuleUI() {
         <line x1="180" y1="205" x2="520" y2="205" stroke="${cAccent}" stroke-dasharray="4 4" stroke-width="1.5"/>
         <text x="530" y="209" fill="${cAccent}" font-size="11.5" font-weight="600">Titik Setimbang</text>
         <path id="springCoil" fill="none" stroke="${cMuted}" stroke-width="3.5" stroke-linejoin="round"/>
-        <rect id="springBlock" x="320" y="205" width="60" height="42" rx="6" fill="#10b981" stroke="${cAccent}" stroke-width="2"/>
+        <rect id="springBlock" x="320" y="205" width="60" height="42" rx="6" fill="#3b82f6" stroke="${cAccent}" stroke-width="2"/>
       </svg>
     `;
     sb.innerHTML = `
@@ -2130,7 +2130,7 @@ function initModuleUI() {
         <g id="caliperJaw" transform="translate(110, 0)">
           <path d="M 80 150 L 80 285 L 110 285 L 110 220 L 170 220 L 170 150 Z" fill="${isLightMode ? '#cbd5e1' : '#475569'}" stroke="#64748b" stroke-width="2"/>
         </g>
-        <rect id="caliperBlock" x="80" y="232" width="110" height="42" fill="rgba(16, 185, 129, 0.25)" stroke="${cAccent}" stroke-width="1.5"/>
+        <rect id="caliperBlock" x="80" y="232" width="110" height="42" fill="rgba(59, 130, 246, 0.25)" stroke="${cAccent}" stroke-width="1.5"/>
       </svg>
     `;
     sb.innerHTML = `
@@ -2240,7 +2240,7 @@ function drawWaveFrame() {
 
   ctx.beginPath();
   ctx.lineWidth = 3;
-  ctx.strokeStyle = isLightMode ? '#059669' : '#34d399';
+  ctx.strokeStyle = isLightMode ? '#2563eb' : '#60a5fa';
   for (let x = 0; x <= cv.width; x += 4) {
     const k = 2 * Math.PI / (wave.v / wave.f);
     const y = 195 + wave.amp * Math.sin(k * x - 2 * Math.PI * wave.f * wave.t);
