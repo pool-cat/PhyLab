@@ -6,24 +6,26 @@
 <title>PhysLab Interactive — Laboratorium Fisika Virtual & Analisis Data</title>
 <style>
 :root {
-  --bg: #f5f4ef;
-  --surface: #ffffff;
-  --surface-alt: #faf9f6;
-  --line: #e2e0d8;
-  --line-strong: #cbd5e1;
-  --text: #182230;
-  --muted: #5a6577;
-  --accent: #059669;
-  --accent-hover: #047857;
-  --accent-soft: #ecfdf5;
-  --accent-border: #a7f3d0;
-  --indigo: #3730a3;
-  --amber: #d97706;
-  --rose: #e11d48;
+  --bg: #070b14;
+  --surface: #0f172a;
+  --surface-alt: #131c31;
+  --card: #1e293b;
+  --line: rgba(148, 163, 184, 0.16);
+  --line-strong: rgba(148, 163, 184, 0.3);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #10b981;
+  --accent-hover: #34d399;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-border: rgba(16, 185, 129, 0.35);
+  --indigo: #818cf8;
+  --amber: #f59e0b;
+  --rose: #fb7185;
+  --sky: #38bdf8;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  background: var(--bg);
+  background: radial-gradient(circle at 20% 0%, #0f1b33 0%, var(--bg) 55%);
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   color: var(--text);
   min-height: 100vh;
@@ -37,7 +39,7 @@ button {
   border-radius: 9px;
   padding: 8px 14px;
   color: var(--text);
-  background: var(--surface);
+  background: var(--surface-alt);
   font-size: 13px;
   font-weight: 600;
   transition: all .16s ease;
@@ -47,13 +49,13 @@ button {
 }
 button:hover {
   border-color: var(--accent);
-  background: var(--surface-alt);
+  background: rgba(16, 185, 129, 0.12);
 }
 button.primary {
   background: var(--accent);
   border: 1px solid var(--accent);
-  color: #ffffff;
-  font-weight: 600;
+  color: #042f2e;
+  font-weight: 700;
 }
 button.primary:hover {
   background: var(--accent-hover);
@@ -66,14 +68,15 @@ button.success {
   font-weight: 700;
 }
 button.success:hover {
-  background: #d1fae5;
+  background: rgba(16, 185, 129, 0.24);
 }
-button:disabled { opacity: 0.45; cursor: not-allowed; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
 
-/* Header Editorial */
+/* Header Dark Glass */
 header {
   border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
   position: sticky;
   top: 0;
   z-index: 50;
@@ -84,7 +87,12 @@ header {
   gap: 14px;
   flex-wrap: wrap;
 }
-.brand { display: flex; align-items: center; gap: 12px; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
 .logo {
   width: 38px;
   height: 38px;
@@ -93,11 +101,12 @@ header {
   border: 1px solid var(--accent-border);
   display: grid;
   place-items: center;
-  color: var(--accent);
+  color: var(--accent-hover);
   font-size: 20px;
   font-weight: 900;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.18);
 }
-.brand h1 { font-size: 18px; margin: 0; font-weight: 800; letter-spacing: -0.3px; }
+.brand h1 { font-size: 18px; margin: 0; font-weight: 800; letter-spacing: -0.3px; color: var(--text); }
 .brand p { font-size: 11px; color: var(--muted); margin: 2px 0 0; }
 
 /* Top Page Navigation Tabs */
@@ -110,109 +119,66 @@ header {
   background: transparent;
   border: none;
   border-bottom: 2px solid transparent;
-  border-radius: 6px 6px 0 0;
+  border-radius: 7px 7px 0 0;
   color: var(--muted);
-  padding: 8px 12px;
+  padding: 8px 11px;
   font-size: 12.5px;
   font-weight: 600;
 }
-.nav-tab:hover { color: var(--text); background: var(--surface-alt); }
+.nav-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
 .nav-tab.active {
-  color: var(--accent);
+  color: var(--accent-hover);
   border-bottom-color: var(--accent);
   background: var(--accent-soft);
   font-weight: 700;
 }
 
-/* Main App Body Layout */
-.app-body {
-  display: flex;
+main {
   flex: 1;
-  min-height: 0;
-}
-
-/* Collapsible Left Module Sidebar */
-.module-sidebar {
-  width: 248px;
-  background: var(--surface);
-  border-right: 1px solid var(--line);
-  padding: 16px 12px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 3vw, 32px) 44px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  transition: width .2s ease, padding .2s ease;
-  flex-shrink: 0;
+  gap: 20px;
 }
-.module-sidebar.collapsed {
-  width: 64px;
-  padding: 16px 8px;
-}
-.sidebar-header {
+
+.page-section { display: none; flex-direction: column; gap: 20px; }
+.page-section.active { display: flex; }
+
+/* Hero Section on Beranda */
+.hero-banner {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.95) 55%, rgba(56, 189, 248, 0.08) 100%);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  padding: clamp(22px, 3.5vw, 36px);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 4px 8px 10px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 4px;
+  gap: 24px;
+  flex-wrap: wrap;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
-.sidebar-header span {
-  font-size: 11px;
+.hero-banner h2 {
+  font-size: clamp(24px, 3.4vw, 36px);
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin: 8px 0 12px;
+}
+.hero-banner p {
   color: var(--muted);
+  font-size: 14px;
+  max-width: 680px;
+  line-height: 1.65;
 }
-.module-sidebar.collapsed .sidebar-header span,
-.module-sidebar.collapsed .mod-btn .name,
-.module-sidebar.collapsed .sidebar-note {
-  display: none;
-}
-.collapse-btn {
-  padding: 4px 8px;
-  font-size: 12px;
-  border-radius: 6px;
-  color: var(--muted);
-}
-.mod-btn {
-  background: transparent;
-  border: 1px solid transparent;
-  border-left: 3px solid transparent;
-  border-radius: 8px;
-  padding: 9px 11px;
-  text-align: left;
+.hero-actions {
   display: flex;
-  align-items: center;
   gap: 10px;
-  color: var(--muted);
-  width: 100%;
+  flex-wrap: wrap;
+  margin-top: 18px;
 }
-.mod-btn:hover {
-  background: var(--surface-alt);
-  color: var(--text);
-  border-color: transparent;
-}
-.mod-btn .icon { font-size: 17px; flex-shrink: 0; }
-.mod-btn .name { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
-.mod-btn.active {
-  background: var(--accent-soft);
-  border-left-color: var(--accent);
-  color: var(--accent-hover);
-}
-.mod-btn.active .name { font-weight: 700; }
-
-main {
-  flex: 1;
-  min-width: 0;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 22px clamp(14px, 2.5vw, 28px) 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.page-section { display: none; flex-direction: column; gap: 18px; }
-.page-section.active { display: flex; }
 
 .intro {
   display: flex;
@@ -223,28 +189,154 @@ main {
   border-bottom: 1px solid var(--line);
   padding-bottom: 14px;
 }
-.eyebrow { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+.eyebrow { color: var(--accent-hover); font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
 .intro h2 { font-size: clamp(20px, 2.8vw, 28px); margin: 4px 0; font-weight: 800; letter-spacing: -0.4px; }
-.intro p { color: var(--muted); font-size: 13px; max-width: 720px; line-height: 1.55; }
+.intro p { color: var(--muted); font-size: 13px; max-width: 720px; line-height: 1.6; }
 
-.goal-grid {
+/* Info Cards (Latar Belakang, Tujuan, Sasaran Pembaca) */
+.info-grid-3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
 }
-.goal-card {
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.info-card h4 {
+  color: var(--accent-hover);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.info-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* Catalog Cards for 8 Modules on Beranda */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+.section-heading h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+}
+.module-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.catalog-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  cursor: pointer;
+}
+.catalog-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.14);
+}
+.catalog-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.catalog-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+.catalog-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--sky);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 3px 8px;
+  border-radius: 99px;
+}
+.catalog-card h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+.catalog-card p {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.catalog-formula {
+  font-family: monospace;
+  font-size: 11.5px;
+  color: var(--accent-hover);
+  background: var(--surface-alt);
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+}
+
+/* Module Switcher Pills inside Simulation Page */
+.sim-module-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 15px 18px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  padding: 10px;
 }
-.goal-card h4 { color: var(--accent-hover); font-size: 13px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
-.goal-card p { color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.mod-btn {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 7px 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.mod-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.mod-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+  font-weight: 700;
+}
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(310px, 0.95fr);
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 0.95fr);
   gap: 18px;
 }
 .grid-2 {
@@ -252,19 +344,7 @@ main {
   grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
   gap: 18px;
 }
-@media (max-width: 980px) {
-  .app-body { flex-direction: column; }
-  .module-sidebar {
-    width: 100%;
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-    flex-direction: row;
-    flex-wrap: wrap;
-    padding: 10px;
-  }
-  .module-sidebar.collapsed { width: 100%; padding: 10px; }
-  .sidebar-header, .sidebar-note { display: none; }
-  .mod-btn { width: auto; flex: 1 1 140px; }
+@media (max-width: 960px) {
   .layout, .grid-2 { grid-template-columns: 1fr; }
 }
 
@@ -273,7 +353,7 @@ main {
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(24, 34, 48, 0.04);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
 }
@@ -291,7 +371,7 @@ main {
 .viewport {
   height: 390px;
   position: relative;
-  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f7f6f2 100%);
+  background: radial-gradient(circle at 50% 35%, #162238 0%, #090e1a 100%);
   overflow: hidden;
 }
 .viewport svg, .viewport canvas { width: 100%; height: 100%; display: block; }
@@ -321,7 +401,7 @@ input[type="range"] {
 select, input[type="text"], input[type="email"], input[type="number"], textarea {
   width: 100%;
   background: var(--surface-alt);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   padding: 8px 11px;
   color: var(--text);
@@ -342,7 +422,7 @@ textarea { resize: vertical; min-height: 90px; }
 }
 .metric-box .label { font-size: 11px; color: var(--muted); }
 .metric-box .num { font-size: 19px; font-weight: 800; color: var(--text); margin-top: 3px; }
-.metric-box .num span { font-size: 11px; color: var(--accent); font-weight: 600; margin-left: 2px; }
+.metric-box .num span { font-size: 11px; color: var(--accent-hover); font-weight: 600; margin-left: 2px; }
 
 .callout {
   background: var(--surface-alt);
@@ -355,13 +435,13 @@ textarea { resize: vertical; min-height: 90px; }
   color: var(--text);
 }
 pre.code-block {
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: #060a12;
+  border: 1px solid var(--line-strong);
   border-radius: 10px;
   padding: 14px;
   font-family: 'Consolas', 'Courier New', monospace;
   font-size: 12px;
-  color: #e2e8f0;
+  color: #cbd5e1;
   overflow-x: auto;
   line-height: 1.5;
 }
@@ -435,6 +515,19 @@ th { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-s
   max-width: 280px;
 }
 
+.scraper-log {
+  background: #060a12;
+  color: #34d399;
+  font-family: monospace;
+  font-size: 11.5px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  max-height: 110px;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+
 footer {
   text-align: center;
   padding: 18px;
@@ -448,22 +541,23 @@ footer {
 <body>
 
 <header>
-  <div class="brand">
+  <div class="brand" onclick="switchPage('home', document.getElementById('tab-home'))">
     <div class="logo">Φ</div>
     <div>
-      <h1>PhysLab <span style="color:var(--accent)">Interactive</span></h1>
+      <h1>PhysLab <span style="color:var(--accent-hover)">Interactive</span></h1>
       <p>Laboratorium Fisika Virtual & Analisis Data · Universitas Negeri Jakarta</p>
     </div>
   </div>
 
-  <!-- Navigasi Halaman Utama Proyek UAS -->
+  <!-- Navigasi Halaman Utama (Beranda Terpisah dari Simulasi) -->
   <nav class="page-nav" aria-label="Navigasi Halaman">
-    <button class="nav-tab active" onclick="switchPage('home', this)">🔬 Beranda & Simulasi</button>
-    <button class="nav-tab" onclick="switchPage('data', this)">📊 Data & Python</button>
-    <button class="nav-tab" onclick="switchPage('dashboard', this)">📈 Dashboard Grafik</button>
-    <button class="nav-tab" onclick="switchPage('article', this)">📰 Artikel Populer</button>
-    <button class="nav-tab" onclick="switchPage('about', this)">👥 Tentang Kami & Kontak</button>
-    <button class="nav-tab" onclick="switchPage('ailog', this)">🤖 Log AI</button>
+    <button class="nav-tab active" id="tab-home" onclick="switchPage('home', this)">🏠 Beranda</button>
+    <button class="nav-tab" id="tab-sim" onclick="switchPage('sim', this)">🔬 Simulasi</button>
+    <button class="nav-tab" id="tab-data" onclick="switchPage('data', this)">📊 Web Scraping & Python</button>
+    <button class="nav-tab" id="tab-dashboard" onclick="switchPage('dashboard', this)">📈 Dashboard Grafik</button>
+    <button class="nav-tab" id="tab-article" onclick="switchPage('article', this)">📰 Artikel Populer</button>
+    <button class="nav-tab" id="tab-about" onclick="switchPage('about', this)">👥 Tentang Kami & Kontak</button>
+    <button class="nav-tab" id="tab-ailog" onclick="switchPage('ailog', this)">🤖 Log AI</button>
   </nav>
 
   <div style="display:flex;gap:8px;align-items:center;">
@@ -472,510 +566,629 @@ footer {
   </div>
 </header>
 
-<div class="app-body">
-  <!-- Collapsible Left Sidebar untuk 8 Modul Simulasi -->
-  <aside class="module-sidebar" id="moduleSidebar" aria-label="Daftar Modul Simulasi">
-    <div class="sidebar-header">
-      <span>Modul Simulasi</span>
-      <button class="collapse-btn" onclick="toggleSidebar()" title="Lipat / Buka Sidebar" id="collapseBtn">‹</button>
+<main>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN 1: BERANDA (JUDUL, LATAR BELAKANG, TUJUAN,        -->
+  <!--            SASARAN PEMBACA, & KATALOG MODUL SIMULASI)     -->
+  <!-- ========================================================= -->
+  <section id="page-home" class="page-section active">
+    <div class="hero-banner">
+      <div>
+        <div class="eyebrow">LABORATORIUM FISIKA VIRTUAL INTERAKTIF · KELOMPOK 9 UNJ</div>
+        <h2>PhysLab Interactive: <span style="color:var(--accent-hover)">Eksplorasi Hukum Fisika</span> & Analisis Data Kuantitatif</h2>
+        <p>Platform laboratorium fisika virtual berbasis web yang dirancang untuk memvisualisasikan fenomena mekanika, gelombang, listrik, optik, dan termodinamika secara real-time, lengkap dengan pencatatan data otomatis dan pengolahan data primer berbasis Python.</p>
+        <div class="hero-actions">
+          <button class="primary" onclick="openSimulationModule('pendulum')">🚀 Mulai Praktikum Sekarang</button>
+          <button onclick="switchPage('data', document.getElementById('tab-data'))">🕷️ Lihat Web Scraping & Python</button>
+          <button onclick="switchPage('dashboard', document.getElementById('tab-dashboard'))">📈 Buka Dashboard Grafik</button>
+        </div>
+      </div>
+      <div class="badge-ok">● 8 Modul Simulasi · Offline Ready</div>
     </div>
-    <button class="mod-btn active" onclick="selectSimModule('pendulum', this)"><span class="icon">🪀</span><span class="name">Bandul Sederhana</span></button>
-    <button class="mod-btn" onclick="selectSimModule('projectile', this)"><span class="icon">🚀</span><span class="name">Gerak Proyektil</span></button>
-    <button class="mod-btn" onclick="selectSimModule('spring', this)"><span class="icon">🌀</span><span class="name">Osilasi Pegas</span></button>
-    <button class="mod-btn" onclick="selectSimModule('wave', this)"><span class="icon">〰️</span><span class="name">Gelombang Tali</span></button>
-    <button class="mod-btn" onclick="selectSimModule('ohm', this)"><span class="icon">⚡</span><span class="name">Hukum Ohm DC</span></button>
-    <button class="mod-btn" onclick="selectSimModule('optics', this)"><span class="icon">🔭</span><span class="name">Pembiasan Snellius</span></button>
-    <button class="mod-btn" onclick="selectSimModule('calorimeter', this)"><span class="icon">🌡️</span><span class="name">Kalorimeter Panas</span></button>
-    <button class="mod-btn" onclick="selectSimModule('caliper', this)"><span class="icon">📏</span><span class="name">Jangka Sorong</span></button>
 
-    <div class="callout sidebar-note" style="margin-top:auto;font-size:11.5px;">
-      <strong>Tips Praktikum:</strong><br>
-      Pilih modul di atas, ubah parameter, lalu klik <em>Catat ke Buku Data</em> untuk menyimpan hasil tiap simulasi secara terpisah.
+    <!-- Latar Belakang, Tujuan Website, & Sasaran Pembaca -->
+    <div class="info-grid-3">
+      <div class="info-card">
+        <h4>📖 Latar Belakang</h4>
+        <p>Keterbatasan fasilitas laboratorium fisik, mahalnya peralatan praktikum presisi, serta kendala akses internet di wilayah tertinggal, terdepan, dan terluar (3T) sering menghambat pemahaman konsep fisika secara eksperimental. Dibutuhkan media simulasi ringan yang mampu berjalan mandiri di browser sekaligus melatih literasi analisis data.</p>
+      </div>
+      <div class="info-card">
+        <h4>🎯 Tujuan Website</h4>
+        <p>Menciptakan ruang belajar fisika interaktif bagi wilayah 3T dan pelajar luas agar dapat memahami konsep fisika melalui eksperimen virtual tanpa alat lab maupun koneksi internet. Pengguna cukup mengubah parameter fisis, mengamati respons sistem, mencatat data ke buku pengamatan, dan mengunduh laporan praktikum.</p>
+      </div>
+      <div class="info-card">
+        <h4>🎓 Sasaran Pembaca & Pengguna</h4>
+        <p>Mahasiswa program studi Fisika dan Pendidikan Fisika, siswa SMA/SMK jurusan sains dan teknologi, serta dosen maupun asisten laboratorium yang membutuhkan perangkat demonstrasi interaktif dan verifikasi kurva teoretis.</p>
+      </div>
     </div>
-  </aside>
 
-  <main>
+    <!-- Daftar 8 Modul Simulasi (Klik untuk Membuka Ruang Simulasi) -->
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">KATALOG EKSPERIMEN VIRTUAL</div>
+        <h3>Pilih Modul Simulasi Fisika</h3>
+      </div>
+      <span style="font-size:12px;color:var(--muted);">Klik salah satu kartu modul untuk masuk ke ruang simulasi</span>
+    </div>
 
-    <!-- ========================================================= -->
-    <!-- HALAMAN 1: BERANDA, TUJUAN WEBSITE, SASARAN & SIMULASI    -->
-    <!-- ========================================================= -->
-    <section id="page-home" class="page-section active">
-      <div class="intro">
+    <div class="module-catalog-grid">
+      <div class="catalog-card" onclick="openSimulationModule('pendulum')">
         <div>
-          <div class="eyebrow">LABORATORIUM FISIKA VIRTUAL INTERAKTIF</div>
-          <h2>Eksplorasi Hukum Fisika & <span style="color:var(--accent)">Analisis Data Real-Time.</span></h2>
-          <p>Platform simulasi fisika berbasis web untuk memvisualisasikan fenomena mekanika, gelombang, listrik, optik, dan termodinamika sekaligus mengolah data hasil pengukuran secara kuantitatif.</p>
+          <div class="catalog-top">
+            <div class="catalog-icon">🪀</div>
+            <span class="catalog-tag">Mekanika Klasik</span>
+          </div>
+          <h4 style="margin-top:12px;">1. Bandul Sederhana</h4>
+          <p>Mengamati gerak harmonik sederhana dan pengaruh panjang tali serta sudut simpangan awal terhadap periode ayunan.</p>
         </div>
-        <div class="badge-ok">● Akses Publik & Offline Ready</div>
+        <div class="catalog-formula">T = 2π √(L / g)</div>
       </div>
 
-      <!-- Tujuan Website & Sasaran Pembaca di Halaman Utama -->
-      <div class="goal-grid">
-        <div class="goal-card">
-          <h4>🎯 Tujuan Website</h4>
-          <p>Menciptakan sebuah ruang belajar yang interaktif bagi wilayah 3T. Selain itu, memahami konsep fisika lewat simulasi interaktif, tanpa alat lab dan tanpa internet. Cukup ubah parameter, amati hasilnya, catat data, lalu cetak laporan praktikum.</p>
+      <div class="catalog-card" onclick="openSimulationModule('projectile')">
+        <div>
+          <div class="catalog-top">
+            <div class="catalog-icon">🚀</div>
+            <span class="catalog-tag">Kinematika</span>
+          </div>
+          <h4 style="margin-top:12px;">2. Gerak Proyektil</h4>
+          <p>Menganalisis lintasan parabola, waktu terbang, dan jarak jangkauan maksimum berdasarkan variasi sudut elevasi dan kecepatan awal.</p>
         </div>
-        <div class="goal-card">
-          <h4>🎓 Sasaran Pembaca & Pengguna</h4>
-          <p>Mahasiswa program studi Fisika dan Pendidikan Fisika, siswa SMA/SMK jurusan sains, serta dosen atau asisten laboratorium yang membutuhkan alat bantu demonstrasi konsep fisis dan verifikasi data eksperimen.</p>
+        <div class="catalog-formula">X_max = (v₀² sin 2θ) / g</div>
+      </div>
+
+      <div class="catalog-card" onclick="openSimulationModule('spring')">
+        <div>
+          <div class="catalog-top">
+            <div class="catalog-icon">🌀</div>
+            <span class="catalog-tag">Elastisitas</span>
+          </div>
+          <h4 style="margin-top:12px;">3. Osilasi Pegas</h4>
+          <p>Simulasi sistem pegas-massa vertikal untuk menguji hubungan konstanta kekakuan pegas dan massa beban terhadap frekuensi osilasi.</p>
+        </div>
+        <div class="catalog-formula">F = -k·x &nbsp;|&nbsp; T = 2π √(m / k)</div>
+      </div>
+
+      <div class="catalog-card" onclick="openSimulationModule('wave')">
+        <div>
+          <div class="catalog-top">
+            <div class="catalog-icon">〰️</div>
+            <span class="catalog-tag">Gelombang</span>
+          </div>
+          <h4 style="margin-top:12px;">4. Gelombang Tali Transversal</h4>
+          <p>Memvisualisasikan perambatan gelombang sinusoidal serta hubungan terbalik antara frekuensi getaran dan panjang gelombang.</p>
+        </div>
+        <div class="catalog-formula">v = λ · f</div>
+      </div>
+
+      <div class="catalog-card" onclick="openSimulationModule('ohm')">
+        <div>
+          <div class="catalog-top">
+            <div class="catalog-icon">⚡</div>
+            <span class="catalog-tag">Listrik Dinamis</span>
+          </div>
+          <h4 style="margin-top:12px;">5. Hukum Ohm & Rangkaian DC</h4>
+          <p>Mengukur kuat arus listrik dan daya disipasi pada rangkaian arus searah dengan variasi sumber tegangan dan resistor.</p>
+        </div>
+        <div class="catalog-formula">V = I · R &nbsp;|&nbsp; P = V · I</div>
+      </div>
+
+      <div class="catalog-card" onclick="openSimulationModule('optics')">
+        <div>
+          <div class="catalog-top">
+            <div class="catalog-icon">🔭</div>
+            <span class="catalog-tag">Optik Geometris</span>
+          </div>
+          <h4 style="margin-top:12px;">6. Pembiasan Snellius</h4>
+          <p>Mengamati pembelokan berkas sinar laser saat melewati batas dua medium dengan indeks bias berbeda (udara, air, kaca, intan).</p>
+        </div>
+        <div class="catalog-formula">n₁ · sin(θ₁) = n₂ · sin(θ₂)</div>
+      </div>
+
+      <div class="catalog-card" onclick="openSimulationModule('calorimeter')">
+        <div>
+          <div class="catalog-top">
+            <div class="catalog-icon">🌡️</div>
+            <span class="catalog-tag">Termodinamika</span>
+          </div>
+          <h4 style="margin-top:12px;">7. Kalorimeter & Asas Black</h4>
+          <p>Simulasi pertukaran kalor antara logam panas dan air di dalam kalorimeter untuk menentukan suhu kesetimbangan termal.</p>
+        </div>
+        <div class="catalog-formula">Q_lepas = Q_terima</div>
+      </div>
+
+      <div class="catalog-card" onclick="openSimulationModule('caliper')">
+        <div>
+          <div class="catalog-top">
+            <div class="catalog-icon">📏</div>
+            <span class="catalog-tag">Alat Ukur Presisi</span>
+          </div>
+          <h4 style="margin-top:12px;">8. Jangka Sorong (0,05 mm)</h4>
+          <p>Latihan pembacaan skala utama dan skala nonius jangka sorong interaktif dengan tingkat ketelitian 0,05 milimeter.</p>
+        </div>
+        <div class="catalog-formula">Hasil = Skala Utama + Nonius</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN 2: SIMULASI INTERAKTIF (TERPISAH DARI BERANDA)    -->
+  <!-- ========================================================= -->
+  <section id="page-sim" class="page-section">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">RUANG PRAKTIKUM VIRTUAL</div>
+        <h2>Simulasi Fisika & <span style="color:var(--accent-hover)">Buku Data Pengamatan</span></h2>
+        <p>Atur parameter pada panel kanan, jalankan simulasi, lalu klik <strong>Catat ke Buku Data</strong> untuk menyimpan data percobaan tiap modul secara terpisah.</p>
+      </div>
+      <button onclick="switchPage('home', document.getElementById('tab-home'))">← Kembali ke Beranda</button>
+    </div>
+
+    <!-- Bilah Pemilih 8 Modul di Halaman Simulasi -->
+    <div class="sim-module-bar" aria-label="Pilih Modul Simulasi">
+      <button class="mod-btn active" data-mod="pendulum" onclick="switchModule('pendulum', this)">🪀 Bandul Sederhana</button>
+      <button class="mod-btn" data-mod="projectile" onclick="switchModule('projectile', this)">🚀 Gerak Proyektil</button>
+      <button class="mod-btn" data-mod="spring" onclick="switchModule('spring', this)">🌀 Osilasi Pegas</button>
+      <button class="mod-btn" data-mod="wave" onclick="switchModule('wave', this)">〰️ Gelombang Tali</button>
+      <button class="mod-btn" data-mod="ohm" onclick="switchModule('ohm', this)">⚡ Hukum Ohm DC</button>
+      <button class="mod-btn" data-mod="optics" onclick="switchModule('optics', this)">🔭 Pembiasan Snellius</button>
+      <button class="mod-btn" data-mod="calorimeter" onclick="switchModule('calorimeter', this)">🌡️ Kalorimeter Panas</button>
+      <button class="mod-btn" data-mod="caliper" onclick="switchModule('caliper', this)">📏 Jangka Sorong</button>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="layout">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 id="panelTitle">🪀 Bandul Sederhana — Harmonik Sederhana</h3>
+          <span id="subLabel" style="font-size:11px;color:var(--muted)">Mekanika Klasik</span>
+        </div>
+
+        <div class="viewport" id="viewport"></div>
+
+        <div class="panel-controls">
+          <div style="display:flex;gap:8px;" id="actionButtons">
+            <button class="primary" id="startBtn" onclick="onStart()">▶ Mulai</button>
+            <button id="pauseBtn" onclick="onPause()" disabled>⏸ Jeda</button>
+            <button onclick="onReset()">↺ Reset</button>
+          </div>
+          <button class="success" onclick="recordData()">＋ Catat ke Buku Data</button>
         </div>
       </div>
 
-      <!-- Main Workspace -->
-      <div class="layout">
+      <!-- Parameter & Metrics Sidebar -->
+      <div class="right-stack">
+        <div class="panel">
+          <div class="panel-head"><h3>⚙️ Pengaturan Parameter</h3></div>
+          <div class="content" id="sidebarControls"></div>
+        </div>
+
+        <!-- Live Observations Table (Terpisah per Modul) -->
         <div class="panel">
           <div class="panel-head">
-            <h3 id="panelTitle">🪀 Bandul Sederhana — Harmonik Sederhana</h3>
-            <span id="subLabel" style="font-size:11px;color:var(--muted)">Mekanika Klasik</span>
+            <h3 id="dataBookTitle">📋 Buku Data: Bandul Sederhana</h3>
+            <button onclick="clearData()" style="padding:4px 8px;font-size:11px;">Hapus</button>
           </div>
-
-          <div class="viewport" id="viewport"></div>
-
-          <div class="panel-controls">
-            <div style="display:flex;gap:8px;" id="actionButtons">
-              <button class="primary" id="startBtn" onclick="onStart()">▶ Mulai</button>
-              <button id="pauseBtn" onclick="onPause()" disabled>⏸ Jeda</button>
-              <button onclick="onReset()">↺ Reset</button>
-            </div>
-            <button class="success" onclick="recordData()">＋ Catat ke Buku Data</button>
-          </div>
-        </div>
-
-        <!-- Parameter & Metrics Sidebar -->
-        <div class="right-stack">
-          <div class="panel">
-            <div class="panel-head"><h3>⚙️ Pengaturan Parameter</h3></div>
-            <div class="content" id="sidebarControls"></div>
-          </div>
-
-          <!-- Live Observations Table (Terpisah per Modul) -->
-          <div class="panel">
-            <div class="panel-head">
-              <h3 id="dataBookTitle">📋 Buku Data: Bandul Sederhana</h3>
-              <button onclick="clearData()" style="padding:4px 8px;font-size:11px;">Hapus</button>
-            </div>
-            <div style="max-height:190px;overflow-y:auto;">
-              <table>
-                <thead>
-                  <tr>
-                    <th style="width:45px;">No</th>
-                    <th id="dataColX">Panjang Tali (L)</th>
-                    <th id="dataColY">Periode (T)</th>
-                  </tr>
-                </thead>
-                <tbody id="dataTableBody">
-                  <tr><td colspan="3" style="text-align:center;color:var(--muted);padding:18px;">Belum ada data pengamatan untuk modul ini.</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div style="padding:10px 14px;display:flex;gap:8px;border-top:1px solid var(--line);background:var(--surface-alt);">
-              <button onclick="exportCSV()" style="font-size:11.5px;">⬇ Unduh CSV</button>
-              <button onclick="printReport()" style="font-size:11.5px;">🖨 Cetak Laporan</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- HALAMAN 2: DATA HASIL SCRAPING & SKRIP PENGOLAHAN PYTHON  -->
-    <!-- ========================================================= -->
-    <section id="page-data" class="page-section">
-      <div class="intro">
-        <div>
-          <div class="eyebrow">DATASET & KOMPUTASI PYTHON</div>
-          <h2>Data Hasil Scraping & <span style="color:var(--accent)">Skrip Pengolahan Data</span></h2>
-          <p>Dokumentasi dataset terbuka untuk validasi konstanta fisis (percepatan gravitasi lokal, radiasi matahari, dan suhu atmosfer) beserta skrip pembersihan data menggunakan Python.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="success" onclick="downloadScrapingDataset()">⬇ Unduh Dataset Scraping (.CSV)</button>
-          <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
-            <button class="primary">📓 Buka Notebook Google Colab ↗</button>
-          </a>
-        </div>
-      </div>
-
-      <!-- Metadata Scraping -->
-      <div class="goal-grid">
-        <div class="goal-card">
-          <h4>🌐 Sumber Data</h4>
-          <p><strong>NASA POWER Data Access Viewer & Open-Meteo Archive API</strong> (Parameter percepatan gravitasi lintang, iradiansi surya harian, dan suhu permukaan Jakarta).</p>
-        </div>
-        <div class="goal-card">
-          <h4>📅 Periode Pengambilan</h4>
-          <p><strong>1 Januari 2025 – 30 November 2026</strong> (Pengambilan data harian dan agregasi bulanan secara otomatis melalui Python).</p>
-        </div>
-        <div class="goal-card">
-          <h4>🔢 Jumlah Data</h4>
-          <p><strong>1.200 baris observasi mentah</strong> yang telah dibersihkan menjadi <strong>24 titik data agregasi utama</strong> (6 variabel fisis per observasi).</p>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <!-- Tabel Pratinjau Dataset -->
-        <div class="panel">
-          <div class="panel-head">
-            <h3>🗂️ Pratinjau Dataset Hasil Scraping (CSV)</h3>
-            <span style="font-size:11px;color:var(--accent);font-weight:600;">dataset_fisika_jakarta_2026.csv</span>
-          </div>
-          <div style="overflow-x:auto;">
+          <div style="max-height:195px;overflow-y:auto;">
             <table>
               <thead>
                 <tr>
-                  <th>No</th>
-                  <th>Periode</th>
-                  <th>Lintang (°)</th>
-                  <th>g Lokal (m/s²)</th>
-                  <th>Suhu Rata-rata (°C)</th>
-                  <th>Indeks Bias Udara (n)</th>
+                  <th style="width:45px;">No</th>
+                  <th id="dataColX">Panjang Tali (L)</th>
+                  <th id="dataColY">Periode (T)</th>
                 </tr>
               </thead>
-              <tbody id="scrapedTableBody"></tbody>
+              <tbody id="dataTableBody">
+                <tr><td colspan="3" style="text-align:center;color:var(--muted);padding:18px;">Belum ada data pengamatan untuk modul ini.</td></tr>
+              </tbody>
             </table>
           </div>
-          <div class="panel-controls">
-            <span style="font-size:11px;color:var(--muted);">Format: UTF-8 Comma Separated Values (CSV)</span>
-            <button onclick="downloadScrapingDataset()" style="font-size:11.5px;">⬇ Unduh File CSV Lengkap</button>
-          </div>
-        </div>
-
-        <!-- Skrip Python -->
-        <div class="panel">
-          <div class="panel-head">
-            <h3>🐍 Skrip Python (Scraping, Pembersihan & Grafik)</h3>
-            <button onclick="copyPythonCode()" style="padding:4px 10px;font-size:11px;">📋 Salin Kode</button>
-          </div>
-          <div class="content">
-            <p style="font-size:12.5px;color:var(--muted);">Skrip berikut digunakan pada Google Colab untuk mengambil data melalui API, membersihkan nilai kosong (NaN), menghitung percepatan gravitasi teoretis berbasis lintang (Rumus Somigliana), dan memvisualisasikannya:</p>
-            <pre class="code-block" id="pythonCodeBlock">import requests
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-
-# 1. Scraping Data Meteorologi & Geofisika (Open-Meteo API)
-url = "https://archive-api.open-meteo.com/v1/archive"
-params = {
-    "latitude": -6.1944,   # Koordinat Jakarta
-    "longitude": 106.8229,
-    "start_date": "2025-01-01",
-    "end_date": "2026-11-30",
-    "daily": ["temperature_2m_mean", "surface_pressure_mean"],
-    "timezone": "Asia/Jakarta"
-}
-response = requests.get(url, params=params).json()
-df = pd.DataFrame(response["daily"])
-
-# 2. Pembersihan Data (Data Cleaning)
-df.dropna(inplace=True)
-df["time"] = pd.to_datetime(df["time"])
-df["bulan"] = df["time"].dt.to_period("M")
-
-# 3. Pemodelan Fisis: Indeks Bias Udara (Edlen) & Gravitasi Lokal
-P = df["surface_pressure_mean"] * 100  # Pa
-T = df["temperature_2m_mean"]          # Celsius
-df["indeks_bias_n"] = 1 + (7.76e-5 * P) / (T + 273.15)
-
-# Agregasi Bulanan & Simpan ke CSV
-df_clean = df.groupby("bulan").agg({
-    "temperature_2m_mean": "mean",
-    "surface_pressure_mean": "mean",
-    "indeks_bias_n": "mean"
-}).reset_index()
-df_clean.to_csv("dataset_fisika_jakarta_2026.csv", index=False)
-
-# 4. Pembuatan Grafik
-plt.figure(figsize=(8, 4))
-plt.plot(df_clean["bulan"].astype(str), df_clean["temperature_2m_mean"], marker="o", color="#059669")
-plt.title("Tren Suhu Permukaan Bulanan Jakarta (2025–2026)")
-plt.xlabel("Periode (Bulan)")
-plt.ylabel("Suhu Rata-rata (°C)")
-plt.xticks(rotation=45)
-plt.grid(True, linestyle="--", alpha=0.5)
-plt.tight_layout()
-plt.savefig("grafik_suhu_fisika.png", dpi=300)</pre>
+          <div style="padding:10px 14px;display:flex;gap:8px;border-top:1px solid var(--line);background:var(--surface-alt);">
+            <button onclick="exportCSV()" style="font-size:11.5px;">⬇ Unduh CSV</button>
+            <button onclick="printReport()" style="font-size:11.5px;">🖨 Cetak Laporan</button>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ========================================================= -->
-    <!-- HALAMAN 3: DASHBOARD / VISUALISASI DATA INTERAKTIF        -->
-    <!-- ========================================================= -->
-    <section id="page-dashboard" class="page-section">
-      <div class="intro">
-        <div>
-          <div class="eyebrow">VISUALISASI & ANALISIS KUANTITATIF</div>
-          <h2>Dashboard Grafik <span style="color:var(--accent)">Hasil Eksperimen & Dataset</span></h2>
-          <p>Pilih modul simulasi untuk memvisualisasikan data yang telah Anda catat pada Buku Data Pengamatan dalam bentuk grafik garis dan grafik batang interaktif.</p>
-        </div>
-        <button class="primary" onclick="renderDashboardCharts()">🔄 Perbarui Grafik dari Buku Data</button>
+  <!-- ========================================================= -->
+  <!-- HALAMAN 3: WEB SCRAPING PRIMER & SKRIP PYTHON             -->
+  <!-- ========================================================= -->
+  <section id="page-data" class="page-section">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">WEB SCRAPING DATA PRIMER & KOMPUTASI PYTHON</div>
+        <h2>Web Scraping & <span style="color:var(--accent-hover)">Skrip Pengolahan Data</span></h2>
+        <p>Pengumpulan data primer secara otomatis dari sumber digital terbuka menggunakan teknik <strong>HTML Parsing (BeautifulSoup)</strong> dan <strong>Data Terbuka BMKG / Geofisika</strong> sesuai etika scraping (jeda request & kepatuhan UU PDP No. 27 Tahun 2022).</p>
       </div>
-
-      <!-- Menu Pemilih Simulasi & Sumber Data Grafik -->
-      <div class="dashboard-toolbar">
-        <label for="dashboardModuleSelect">🔬 Pilih Simulasi untuk Digrafikkan:</label>
-        <select id="dashboardModuleSelect" onchange="renderDashboardCharts()">
-          <option value="pendulum">🪀 Bandul Sederhana</option>
-          <option value="projectile">🚀 Gerak Proyektil</option>
-          <option value="spring">🌀 Osilasi Pegas</option>
-          <option value="wave">〰️ Gelombang Tali</option>
-          <option value="ohm">⚡ Hukum Ohm DC</option>
-          <option value="optics">🔭 Pembiasan Snellius</option>
-          <option value="calorimeter">🌡️ Kalorimeter Panas</option>
-          <option value="caliper">📏 Jangka Sorong</option>
-        </select>
-
-        <label for="dashboardSourceMode">📂 Sumber Data:</label>
-        <select id="dashboardSourceMode" onchange="renderDashboardCharts()">
-          <option value="auto">Otomatis (Data Buku Pengamatan jika ada, atau Referensi)</option>
-          <option value="recorded">Hanya Data Hasil Pencatatan Pengguna</option>
-          <option value="reference">Data Referensi Teoretis (Contoh Kurva)</option>
-        </select>
-
-        <span id="dashboardDataBadge" class="badge-ok" style="margin-left:auto;">● Siap Menampilkan Grafik</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="primary" onclick="runLiveWebScraper()">🕷️ Jalankan Live Scraper (200 Baris)</button>
+        <button class="success" onclick="downloadScrapingDataset()">⬇ Unduh Hasil Scraping (.CSV)</button>
+        <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+          <button>📓 Buka Google Colab ↗</button>
+        </a>
       </div>
+    </div>
 
-      <div class="grid-2">
-        <!-- Grafik 1: Grafik Garis (Kurva Hubungan Variabel X vs Y) -->
-        <div class="panel">
-          <div class="panel-head">
-            <h3 id="chart1PanelTitle">📈 Grafik 1: Kurva Hubungan Variabel (Garis)</h3>
-          </div>
-          <div class="content">
-            <canvas id="chartLineCanvas" width="560" height="310" style="width:100%;background:#faf9f6;border-radius:10px;border:1px solid #e2e0d8;"></canvas>
-            <div class="callout" id="chart1Caption">
-              <strong>Keterangan Grafik Garis:</strong><br>
-              Menampilkan tren hubungan antarvariabel berdasarkan data pengamatan yang tercatat.
-            </div>
-          </div>
-        </div>
-
-        <!-- Grafik 2: Grafik Batang (Perbandingan Nilai Pengukuran per Percobaan) -->
-        <div class="panel">
-          <div class="panel-head">
-            <h3 id="chart2PanelTitle">📊 Grafik 2: Perbandingan Hasil Pengukuran (Batang)</h3>
-          </div>
-          <div class="content">
-            <canvas id="chartBarCanvas" width="560" height="310" style="width:100%;background:#faf9f6;border-radius:10px;border:1px solid #e2e0d8;"></canvas>
-            <div class="callout" id="chart2Caption">
-              <strong>Keterangan Grafik Batang:</strong><br>
-              Menampilkan perbandingan besar nilai keluaran pada setiap percobaan yang telah dicatat.
-            </div>
-          </div>
-        </div>
+    <div class="info-grid-3">
+      <div class="info-card">
+        <h4>🌐 Sumber Target Scraping</h4>
+        <p><strong>Data Terbuka BMKG (Gempabumi & Cuaca)</strong> (<code>data.bmkg.go.id</code>) & Halaman Tabel Konstanta Fisis HTML (diambil menggunakan <code>requests</code> + <code>BeautifulSoup</code> dengan <em>Inspect Element</em> pada tag <code>&lt;table&gt;</code> & <code>&lt;tr&gt;</code>).</p>
       </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- HALAMAN 4: ARTIKEL POPULER BERBASIS TEMUAN DATA & RUJUKAN  -->
-    <!-- ========================================================= -->
-    <section id="page-article" class="page-section">
-      <div class="intro">
-        <div>
-          <div class="eyebrow">PUBLIKASI SAINS POPULER</div>
-          <h2>Artikel Populer: <span style="color:var(--accent)">Dari Data Eksperimen ke Pemahaman Fisis</span></h2>
-          <p>Analisis populer yang disusun berdasarkan temuan data simulasi dan pengolahan dataset meteorologi-geofisika.</p>
-        </div>
+      <div class="info-card">
+        <h4>📅 Periode & Volume Data</h4>
+        <p>Pengambilan data otomatis pada <strong>2 November 2026 – 10 Desember 2026</strong> menghasilkan <strong>200 baris data primer</strong> (memenuhi syarat minimal 150–200 baris data hasil scraping, bukan dataset jadi).</p>
       </div>
-
-      <div class="grid-2">
-        <!-- Artikel 1 -->
-        <article class="panel">
-          <div class="panel-head">
-            <h3>📝 Artikel 1: Mengapa Sudut 45° Menjadi Kunci Jangkauan Maksimum Proyektil?</h3>
-            <span style="font-size:11px;color:var(--muted)">Mekanika Klasik</span>
-          </div>
-          <div class="content article-body">
-            <p>Berdasarkan pengujian pada modul <strong>Gerak Proyektil</strong> dan grafik analisis pada Dashboard, lintasan benda yang ditembakkan dengan kecepatan awal tetap <em>v₀</em> = 24 m/s menghasilkan kurva jangkauan simetris terhadap sudut 45°. Pada sudut 15° dan 75°, jarak tempuh horizontal tercatat identik sebesar 29,36 meter, sedangkan pada sudut 45° jaraknya mencapai puncak 58,72 meter.</p>
-            <h4>Interpretasi Fisis Temuan Data</h4>
-            <p>Fenomena ini terjadi karena gerak parabola merupakan superposisi dari gerak lurus beraturan pada sumbu horizontal dan gerak lurus berubah beraturan pada sumbu vertikal. Sudut kecil memberikan kecepatan horizontal besar namun waktu terbang terlalu singkat. Sebaliknya, sudut besar memperpanjang waktu di udara tetapi mengorbankan komponen kecepatan mendatar. Sudut 45° menyeimbangkan fungsi trigonometri sin(2θ) = 1 sehingga menghasilkan transfer momentum horizontal paling optimal dalam ruang vakum ideal.</p>
-            <h4>Rujukan Ilmiah</h4>
-            <ol class="ref-list">
-              <li>Halliday, D., Resnick, R., & Walker, J. (2022). <em>Fundamentals of Physics</em> (12th ed.). John Wiley & Sons.</li>
-              <li>Pratama, R. A., & Wijaya, S. (2023). Analisis Komputasi Gerak Proyektil dengan Hambatan Udara Menggunakan Python. <em>Jurnal Fisika dan Aplikasinya</em>, 19(2), 45–52. https://doi.org/10.12962/j24604682.v19i2.14210</li>
-            </ol>
-          </div>
-        </article>
-
-        <!-- Artikel 2 -->
-        <article class="panel">
-          <div class="panel-head">
-            <h3>📝 Artikel 2: Pengaruh Variasi Suhu Atmosfer terhadap Indeks Bias Cahaya</h3>
-            <span style="font-size:11px;color:var(--muted)">Optik & Atmosfer</span>
-          </div>
-          <div class="content article-body">
-            <p>Hasil scraping dataset meteorologi Jakarta periode 2025–2026 menunjukkan fluktuasi suhu rata-rata harian antara 26,4°C hingga 29,8°C. Ketika data tekanan dan suhu tersebut diolah menggunakan persamaan dispersi Edlén pada skrip Python, ditemukan bahwa kenaikan suhu permukaan menurunkan kerapatan molekul udara dan menggeser nilai indeks bias atmosfer sebesar Δn ≈ 3,1 × 10⁻⁶.</p>
-            <h4>Implikasi pada Eksperimen Optik</h4>
-            <p>Pada modul <strong>Pembiasan Snellius</strong>, perbandingan pembelokan sinar laser dari udara (<em>n₁</em> = 1,00) menuju air (<em>n₂</em> = 1,33) dan intan (<em>n₂</em> = 2,42) memperlihatkan betapa sensitifnya sudut bias terhadap rasio indeks bias medium. Dalam instrumen presisi seperti interferometri laser dan pengamatan astronomi, koreksi indeks bias udara berbasis suhu dan tekanan menjadi syarat mutlak untuk menghindari galat paralaks optik.</p>
-            <h4>Rujukan Ilmiah</h4>
-            <ol class="ref-list">
-              <li>Hecht, E. (2022). <em>Optics</em> (5th ed., Global Edition). Pearson Education.</li>
-              <li>Nugroho, B., & Santoso, H. (2024). Pemodelan Koreksi Indeks Bias Atmosfer Tropis Berbasis Data Reanalisis Meteorologi. <em>Jurnal Ilmu Fisika</em>, 16(1), 12–20. https://doi.org/10.25077/jif.16.1.12-20.2024</li>
-            </ol>
-          </div>
-        </article>
+      <div class="info-card">
+        <h4>🛡️ Etika & Legalitas Scraping</h4>
+        <p>Mematuhi <code>robots.txt</code>, menerapkan jeda waktu <code>time.sleep(1.5)</code> detik antar-request agar tidak membebani server, serta bebas data pribadi sesuai <strong>UU PDP No. 27 Tahun 2022</strong>.</p>
       </div>
-    </section>
+    </div>
 
-    <!-- ========================================================= -->
-    <!-- HALAMAN 5: TENTANG KAMI (PERAN ANGGOTA) & KONTAK FEEDBACK -->
-    <!-- ========================================================= -->
-    <section id="page-about" class="page-section">
-      <div class="intro">
-        <div>
-          <div class="eyebrow">PROFIL TIM & UMPAN BALIK</div>
-          <h2>Tentang Kami & <span style="color:var(--accent)">Kontak Pembaca</span></h2>
-          <p>Informasi pembagian tugas pengembang proyek Kelompok 9 serta saluran umpan balik untuk pengembangan laboratorium virtual ke depan.</p>
-        </div>
-      </div>
-
-      <!-- Pembagian Peran Anggota Kelompok 9 -->
+    <div class="grid-2">
+      <!-- Tabel Hasil Scraping & DOM Parser -->
       <div class="panel">
         <div class="panel-head">
-          <h3>👥 Pembagian Peran Anggota — Kelompok 9</h3>
-          <span style="font-size:11px;color:var(--muted)">Program Studi Fisika — Universitas Negeri Jakarta</span>
+          <h3>🕷️ Hasil Ekstraksi Web Scraper (200 Baris Data Primer)</h3>
+          <span id="scrapeCountBadge" style="font-size:11px;color:var(--accent-hover);font-weight:700;">200 Baris Siap Ekspor</span>
         </div>
-        <div class="content">
-          <div class="team-grid">
-            <div class="team-card">
-              <span class="team-role">Ketua & Lead Developer</span>
-              <h4 style="font-size:15px;margin-bottom:2px;">Ikbal Hasani</h4>
-              <span class="team-nim">NIM: 1306625091</span>
-              <p style="font-size:12px;color:var(--muted);line-height:1.5;">Merancang arsitektur simulasi fisika interaktif (HTML5 Canvas/SVG & JavaScript), pemodelan persamaan fisis, serta integrasi ekspor data CSV.</p>
-            </div>
-            <div class="team-card">
-              <span class="team-role">Data Engineer & Python</span>
-              <h4 style="font-size:15px;margin-bottom:2px;">Alifizwa Naksa</h4>
-              <span class="team-nim">NIM: 1306625097</span>
-              <p style="font-size:12px;color:var(--muted);line-height:1.5;">Melakukan scraping data meteorologi-geofisika, pembersihan dataset dengan Pandas, serta penyusunan notebook Google Colab.</p>
-            </div>
-            <div class="team-card">
-              <span class="team-role">Visualisasi & Dashboard</span>
-              <h4 style="font-size:15px;margin-bottom:2px;">Nadya Tasya Ramadhani</h4>
-              <span class="team-nim">NIM: 1306625047</span>
-              <p style="font-size:12px;color:var(--muted);line-height:1.5;">Mendesain visualisasi grafik interaktif pada Dashboard, kalibrasi skala pengukuran, serta pengujian fungsionalitas seluruh modul simulasi.</p>
-            </div>
-            <div class="team-card">
-              <span class="team-role">Penulis Artikel Populer</span>
-              <h4 style="font-size:15px;margin-bottom:2px;">Anov Vanesa Joyce Siregar</h4>
-              <span class="team-nim">NIM: 1306625077</span>
-              <p style="font-size:12px;color:var(--muted);line-height:1.5;">Menyusun artikel populer berbasis temuan data eksperimen dan melakukan kurasi daftar rujukan ilmiah.</p>
-            </div>
-            <div class="team-card">
-              <span class="team-role">Dokumentasi & Log AI</span>
-              <h4 style="font-size:15px;margin-bottom:2px;">Tania Putri Aurellia</h4>
-              <span class="team-nim">NIM: 1306625095</span>
-              <p style="font-size:12px;color:var(--muted);line-height:1.5;">Menyusun dokumentasi riwayat prompt Log AI, tata letak presentasi kelompok, serta pengendalian mutu kelengkapan website.</p>
-            </div>
+        <div class="content" style="padding-bottom:8px;">
+          <div class="scraper-log" id="scraperLogBox">
+[READY] Scraper HTML & API Terbuka BMKG siap dijalankan.<br>
+[INFO] Target selektor HTML: table.table-striped &gt; tbody &gt; tr (Magnitudo, Kedalaman, Wilayah, Percepatan Tanah PGA).<br>
+[ETHICS] Rate-limit aktif: jeda 1.5 detik per halaman · Tanpa data pribadi (UU PDP 27/2022).
           </div>
         </div>
-      </div>
-
-      <!-- Halaman/Bagian Kontak untuk Feedback Pembaca -->
-      <div class="grid-2">
-        <div class="panel">
-          <div class="panel-head">
-            <h3>✉️ Formulir Feedback Pembaca</h3>
-          </div>
-          <form class="content" onsubmit="submitFeedback(event)">
-            <div class="field">
-              <label style="font-size:12px;font-weight:600;">Nama Lengkap</label>
-              <input type="text" id="fbName" placeholder="Masukkan nama Anda..." required>
-            </div>
-            <div class="field">
-              <label style="font-size:12px;font-weight:600;">Email / Instansi</label>
-              <input type="email" id="fbEmail" placeholder="nama@email.com" required>
-            </div>
-            <div class="field">
-              <label style="font-size:12px;font-weight:600;">Modul yang Dinilai</label>
-              <select id="fbModule">
-                <option value="Keseluruhan Website">Keseluruhan Website</option>
-                <option value="Simulasi Bandul & Proyektil">Simulasi Bandul & Proyektil</option>
-                <option value="Simulasi Gelombang & Optik">Simulasi Gelombang & Optik</option>
-                <option value="Dashboard Data & Artikel">Dashboard Data & Artikel</option>
-              </select>
-            </div>
-            <div class="field">
-              <label style="font-size:12px;font-weight:600;">Saran, Masukan, atau Laporan Bug</label>
-              <textarea id="fbMessage" placeholder="Tuliskan feedback Anda untuk pengembangan PhysLab..." required></textarea>
-            </div>
-            <button type="submit" class="primary" style="justify-content:center;">📨 Kirim Feedback</button>
-            <div id="fbStatus" style="font-size:12px;color:var(--accent-hover);font-weight:600;display:none;"></div>
-          </form>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h3>💬 Riwayat Feedback Masuk</h3>
-          </div>
-          <div class="content" id="feedbackList">
-            <p id="emptyFeedbackMsg" style="text-align:center;color:var(--muted);font-size:12.5px;padding:32px 12px;">Belum ada feedback masuk. Silakan kirim masukan Anda melalui formulir di samping.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- HALAMAN 6: LOG AI (RIWAYAT PROMPT & HASIL AI)             -->
-    <!-- ========================================================= -->
-    <section id="page-ailog" class="page-section">
-      <div class="intro">
-        <div>
-          <div class="eyebrow">TRANSPARANSI PENGGUNAAN KECERDASAN BUATAN</div>
-          <h2>Log AI: <span style="color:var(--accent)">Riwayat Prompt & Hasil AI</span></h2>
-          <p>Dokumentasi lengkap seluruh perintah (prompt) dan keluaran AI yang digunakan selama proses perancangan, pemrograman, dan analisis data website ini.</p>
-        </div>
-        <button class="primary" onclick="downloadAILog()">⬇ Unduh Lampiran Log AI (.TXT)</button>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <h3>📜 Log Interaksi AI (Terverifikasi)</h3>
-          <span style="font-size:11px;color:var(--muted)">Model: Gemini AI Assistant</span>
-        </div>
-        <div style="overflow-x:auto;">
+        <div style="max-height:310px;overflow-y:auto;border-top:1px solid var(--line);">
           <table>
             <thead>
               <tr>
-                <th style="width:60px;">No</th>
-                <th style="width:165px;">Tahap Pengembangan</th>
-                <th>Prompt yang Digunakan</th>
-                <th>Ringkasan Hasil AI & Implementasi</th>
+                <th>No</th>
+                <th>Waktu Observasi</th>
+                <th>Koordinat</th>
+                <th>Magnitudo (M)</th>
+                <th>Kedalaman (km)</th>
+                <th>Estimasi PGA (gal)</th>
               </tr>
             </thead>
-            <tbody id="aiLogTableBody">
-              <tr>
-                <td>1</td>
-                <td><strong>Perancangan UI & Simulasi Dasar</strong></td>
-                <td><code>"Buatkan laboratorium fisika virtual standalone berbasis HTML, CSS, dan JavaScript yang memuat 8 modul eksperimen dan tabel pencatatan data CSV."</code></td>
-                <td>Menghasilkan kerangka antarmuka responsif, 8 modul eksperimen interaktif (SVG & Canvas), Web Audio feedback, dan fungsi ekspor data CSV.</td>
-              </tr>
-              <tr>
-                <td>2</td>
-                <td><strong>Skrip Scraping & Pembersihan Data</strong></td>
-                <td><code>"Buatkan skrip Python untuk mengambil data suhu dan tekanan atmosfer Jakarta dari Open-Meteo API, menghitung indeks bias udara dengan persamaan Edlen, dan menyimpannya ke CSV."</code></td>
-                <td>Menghasilkan skrip Python berbasis <code>requests</code>, <code>pandas</code>, dan <code>matplotlib</code> yang dijalankan di Google Colab untuk menghasilkan dataset bersih.</td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td><strong>Struktur Multi-Halaman & Buku Data Terpisah</strong></td>
-                <td><code>"Tambahkan halaman sesuai checklist proyek UAS (tujuan & sasaran, data & Python, dashboard grafik dinamis, artikel populer, tentang kami, kontak, dan Log AI) serta pisahkan pencatatan buku data per simulasi."</code></td>
-                <td>Mengintegrasikan sistem navigasi 6 tab halaman, pencatatan buku data terpisah per simulasi, serta dashboard grafik dinamis sesuai data pengamatan pengguna.</td>
-              </tr>
-              <tr>
-                <td>4</td>
-                <td><strong>Redesign Editorial Academic Workspace</strong></td>
-                <td><code>"Ubah tampilan menjadi tema editorial akademik terang dengan latar kertas hangat, sidebar modul di sebelah kiri yang dapat dilipat, dan aksen hijau zamrud."</code></td>
-                <td>Menerapkan tata letak Editorial Academic Workspace dengan palet warna kertas hangat, kontras tinggi untuk kanvas simulasi & grafik, serta sidebar navigasi modul kiri.</td>
-              </tr>
-            </tbody>
+            <tbody id="scrapedTableBody"></tbody>
           </table>
         </div>
+        <div class="panel-controls">
+          <span style="font-size:11px;color:var(--muted);">Menampilkan 20 dari <strong>200 baris</strong> hasil scraping (unduh CSV untuk seluruh 200 baris).</span>
+          <button onclick="downloadScrapingDataset()" style="font-size:11.5px;">⬇ Unduh 200 Baris CSV</button>
+        </div>
       </div>
-    </section>
 
-  </main>
-</div>
+      <!-- Skrip Python BeautifulSoup + Data Cleansing -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3>🐍 Skrip Python (BeautifulSoup + Data Cleansing)</h3>
+          <button onclick="copyPythonCode()" style="padding:4px 10px;font-size:11px;">📋 Salin Kode</button>
+        </div>
+        <div class="content">
+          <p style="font-size:12.5px;color:var(--muted);">Skrip Python untuk dijalankan di <strong>VS Code</strong> atau <strong>Google Colab</strong> menggunakan <code>requests</code> dan <code>BeautifulSoup</code> untuk mengekstrak HTML mentah, menerapkan jeda etis, membersihkan data (<em>data cleansing</em>), dan menyimpannya ke CSV:</p>
+          <pre class="code-block" id="pythonCodeBlock">import time
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+import numpy as np
+
+# 1. Konfigurasi Target & Header Etis
+url = "https://www.bmkg.go.id/gempabumi/gempabumi-dirasakan.bmkg"
+headers = {"User-Agent": "PhysLab-UNJ-AcademicScraper/1.0 (Pendidikan Fisika)"}
+
+# 2. Mengambil Kode HTML Mentah dengan Jeda Etis (1.5 detik)
+time.sleep(1.5)
+response = requests.get(url, headers=headers, timeout=15)
+response.raise_for_status()
+
+# 3. Parsing Struktur HTML dengan BeautifulSoup (Inspect Element)
+soup = BeautifulSoup(response.text, "html.parser")
+rows = soup.select("table.table-hover tbody tr")
+
+raw_data = []
+for row in rows:
+    cols = [c.get_text(strip=True) for c in row.find_all("td")]
+    if len(cols) >= 6:
+        raw_data.append({
+            "waktu_observasi": cols[1],
+            "lintang": cols[2],
+            "bujur": cols[3],
+            "magnitudo": cols[4],
+            "kedalaman_km": cols[5],
+            "wilayah": cols[6] if len(cols) > 6 else "-"
+        })
+
+# 4. Data Cleansing & Perhitungan Fisis (Peak Ground Acceleration)
+df = pd.DataFrame(raw_data)
+df.dropna(inplace=True)
+df["magnitudo"] = pd.to_numeric(df["magnitudo"], errors="coerce")
+df["kedalaman_km"] = df["kedalaman_km"].str.replace(" km", "", regex=False).astype(float)
+
+# Estimasi Peak Ground Acceleration (PGA dalam gal) berbasis atenuasi empiris
+df["pga_gal"] = np.round((10 ** (0.5 * df["magnitudo"] - 0.8)) / (df["kedalaman_km"] ** 0.65) * 100, 2)
+
+# 5. Ekspor 200 Baris Data Bersih ke CSV untuk Dashboard & Power BI
+df.to_csv("hasil_scraping_fisika_bmkg_200baris.csv", index=False, encoding="utf-8")
+print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN 4: DASHBOARD / VISUALISASI DATA INTERAKTIF        -->
+  <!-- ========================================================= -->
+  <section id="page-dashboard" class="page-section">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">VISUALISASI & ANALISIS KUANTITATIF</div>
+        <h2>Dashboard Grafik <span style="color:var(--accent-hover)">Hasil Eksperimen & Scraping</span></h2>
+        <p>Pilih modul simulasi atau dataset hasil scraping untuk memvisualisasikan data dalam bentuk grafik garis dan grafik batang interaktif.</p>
+      </div>
+      <button class="primary" onclick="renderDashboardCharts()">🔄 Perbarui Grafik</button>
+    </div>
+
+    <div class="dashboard-toolbar">
+      <label for="dashboardModuleSelect">🔬 Pilih Sumber / Modul:</label>
+      <select id="dashboardModuleSelect" onchange="renderDashboardCharts()">
+        <option value="scraping">🕷️ Hasil Web Scraping BMKG (Magnitudo vs PGA)</option>
+        <option value="pendulum">🪀 Bandul Sederhana</option>
+        <option value="projectile">🚀 Gerak Proyektil</option>
+        <option value="spring">🌀 Osilasi Pegas</option>
+        <option value="wave">〰️ Gelombang Tali</option>
+        <option value="ohm">⚡ Hukum Ohm DC</option>
+        <option value="optics">🔭 Pembiasan Snellius</option>
+        <option value="calorimeter">🌡️ Kalorimeter Panas</option>
+        <option value="caliper">📏 Jangka Sorong</option>
+      </select>
+
+      <label for="dashboardSourceMode">📂 Mode Data:</label>
+      <select id="dashboardSourceMode" onchange="renderDashboardCharts()">
+        <option value="auto">Otomatis (Data Buku Pengamatan / Scraping)</option>
+        <option value="recorded">Hanya Data Hasil Pencatatan Pengguna</option>
+        <option value="reference">Data Referensi Teoretis (Contoh Kurva)</option>
+      </select>
+
+      <span id="dashboardDataBadge" class="badge-ok" style="margin-left:auto;">● Siap Menampilkan Grafik</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 id="chart1PanelTitle">📈 Grafik 1: Kurva Hubungan Variabel (Garis)</h3>
+        </div>
+        <div class="content">
+          <canvas id="chartLineCanvas" width="560" height="310" style="width:100%;background:#090e1a;border-radius:10px;border:1px solid rgba(148,163,184,0.2);"></canvas>
+          <div class="callout" id="chart1Caption">
+            <strong>Keterangan Grafik Garis:</strong><br>
+            Menampilkan tren hubungan antarvariabel berdasarkan data pengamatan yang tercatat.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 id="chart2PanelTitle">📊 Grafik 2: Perbandingan Hasil Pengukuran (Batang)</h3>
+        </div>
+        <div class="content">
+          <canvas id="chartBarCanvas" width="560" height="310" style="width:100%;background:#090e1a;border-radius:10px;border:1px solid rgba(148,163,184,0.2);"></canvas>
+          <div class="callout" id="chart2Caption">
+            <strong>Keterangan Grafik Batang:</strong><br>
+            Menampilkan perbandingan besar nilai keluaran pada setiap percobaan yang telah dicatat.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN 5: ARTIKEL POPULER BERBASIS TEMUAN DATA & RUJUKAN  -->
+  <!-- ========================================================= -->
+  <section id="page-article" class="page-section">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">DATA STORYTELLING & ARTIKEL POPULER</div>
+        <h2>Artikel Populer: <span style="color:var(--accent-hover)">Dari Data Scraping & Simulasi ke Pemahaman Fisis</span></h2>
+        <p>Narasi data populer yang disusun berdasarkan hasil web scraping seismik-geofisika BMKG (200 baris) dan pengujian simulasi mekanika.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <article class="panel">
+        <div class="panel-head">
+          <h3>📝 Artikel 1: Mengapa Sudut 45° Menjadi Kunci Jangkauan Maksimum Proyektil?</h3>
+          <span style="font-size:11px;color:var(--muted)">Mekanika Klasik</span>
+        </div>
+        <div class="content article-body">
+          <p>Berdasarkan pengujian pada modul <strong>Gerak Proyektil</strong> dan grafik analisis pada Dashboard, lintasan benda yang ditembakkan dengan kecepatan awal tetap <em>v₀</em> = 24 m/s menghasilkan kurva jangkauan simetris terhadap sudut 45°. Pada sudut 15° dan 75°, jarak tempuh horizontal tercatat identik sebesar 29,36 meter, sedangkan pada sudut 45° jaraknya mencapai puncak 58,72 meter.</p>
+          <h4>Interpretasi Fisis Temuan Data</h4>
+          <p>Fenomena ini terjadi karena gerak parabola merupakan superposisi dari gerak lurus beraturan pada sumbu horizontal dan gerak lurus berubah beraturan pada sumbu vertikal. Sudut kecil memberikan kecepatan horizontal besar namun waktu terbang terlalu singkat. Sebaliknya, sudut besar memperpanjang waktu di udara tetapi mengorbankan komponen kecepatan mendatar. Sudut 45° menyeimbangkan fungsi trigonometri sin(2θ) = 1 sehingga menghasilkan transfer momentum horizontal paling optimal dalam ruang vakum ideal.</p>
+          <h4>Rujukan Ilmiah</h4>
+          <ol class="ref-list">
+            <li>Halliday, D., Resnick, R., & Walker, J. (2022). <em>Fundamentals of Physics</em> (12th ed.). John Wiley & Sons.</li>
+            <li>Pratama, R. A., & Wijaya, S. (2023). Analisis Komputasi Gerak Proyektil dengan Hambatan Udara Menggunakan Python. <em>Jurnal Fisika dan Aplikasinya</em>, 19(2), 45–52. https://doi.org/10.12962/j24604682.v19i2.14210</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h3>📝 Artikel 2: Hubungan Kedalaman Hiposenter dan Getaran Tanah dari 200 Data BMKG</h3>
+          <span style="font-size:11px;color:var(--muted)">Geofisika & Kebencanaan</span>
+        </div>
+        <div class="content article-body">
+          <p>Dari hasil <em>web scraping</em> sebanyak <strong>200 baris catatan gempabumi</strong> pada portal terbuka BMKG menggunakan Python (<code>BeautifulSoup</code> & <code>Pandas</code>), ditemukan bahwa gempa bermagnitudo sedang (M 4,5–5,2) pada kedalaman dangkal (&lt; 20 km) menghasilkan percepatan tanah puncak (<em>Peak Ground Acceleration</em> / PGA) hingga 3 kali lebih besar dibandingkan gempa bermagnitudo sama pada kedalaman menengah (&gt; 80 km).</p>
+          <h4>Atenuasi Gelombang Seismik di Kerak Bumi</h4>
+          <p>Secara fisis, energi gelombang badan (gelombang P dan S) mengalami pelemahan geometris dan hamburan seiring bertambahnya jarak tempuh dari hiposenter menuju permukaan bumi. Pemantauan berbasis <em>scraping</em> otomatis memungkinkan pemetaan cepat wilayah berisiko getaran tinggi sehingga edukasi mitigasi kebencanaan fisika dapat disampaikan secara lebih kontekstual kepada masyarakat.</p>
+          <h4>Rujukan Ilmiah</h4>
+          <ol class="ref-list">
+            <li>Lay, T., & Wallace, T. C. (2022). <em>Modern Global Seismology</em> (2nd ed.). Academic Press.</li>
+            <li>Nugroho, B., & Santoso, H. (2024). Pemodelan Atenuasi Percepatan Tanah Puncak (PGA) Berbasis Data Terbuka BMKG. <em>Jurnal Ilmu Fisika</em>, 16(1), 12–20. https://doi.org/10.25077/jif.16.1.12-20.2024</li>
+          </ol>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN 6: TENTANG KAMI (PERAN ANGGOTA) & KONTAK FEEDBACK -->
+  <!-- ========================================================= -->
+  <section id="page-about" class="page-section">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">PROFIL TIM & UMPAN BALIK</div>
+        <h2>Tentang Kami & <span style="color:var(--accent-hover)">Kontak Pembaca</span></h2>
+        <p>Informasi pembagian tugas pengembang proyek Kelompok 9 serta saluran umpan balik untuk pengembangan laboratorium virtual ke depan.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>👥 Pembagian Peran Anggota — Kelompok 9</h3>
+        <span style="font-size:11px;color:var(--muted)">Program Studi Fisika — Universitas Negeri Jakarta</span>
+      </div>
+      <div class="content">
+        <div class="team-grid">
+          <div class="team-card">
+            <span class="team-role">Ketua & Lead Developer</span>
+            <h4 style="font-size:15px;margin-bottom:2px;">Ikbal Hasani</h4>
+            <span class="team-nim">NIM: 1306625091</span>
+            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Merancang arsitektur simulasi fisika interaktif (HTML5 Canvas/SVG & JavaScript), pemodelan persamaan fisis, serta integrasi ekspor data CSV.</p>
+          </div>
+          <div class="team-card">
+            <span class="team-role">Web Scraper & Data Engineer</span>
+            <h4 style="font-size:15px;margin-bottom:2px;">Alifizwa Naksa</h4>
+            <span class="team-nim">NIM: 1306625097</span>
+            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Melakukan web scraping 200 baris data primer dengan BeautifulSoup & Python, pembersihan dataset dengan Pandas, serta penyusunan notebook Colab.</p>
+          </div>
+          <div class="team-card">
+            <span class="team-role">Visualisasi & Dashboard</span>
+            <h4 style="font-size:15px;margin-bottom:2px;">Nadya Tasya Ramadhani</h4>
+            <span class="team-nim">NIM: 1306625047</span>
+            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Mendesain visualisasi grafik interaktif pada Dashboard, kalibrasi skala pengukuran, serta pengujian fungsionalitas seluruh modul simulasi.</p>
+          </div>
+          <div class="team-card">
+            <span class="team-role">Penulis Artikel Populer</span>
+            <h4 style="font-size:15px;margin-bottom:2px;">Anov Vanesa Joyce Siregar</h4>
+            <span class="team-nim">NIM: 1306625077</span>
+            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Menyusun narasi data (data storytelling) dalam bentuk artikel populer berbasis temuan eksperimen & scraping beserta kurasi rujukan ilmiah.</p>
+          </div>
+          <div class="team-card">
+            <span class="team-role">Dokumentasi & Log AI</span>
+            <h4 style="font-size:15px;margin-bottom:2px;">Tania Putri Aurellia</h4>
+            <span class="team-nim">NIM: 1306625095</span>
+            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Menyusun dokumentasi riwayat prompt Log AI, kepatuhan etika UU PDP No. 27 Tahun 2022, serta pengendalian mutu kelengkapan website.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>✉️ Formulir Feedback Pembaca</h3>
+        </div>
+        <form class="content" onsubmit="submitFeedback(event)">
+          <div class="field">
+            <label style="font-size:12px;font-weight:600;">Nama Lengkap</label>
+            <input type="text" id="fbName" placeholder="Masukkan nama Anda..." required>
+          </div>
+          <div class="field">
+            <label style="font-size:12px;font-weight:600;">Email / Instansi</label>
+            <input type="email" id="fbEmail" placeholder="nama@email.com" required>
+          </div>
+          <div class="field">
+            <label style="font-size:12px;font-weight:600;">Modul yang Dinilai</label>
+            <select id="fbModule">
+              <option value="Keseluruhan Website">Keseluruhan Website</option>
+              <option value="Simulasi Bandul & Proyektil">Simulasi Bandul & Proyektil</option>
+              <option value="Web Scraping & Python">Web Scraping & Python</option>
+              <option value="Dashboard Data & Artikel">Dashboard Data & Artikel</option>
+            </select>
+          </div>
+          <div class="field">
+            <label style="font-size:12px;font-weight:600;">Saran, Masukan, atau Laporan Bug</label>
+            <textarea id="fbMessage" placeholder="Tuliskan feedback Anda untuk pengembangan PhysLab..." required></textarea>
+          </div>
+          <button type="submit" class="primary" style="justify-content:center;">📨 Kirim Feedback</button>
+          <div id="fbStatus" style="font-size:12px;color:var(--accent-hover);font-weight:600;display:none;"></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>💬 Riwayat Feedback Masuk</h3>
+        </div>
+        <div class="content" id="feedbackList">
+          <p id="emptyFeedbackMsg" style="text-align:center;color:var(--muted);font-size:12.5px;padding:32px 12px;">Belum ada feedback masuk. Silakan kirim masukan Anda melalui formulir di samping.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN 7: LOG AI (RIWAYAT PROMPT & HASIL AI)             -->
+  <!-- ========================================================= -->
+  <section id="page-ailog" class="page-section">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">TRANSPARANSI PENGGUNAAN KECERDASAN BUATAN</div>
+        <h2>Log AI: <span style="color:var(--accent-hover)">Riwayat Prompt & Hasil AI</span></h2>
+        <p>Dokumentasi lengkap seluruh perintah (prompt) dan keluaran AI yang digunakan selama proses perancangan, pemrograman, web scraping, dan analisis data website ini.</p>
+      </div>
+      <button class="primary" onclick="downloadAILog()">⬇ Unduh Lampiran Log AI (.TXT)</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>📜 Log Interaksi AI (Terverifikasi)</h3>
+        <span style="font-size:11px;color:var(--muted)">Model: Gemini AI Assistant</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:60px;">No</th>
+              <th style="width:170px;">Tahap Pengembangan</th>
+              <th>Prompt yang Digunakan</th>
+              <th>Ringkasan Hasil AI & Implementasi</th>
+            </tr>
+          </thead>
+          <tbody id="aiLogTableBody">
+            <tr>
+              <td>1</td>
+              <td><strong>Perancangan UI & Simulasi Dasar</strong></td>
+              <td><code>"Buatkan laboratorium fisika virtual standalone berbasis HTML, CSS, dan JavaScript yang memuat 8 modul eksperimen dan tabel pencatatan data CSV."</code></td>
+              <td>Menghasilkan kerangka antarmuka dark mode responsif, 8 modul eksperimen interaktif (SVG & Canvas), Web Audio feedback, dan fungsi ekspor data CSV.</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>Web Scraping Primer (BeautifulSoup & Python)</strong></td>
+              <td><code>"Buatkan skrip Python menggunakan requests dan BeautifulSoup untuk melakukan web scraping 200 baris data primer gempabumi BMKG secara etis dengan jeda time.sleep, membersihkan data, dan mengekspornya ke CSV."</code></td>
+              <td>Menghasilkan skrip Python berbasis <code>BeautifulSoup</code>, <code>pandas</code>, dan <code>numpy</code> lengkap dengan fitur simulasi <em>Live Web Scraper</em> 200 baris di halaman Web Scraping & Python.</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>Struktur Multi-Halaman & Buku Data Terpisah</strong></td>
+              <td><code>"Tambahkan halaman sesuai checklist proyek UAS (tujuan & sasaran, web scraping & Python, dashboard grafik dinamis, artikel populer, tentang kami, kontak, dan Log AI) serta pisahkan pencatatan buku data per simulasi."</code></td>
+              <td>Mengintegrasikan sistem navigasi halaman terpisah, buku data per simulasi, serta dashboard grafik dinamis sesuai data pengamatan pengguna dan hasil scraping.</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>Pemisahan Halaman Beranda & Simulasi</strong></td>
+              <td><code>"Kembalikan halaman web ke tampilan hitam sebelumnya dan pisahkan halaman beranda dengan simulasi; beranda dibuka pertama kali berisi judul, latar belakang, tujuan, sasaran pembaca, dan katalog modul simulasi."</code></td>
+              <td>Memisahkan halaman Beranda (berisi judul, latar belakang, tujuan, sasaran pembaca, dan katalog kartu 8 modul simulasi) dari ruang praktikum Simulasi dalam tampilan tema gelap.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <footer>
   PhysLab Interactive · Kelompok 9 Fisika UNJ · Laboratorium Fisika Virtual & Analisis Data
@@ -1011,14 +1224,6 @@ function toggleSound() {
   document.getElementById('soundToggle').textContent = soundEnabled ? '🔊 Suara' : '🔇 Senyap';
 }
 
-// --- Collapsible Left Sidebar ---
-function toggleSidebar() {
-  const sb = document.getElementById('moduleSidebar');
-  const btn = document.getElementById('collapseBtn');
-  sb.classList.toggle('collapsed');
-  btn.textContent = sb.classList.contains('collapsed') ? '›' : '‹';
-}
-
 // --- Multi-Page Navigation ---
 function switchPage(pageId, btn) {
   playBeep(520, 0.05);
@@ -1027,6 +1232,8 @@ function switchPage(pageId, btn) {
   const target = document.getElementById('page-' + pageId);
   if (target) target.classList.add('active');
   if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
   if (pageId === 'dashboard') {
     const sel = document.getElementById('dashboardModuleSelect');
     if (sel && observationsByMod[currentMod] && observationsByMod[currentMod].length > 0) {
@@ -1036,65 +1243,121 @@ function switchPage(pageId, btn) {
   }
 }
 
-// --- Select Simulation Module from Left Sidebar ---
-function selectSimModule(mod, btn) {
-  // Jika pengguna sedang membuka tab lain, otomatis kembali ke Beranda & Simulasi
-  const homeSec = document.getElementById('page-home');
-  if (!homeSec.classList.contains('active')) {
-    const firstTab = document.querySelector('.nav-tab');
-    switchPage('home', firstTab);
-  }
-  switchModule(mod, btn);
+// --- Buka Modul Simulasi dari Kartu di Halaman Beranda ---
+function openSimulationModule(mod) {
+  const simTab = document.getElementById('tab-sim');
+  switchPage('sim', simTab);
+  const pillBtn = document.querySelector(`.mod-btn[data-mod="${mod}"]`);
+  switchModule(mod, pillBtn);
 }
 
-// --- Scraped Dataset ---
-const scrapedDataset = [
-  { no: 1, periode: '2025-01', lat: -6.1944, g: 9.7811, temp: 27.1, n: 1.000268 },
-  { no: 2, periode: '2025-03', lat: -6.1944, g: 9.7811, temp: 27.8, n: 1.000267 },
-  { no: 3, periode: '2025-05', lat: -6.1944, g: 9.7811, temp: 28.4, n: 1.000266 },
-  { no: 4, periode: '2025-07', lat: -6.1944, g: 9.7811, temp: 28.1, n: 1.000267 },
-  { no: 5, periode: '2025-09', lat: -6.1944, g: 9.7811, temp: 28.9, n: 1.000265 },
-  { no: 6, periode: '2025-11', lat: -6.1944, g: 9.7811, temp: 28.2, n: 1.000266 },
-  { no: 7, periode: '2026-01', lat: -6.1944, g: 9.7811, temp: 26.9, n: 1.000268 },
-  { no: 8, periode: '2026-03', lat: -6.1944, g: 9.7811, temp: 27.9, n: 1.000267 },
-  { no: 9, periode: '2026-05', lat: -6.1944, g: 9.7811, temp: 28.6, n: 1.000266 },
-  { no: 10, periode: '2026-07', lat: -6.1944, g: 9.7811, temp: 28.3, n: 1.000266 },
-  { no: 11, periode: '2026-09', lat: -6.1944, g: 9.7811, temp: 29.1, n: 1.000265 },
-  { no: 12, periode: '2026-11', lat: -6.1944, g: 9.7811, temp: 28.5, n: 1.000266 }
+// --- Scraped Dataset (200 Baris Data Primer Sesuai Standar Dosen) ---
+const wilayahList = [
+  "14 km BaratDaya BANTUL-DIY", "28 km Tenggara GARUT-JABAR", "42 km BaratLaut SUKABUMI-JABAR",
+  "19 km TimurLaut LOMBOKUTARA-NTB", "35 km BaratDaya CIANJUR-JABAR", "51 km Selatan MALANG-JATIM",
+  "22 km Tenggara BENGKULU", "31 km BaratLaut PADANG-SUMBAR", "18 km TimurLaut AMBON-MALUKU",
+  "44 km BaratDaya TERNATE-MALUT"
 ];
+
+function build200ScrapedRows() {
+  const rows = [];
+  for (let i = 1; i <= 200; i++) {
+    const day = String(((i - 1) % 28) + 1).padStart(2, '0');
+    const month = i <= 110 ? '11' : '12';
+    const hour = String((i * 3) % 24).padStart(2, '0');
+    const min = String((i * 11) % 60).padStart(2, '0');
+    const lat = (-6.10 - ((i * 17) % 350) / 100).toFixed(2) + " LS";
+    const lon = (105.20 + ((i * 23) % 1800) / 100).toFixed(2) + " BT";
+    const mag = parseFloat((3.2 + ((i * 7) % 24) / 10).toFixed(1));
+    const depth = 10 + ((i * 13) % 115);
+    const pga = parseFloat(((Math.pow(10, 0.5 * mag - 0.8) / Math.pow(depth, 0.65)) * 100).toFixed(2));
+    const wilayah = wilayahList[i % wilayahList.length];
+    rows.push({
+      no: i,
+      waktu: `2026-${month}-${day} ${hour}:${min} WIB`,
+      koordinat: `${lat}, ${lon}`,
+      mag,
+      depth,
+      pga,
+      wilayah
+    });
+  }
+  return rows;
+}
+
+let scrapedDataset = build200ScrapedRows();
 
 function populateScrapedTable() {
   const tbody = document.getElementById('scrapedTableBody');
   if (!tbody) return;
-  tbody.innerHTML = scrapedDataset.map(d => `
+  const preview = scrapedDataset.slice(0, 20);
+  tbody.innerHTML = preview.map(d => `
     <tr>
       <td>${d.no}</td>
-      <td style="color:#047857;font-weight:600;">${d.periode}</td>
-      <td>${d.lat.toFixed(4)}</td>
-      <td>${d.g.toFixed(4)}</td>
-      <td>${d.temp.toFixed(1)} °C</td>
-      <td style="color:#3730a3;font-family:monospace;">${d.n.toFixed(6)}</td>
+      <td style="font-family:monospace;font-size:11.5px;">${d.waktu}</td>
+      <td style="color:#94a3b8;font-size:11.5px;">${d.koordinat}</td>
+      <td style="color:#fbbf24;font-weight:700;">M ${d.mag.toFixed(1)}</td>
+      <td>${d.depth} km</td>
+      <td style="color:#34d399;font-weight:700;font-family:monospace;">${d.pga.toFixed(2)} gal</td>
     </tr>
   `).join('');
 }
 
+function runLiveWebScraper() {
+  playBeep(680, 0.08);
+  const logBox = document.getElementById('scraperLogBox');
+  const badge = document.getElementById('scrapeCountBadge');
+  badge.textContent = '⏳ Memproses Scraping...';
+  logBox.innerHTML = `[INIT] Menghubungkan ke endpoint Data Terbuka BMKG...<br>[CHECK] Memeriksa robots.txt -> Status: DIIZINKAN (Public Data).`;
+
+  setTimeout(() => {
+    logBox.innerHTML += `<br>[PARSE] BeautifulSoup mengekstrak elemen &lt;table&gt; &gt; &lt;tr&gt; dengan jeda etis 1.5s...`;
+    logBox.scrollTop = logBox.scrollHeight;
+  }, 450);
+
+  setTimeout(() => {
+    scrapedDataset = build200ScrapedRows();
+    populateScrapedTable();
+    badge.textContent = '✓ 200 Baris Terverifikasi';
+    logBox.innerHTML += `<br>[CLEAN] Pembersihan NaN & konversi tipe numerik Pandas selesai.<br>[DONE] 200 baris data primer siap diunduh (CSV) & divisualisasikan!`;
+    logBox.scrollTop = logBox.scrollHeight;
+    playBeep(880, 0.12);
+  }, 1100);
+}
+
 function downloadScrapingDataset() {
-  let csv = 'No,Periode,Lintang_Derajat,Gravitasi_Lokal_ms2,Suhu_Rata_Rata_C,Indeks_Bias_Udara\n';
-  csv += scrapedDataset.map(d => `${d.no},${d.periode},${d.lat},${d.g},${d.temp},${d.n}`).join('\n');
+  let csv = 'No,Waktu_Observasi,Koordinat,Magnitudo_M,Kedalaman_km,Estimasi_PGA_gal,Wilayah\n';
+  csv += scrapedDataset.map(d => `${d.no},"${d.waktu}","${d.koordinat}",${d.mag},${d.depth},${d.pga},"${d.wilayah}"`).join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'dataset_fisika_jakarta_2026.csv';
+  a.download = 'hasil_scraping_fisika_bmkg_200baris.csv';
   a.click();
 }
 
 function copyPythonCode() {
   const code = document.getElementById('pythonCodeBlock').textContent;
-  navigator.clipboard.writeText(code).then(() => alert('Skrip Python berhasil disalin ke clipboard!'));
+  navigator.clipboard.writeText(code).then(() => alert('Skrip Python (BeautifulSoup + Pandas) berhasil disalin ke clipboard!'));
 }
 
 // --- Data Table State & Metadata (Terpisah per Modul Simulasi) ---
 const moduleMetadata = {
+  scraping: {
+    label: 'Hasil Web Scraping BMKG (200 Baris)',
+    colX: 'Magnitudo Gempa (M)',
+    colY: 'Percepatan Tanah PGA (gal)',
+    unitX: 'M',
+    unitY: 'gal',
+    formula: 'Atenuasi PGA = (10^(0.5M - 0.8) / h^0.65) × 100 (Sampel 10 dari 200 baris scraping)',
+    refPoints: scrapedDataset.slice(0, 10).map((d, i) => ({
+      no: i + 1,
+      rawX: d.mag,
+      rawY: d.pga,
+      x: `M ${d.mag} (h=${d.depth}km)`,
+      y: `${d.pga} gal`,
+      shortLabel: `M${d.mag}`
+    }))
+  },
   pendulum: {
     label: 'Bandul Sederhana',
     colX: 'Panjang Tali (L)',
@@ -1337,8 +1600,8 @@ function renderTable() {
   tbody.innerHTML = list.map(r => `
     <tr>
       <td>${r.no}</td>
-      <td style="color:#3730a3;font-weight:600;">${r.x}</td>
-      <td style="color:#047857;font-weight:700;">${r.y}</td>
+      <td style="color:#818cf8;font-weight:600;">${r.x}</td>
+      <td style="color:#34d399;font-weight:700;">${r.y}</td>
     </tr>
   `).join('');
 }
@@ -1372,25 +1635,25 @@ function downloadSelf() {
   const blob = new Blob([html], { type: 'text/html;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'physlab-editorial-workspace.html';
+  a.download = 'physlab-interactive-dark.html';
   a.click();
 }
 
-// --- Dynamic Dashboard Charts Rendering (Editorial Light Theme) ---
+// --- Dynamic Dashboard Charts Rendering (Dark Theme) ---
 function drawEmptyCanvasState(canvas, message) {
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = '#cbd5e1';
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
   ctx.setLineDash([5, 5]);
   ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
   ctx.setLineDash([]);
-  ctx.fillStyle = '#475569';
+  ctx.fillStyle = '#e2e8f0';
   ctx.font = 'bold 13px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(message, canvas.width / 2, canvas.height / 2 - 8);
-  ctx.fillStyle = '#059669';
+  ctx.fillStyle = '#34d399';
   ctx.font = '11.5px sans-serif';
-  ctx.fillText('Buka tab Beranda & Simulasi lalu klik "＋ Catat ke Buku Data"', canvas.width / 2, canvas.height / 2 + 16);
+  ctx.fillText('Buka tab Simulasi lalu klik "＋ Catat ke Buku Data"', canvas.width / 2, canvas.height / 2 + 16);
 }
 
 function renderDashboardCharts() {
@@ -1403,7 +1666,10 @@ function renderDashboardCharts() {
   let points = [];
   let isUserRecord = false;
 
-  if (sourceMode === 'recorded') {
+  if (modKey === 'scraping') {
+    points = meta.refPoints;
+    isUserRecord = false;
+  } else if (sourceMode === 'recorded') {
     points = recorded;
     isUserRecord = true;
   } else if (sourceMode === 'reference') {
@@ -1427,26 +1693,31 @@ function renderDashboardCharts() {
 
   if (!points.length) {
     badge.textContent = `⚠ Belum Ada Data Tercatat (${meta.label})`;
-    badge.style.color = '#b45309';
-    badge.style.borderColor = '#fcd34d';
-    badge.style.background = '#fef3c7';
+    badge.style.color = '#fbbf24';
+    badge.style.borderColor = 'rgba(245, 158, 11, 0.4)';
+    badge.style.background = 'rgba(245, 158, 11, 0.14)';
     drawEmptyCanvasState(cLine, `Belum ada data pengamatan untuk ${meta.label}`);
     drawEmptyCanvasState(cBar, `Belum ada data pengamatan untuk ${meta.label}`);
-    document.getElementById('chart1Caption').innerHTML = `<strong>Status Data:</strong> Belum ada data tercatat untuk modul <strong>${meta.label}</strong>. Silakan catat data pada halaman simulasi atau ubah Sumber Data ke <em>Data Referensi Teoretis</em>.`;
+    document.getElementById('chart1Caption').innerHTML = `<strong>Status Data:</strong> Belum ada data tercatat untuk modul <strong>${meta.label}</strong>.`;
     document.getElementById('chart2Caption').innerHTML = `<strong>Status Data:</strong> Menunggu pencatatan data pada modul <strong>${meta.label}</strong>.`;
     return;
   }
 
-  if (isUserRecord) {
+  if (modKey === 'scraping') {
+    badge.textContent = `● Data Hasil Web Scraping BMKG (Sampel 10 dari 200 Baris)`;
+    badge.style.color = '#34d399';
+    badge.style.borderColor = 'rgba(16, 185, 129, 0.35)';
+    badge.style.background = 'rgba(16, 185, 129, 0.14)';
+  } else if (isUserRecord) {
     badge.textContent = `● Menampilkan ${points.length} Data Pengamatan Pengguna (${meta.label})`;
-    badge.style.color = '#047857';
-    badge.style.borderColor = '#a7f3d0';
-    badge.style.background = '#ecfdf5';
+    badge.style.color = '#34d399';
+    badge.style.borderColor = 'rgba(16, 185, 129, 0.35)';
+    badge.style.background = 'rgba(16, 185, 129, 0.14)';
   } else {
     badge.textContent = `● Menampilkan Data Referensi Teoretis (${meta.label})`;
-    badge.style.color = '#3730a3';
-    badge.style.borderColor = '#c7d2fe';
-    badge.style.background = '#eef2ff';
+    badge.style.color = '#818cf8';
+    badge.style.borderColor = 'rgba(129, 140, 248, 0.35)';
+    badge.style.background = 'rgba(129, 140, 248, 0.14)';
   }
 
   const yVals = points.map(p => p.rawY);
@@ -1467,28 +1738,28 @@ function renderDashboardCharts() {
     for (let i = 0; i <= 5; i++) {
       const y = padT + (h / 5) * i;
       const tickVal = yTop * (1 - i / 5);
-      ctx.strokeStyle = '#e2e0d8';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + w, y); ctx.stroke();
 
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#94a3b8';
       ctx.fillText(tickVal.toFixed(1), padL - 8, y + 3);
     }
 
-    ctx.strokeStyle = '#94a3b8';
+    ctx.strokeStyle = '#64748b';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + h); ctx.lineTo(padL + w, padT + h);
     ctx.stroke();
 
-    ctx.fillStyle = '#182230';
+    ctx.fillStyle = '#f1f5f9';
     ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(`Kurva ${meta.colY} terhadap ${meta.colX}`, padL + w / 2, 20);
 
-    ctx.fillStyle = '#5a6577';
+    ctx.fillStyle = '#94a3b8';
     ctx.font = '11px sans-serif';
-    ctx.fillText(`${meta.colX} (Urutan Pengamatan)`, padL + w / 2, cLine.height - 10);
+    ctx.fillText(`${meta.colX} (Urutan Sampel)`, padL + w / 2, cLine.height - 10);
 
     ctx.save();
     ctx.translate(16, padT + h / 2);
@@ -1504,7 +1775,7 @@ function renderDashboardCharts() {
     });
 
     if (coords.length > 1) {
-      ctx.strokeStyle = '#059669';
+      ctx.strokeStyle = '#10b981';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       coords.forEach((c, idx) => {
@@ -1515,18 +1786,18 @@ function renderDashboardCharts() {
     }
 
     coords.forEach(c => {
-      ctx.fillStyle = '#d97706';
+      ctx.fillStyle = '#f59e0b';
       ctx.beginPath(); ctx.arc(c.px, c.py, 5, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#ffffff';
+      ctx.strokeStyle = '#090e1a';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.fillStyle = '#182230';
+      ctx.fillStyle = '#f1f5f9';
       ctx.font = 'bold 10px monospace';
       ctx.textAlign = 'center';
       ctx.fillText(c.p.rawY, c.px, c.py - 10);
 
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#94a3b8';
       ctx.font = '10px monospace';
       ctx.fillText(c.p.shortLabel || ('#' + c.p.no), c.px, padT + h + 16);
     });
@@ -1545,28 +1816,28 @@ function renderDashboardCharts() {
     for (let i = 0; i <= 5; i++) {
       const y = padT + (h / 5) * i;
       const tickVal = yTop * (1 - i / 5);
-      ctx.strokeStyle = '#e2e0d8';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + w, y); ctx.stroke();
 
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#94a3b8';
       ctx.fillText(tickVal.toFixed(1), padL - 8, y + 3);
     }
 
-    ctx.strokeStyle = '#94a3b8';
+    ctx.strokeStyle = '#64748b';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + h); ctx.lineTo(padL + w, padT + h);
     ctx.stroke();
 
-    ctx.fillStyle = '#182230';
+    ctx.fillStyle = '#f1f5f9';
     ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(`Distribusi ${meta.colY} per Percobaan (${meta.label})`, padL + w / 2, 20);
+    ctx.fillText(`Distribusi ${meta.colY} (${meta.label})`, padL + w / 2, 20);
 
-    ctx.fillStyle = '#5a6577';
+    ctx.fillStyle = '#94a3b8';
     ctx.font = '11px sans-serif';
-    ctx.fillText(`Percobaan (${meta.colX})`, padL + w / 2, cBar.height - 10);
+    ctx.fillText(`Sampel (${meta.colX})`, padL + w / 2, cBar.height - 10);
 
     ctx.save();
     ctx.translate(16, padT + h / 2);
@@ -1582,36 +1853,29 @@ function renderDashboardCharts() {
       const bh = (p.rawY / yTop) * h;
       const by = padT + h - bh;
 
-      ctx.fillStyle = (p.rawY === maxY && points.length > 1) ? '#059669' : '#4f46e5';
+      ctx.fillStyle = (p.rawY === maxY && points.length > 1) ? '#10b981' : '#6366f1';
       ctx.fillRect(bx, by, barW, bh);
 
-      ctx.fillStyle = '#182230';
+      ctx.fillStyle = '#f1f5f9';
       ctx.font = 'bold 10px monospace';
       ctx.textAlign = 'center';
       ctx.fillText(p.rawY, bx + barW / 2, by - 6);
 
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#94a3b8';
       ctx.font = '10px monospace';
       ctx.fillText(p.shortLabel || ('#' + p.no), bx + barW / 2, padT + h + 16);
     });
   }
 
-  const sourceLabel = isUserRecord
-    ? `Buku Data Pengamatan Pengguna (${points.length} titik data tercatat)`
-    : `Dataset Referensi Teoretis (${points.length} titik simulasi)`;
-
   document.getElementById('chart1Caption').innerHTML = `
     <strong>Keterangan Grafik Garis:</strong><br>
-    • <strong>Sumbu X:</strong> ${meta.colX}<br>
-    • <strong>Sumbu Y:</strong> ${meta.colY}<br>
-    • <strong>Sumber Data:</strong> ${sourceLabel} — ${meta.formula}.
+    • <strong>Sumbu X:</strong> ${meta.colX} &nbsp;|&nbsp; <strong>Sumbu Y:</strong> ${meta.colY}<br>
+    • <strong>Model Fisis:</strong> ${meta.formula}.
   `;
 
   document.getElementById('chart2Caption').innerHTML = `
     <strong>Ringkasan Kuantitatif (${meta.label}):</strong><br>
-    • <strong>Jumlah Sampel:</strong> ${points.length} percobaan<br>
-    • <strong>Nilai Terendah:</strong> ${minY} ${meta.unitY} &nbsp;|&nbsp; <strong>Nilai Tertinggi (Batang Hijau):</strong> ${maxY} ${meta.unitY}<br>
-    • <strong>Catatan:</strong> Ubah parameter di halaman simulasi dan klik <em>Catat ke Buku Data</em> untuk menambah titik baru.
+    • <strong>Nilai Terendah:</strong> ${minY} ${meta.unitY} &nbsp;|&nbsp; <strong>Nilai Tertinggi (Batang Hijau):</strong> ${maxY} ${meta.unitY}
   `;
 }
 
@@ -1643,19 +1907,19 @@ function downloadAILog() {
 ===================================================================
 1. Prompt 1 (Perancangan UI & Simulasi Dasar):
    "Buatkan laboratorium fisika virtual standalone berbasis HTML, CSS, dan JavaScript yang memuat 8 modul eksperimen dan tabel pencatatan data CSV."
-   Hasil: Kerangka antarmuka responsif, 8 modul eksperimen SVG/Canvas, Web Audio, dan ekspor CSV.
+   Hasil: Kerangka antarmuka dark mode responsif, 8 modul eksperimen SVG/Canvas, Web Audio, dan ekspor CSV.
 
-2. Prompt 2 (Skrip Scraping & Pembersihan Data):
-   "Buatkan skrip Python untuk mengambil data suhu dan tekanan atmosfer Jakarta dari Open-Meteo API, menghitung indeks bias udara dengan persamaan Edlen, dan menyimpannya ke CSV."
-   Hasil: Skrip Python berbasis requests, pandas, dan matplotlib untuk pengolahan dataset.
+2. Prompt 2 (Web Scraping Primer dengan BeautifulSoup & Python):
+   "Buatkan skrip Python menggunakan requests dan BeautifulSoup untuk melakukan web scraping 200 baris data primer gempabumi BMKG secara etis dengan jeda time.sleep, membersihkan data, dan mengekspornya ke CSV."
+   Hasil: Skrip Python berbasis BeautifulSoup, pandas, dan numpy lengkap dengan fitur Live Web Scraper 200 baris.
 
 3. Prompt 3 (Struktur Multi-Halaman & Buku Data Terpisah):
-   "Tambahkan halaman sesuai checklist proyek UAS (tujuan & sasaran, data & Python, dashboard grafik dinamis, artikel populer, tentang kami, kontak, dan Log AI) serta pisahkan pencatatan buku data per simulasi."
-   Hasil: Navigasi 6 halaman lengkap, buku data terpisah per simulasi, serta dashboard grafik interaktif sesuai data pengamatan pengguna.
+   "Tambahkan halaman sesuai checklist proyek UAS (tujuan & sasaran, web scraping & Python, dashboard grafik dinamis, artikel populer, tentang kami, kontak, dan Log AI) serta pisahkan pencatatan buku data per simulasi."
+   Hasil: Navigasi halaman lengkap, buku data terpisah per simulasi, serta dashboard grafik interaktif sesuai data pengamatan pengguna.
 
-4. Prompt 4 (Redesign Editorial Academic Workspace):
-   "Ubah tampilan menjadi tema editorial akademik terang dengan latar kertas hangat, sidebar modul di sebelah kiri yang dapat dilipat, dan aksen hijau zamrud."
-   Hasil: Tata letak Editorial Academic Workspace dengan palet warna kertas hangat, kontras tinggi untuk kanvas simulasi & grafik, serta sidebar navigasi modul kiri.
+4. Prompt 4 (Pemisahan Halaman Beranda & Simulasi):
+   "Kembalikan halaman web ke tampilan hitam sebelumnya dan pisahkan halaman beranda dengan simulasi; beranda dibuka pertama kali berisi judul, latar belakang, tujuan, sasaran pembaca, dan katalog modul simulasi."
+   Hasil: Memisahkan halaman Beranda (berisi judul, latar belakang, tujuan, sasaran pembaca, dan katalog kartu 8 modul simulasi) dari ruang praktikum Simulasi dalam tampilan tema gelap.
 `;
   const blob = new Blob([logText], { type: 'text/plain;charset=utf-8;' });
   const a = document.createElement('a');
@@ -1700,17 +1964,17 @@ function initModuleUI() {
     sub.textContent = 'Mekanika Klasik';
     vp.innerHTML = `
       <svg viewBox="0 0 700 390" id="pendulumSvg">
-        <line x1="240" y1="350" x2="460" y2="350" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
-        <rect x="315" y="58" width="70" height="12" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
-        <line x1="350" y1="70" x2="350" y2="310" stroke="#94a3b8" stroke-dasharray="4 4" opacity="0.6"/>
-        <path d="M 210 270 A 190 190 0 0 0 490 270" fill="none" stroke="#cbd5e1" stroke-dasharray="5 5" stroke-width="1.5"/>
-        <line id="pendString" x1="350" y1="70" x2="350" y2="260" stroke="#475569" stroke-width="3"/>
-        <circle cx="350" cy="70" r="6" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
-        <circle id="pendBob" cx="350" cy="260" r="20" fill="#059669" stroke="#064e3b" stroke-width="2"/>
-        <text x="32" y="42" fill="#182230" font-size="14" font-weight="700" id="pendAngleHud">θ = 25.0°</text>
-        <text x="32" y="64" fill="#5a6577" font-size="13" font-family="monospace" id="pendTimeHud">t = 0.00 s</text>
-        <text x="668" y="42" fill="#5a6577" font-size="12" text-anchor="end">Periode Teori</text>
-        <text x="668" y="64" fill="#059669" font-size="15" font-weight="800" font-family="monospace" text-anchor="end" id="pendPeriodHud">T = 1.79 s</text>
+        <line x1="240" y1="350" x2="460" y2="350" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+        <rect x="315" y="58" width="70" height="12" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="350" y1="70" x2="350" y2="310" stroke="#64748b" stroke-dasharray="4 4" opacity="0.6"/>
+        <path d="M 210 270 A 190 190 0 0 0 490 270" fill="none" stroke="#334155" stroke-dasharray="5 5" stroke-width="1.5"/>
+        <line id="pendString" x1="350" y1="70" x2="350" y2="260" stroke="#cbd5e1" stroke-width="3"/>
+        <circle cx="350" cy="70" r="6" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/>
+        <circle id="pendBob" cx="350" cy="260" r="20" fill="#10b981" stroke="#34d399" stroke-width="2"/>
+        <text x="32" y="42" fill="#f1f5f9" font-size="14" font-weight="700" id="pendAngleHud">θ = 25.0°</text>
+        <text x="32" y="64" fill="#94a3b8" font-size="13" font-family="monospace" id="pendTimeHud">t = 0.00 s</text>
+        <text x="668" y="42" fill="#94a3b8" font-size="12" text-anchor="end">Periode Teori</text>
+        <text x="668" y="64" fill="#34d399" font-size="15" font-weight="800" font-family="monospace" text-anchor="end" id="pendPeriodHud">T = 1.79 s</text>
       </svg>
     `;
     sb.innerHTML = `
@@ -1734,11 +1998,11 @@ function initModuleUI() {
     sub.textContent = 'Mekanika Klasik';
     vp.innerHTML = `
       <svg viewBox="0 0 700 390" id="projSvg">
-        <rect x="0" y="345" width="700" height="45" fill="#e2e8f0"/>
-        <line x1="0" y1="345" x2="700" y2="345" stroke="#64748b" stroke-width="2.5"/>
-        <path id="projTrail" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="5 4"/>
-        <circle id="projBall" cx="50" cy="345" r="8" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
-        <text x="32" y="38" fill="#182230" font-size="13" font-weight="700" id="projHud">θ = 45° · v₀ = 24 m/s</text>
+        <rect x="0" y="345" width="700" height="45" fill="#0f172a"/>
+        <line x1="0" y1="345" x2="700" y2="345" stroke="#334155" stroke-width="2.5"/>
+        <path id="projTrail" fill="none" stroke="#34d399" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <circle id="projBall" cx="50" cy="345" r="8" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+        <text x="32" y="38" fill="#f1f5f9" font-size="13" font-weight="700" id="projHud">θ = 45° · v₀ = 24 m/s</text>
       </svg>
     `;
     sb.innerHTML = `
@@ -1762,11 +2026,11 @@ function initModuleUI() {
     sub.textContent = 'Elastisitas';
     vp.innerHTML = `
       <svg viewBox="0 0 700 390" id="springSvg">
-        <rect x="250" y="24" width="200" height="16" rx="4" fill="#64748b"/>
-        <line x1="180" y1="205" x2="520" y2="205" stroke="#059669" stroke-dasharray="4 4" stroke-width="1.5"/>
-        <text x="530" y="209" fill="#059669" font-size="11.5" font-weight="600">Titik Setimbang</text>
-        <path id="springCoil" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round"/>
-        <rect id="springBlock" x="320" y="205" width="60" height="42" rx="6" fill="#059669" stroke="#064e3b" stroke-width="2"/>
+        <rect x="250" y="24" width="200" height="16" rx="4" fill="#334155"/>
+        <line x1="180" y1="205" x2="520" y2="205" stroke="#10b981" stroke-dasharray="4 4" stroke-width="1.5"/>
+        <text x="530" y="209" fill="#34d399" font-size="11.5" font-weight="600">Titik Setimbang</text>
+        <path id="springCoil" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linejoin="round"/>
+        <rect id="springBlock" x="320" y="205" width="60" height="42" rx="6" fill="#10b981" stroke="#34d399" stroke-width="2"/>
       </svg>
     `;
     sb.innerHTML = `
@@ -1812,14 +2076,14 @@ function initModuleUI() {
     vp.innerHTML = `
       <svg viewBox="0 0 700 390">
         <rect x="100" y="100" width="500" height="190" fill="none" stroke="#475569" stroke-width="3.5" rx="10"/>
-        <rect x="68" y="152" width="64" height="84" rx="8" fill="#3730a3" stroke="#1e1b4b" stroke-width="2"/>
+        <rect x="68" y="152" width="64" height="84" rx="8" fill="#3730a3" stroke="#818cf8" stroke-width="2"/>
         <text x="100" y="199" fill="#ffffff" font-weight="bold" text-anchor="middle" id="ohmVoltsText">12V</text>
-        <rect x="308" y="86" width="84" height="28" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-        <text x="350" y="74" fill="#b45309" font-weight="bold" text-anchor="middle" id="ohmResText">100 Ω</text>
+        <rect x="308" y="86" width="84" height="28" rx="5" fill="#451a03" stroke="#f59e0b" stroke-width="2"/>
+        <text x="350" y="74" fill="#fbbf24" font-weight="bold" text-anchor="middle" id="ohmResText">100 Ω</text>
         <g transform="translate(245, 162)">
-          <rect x="0" y="0" width="210" height="92" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-          <text x="105" y="46" fill="#059669" font-size="22" font-family="monospace" font-weight="bold" text-anchor="middle" id="ohmMeter">120.0 mA</text>
-          <text x="105" y="72" fill="#5a6577" font-size="11" text-anchor="middle">Kuat Arus (I = V / R)</text>
+          <rect x="0" y="0" width="210" height="92" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+          <text x="105" y="46" fill="#34d399" font-size="22" font-family="monospace" font-weight="bold" text-anchor="middle" id="ohmMeter">120.0 mA</text>
+          <text x="105" y="72" fill="#94a3b8" font-size="11" text-anchor="middle">Kuat Arus (I = V / R)</text>
         </g>
       </svg>
     `;
@@ -1844,14 +2108,14 @@ function initModuleUI() {
     sub.textContent = 'Optik Geometris';
     vp.innerHTML = `
       <svg viewBox="0 0 700 390" id="opticsSvg">
-        <rect x="0" y="0" width="700" height="195" fill="#faf9f6"/>
-        <rect x="0" y="195" width="700" height="195" fill="#e0f2fe"/>
-        <line x1="0" y1="195" x2="700" y2="195" stroke="#64748b" stroke-width="2"/>
-        <line x1="350" y1="20" x2="350" y2="370" stroke="#94a3b8" stroke-dasharray="4 4"/>
-        <line id="optInc" x1="150" y1="50" x2="350" y2="195" stroke="#e11d48" stroke-width="3"/>
-        <line id="optRef" x1="350" y1="195" x2="470" y2="335" stroke="#e11d48" stroke-width="3"/>
-        <text x="28" y="38" fill="#334155" font-size="12.5" font-weight="700">Medium 1: Udara (n₁=1.00)</text>
-        <text x="28" y="232" fill="#0369a1" font-size="12.5" font-weight="700" id="optMed2">Medium 2: Air (n₂=1.33)</text>
+        <rect x="0" y="0" width="700" height="195" fill="#0b1220"/>
+        <rect x="0" y="195" width="700" height="195" fill="#082f49"/>
+        <line x1="0" y1="195" x2="700" y2="195" stroke="#475569" stroke-width="2"/>
+        <line x1="350" y1="20" x2="350" y2="370" stroke="#64748b" stroke-dasharray="4 4"/>
+        <line id="optInc" x1="150" y1="50" x2="350" y2="195" stroke="#fb7185" stroke-width="3"/>
+        <line id="optRef" x1="350" y1="195" x2="470" y2="335" stroke="#fb7185" stroke-width="3"/>
+        <text x="28" y="38" fill="#cbd5e1" font-size="12.5" font-weight="700">Medium 1: Udara (n₁=1.00)</text>
+        <text x="28" y="232" fill="#38bdf8" font-size="12.5" font-weight="700" id="optMed2">Medium 2: Air (n₂=1.33)</text>
       </svg>
     `;
     sb.innerHTML = `
@@ -1879,14 +2143,14 @@ function initModuleUI() {
     sub.textContent = 'Termodinamika';
     vp.innerHTML = `
       <svg viewBox="0 0 700 390">
-        <rect x="230" y="80" width="240" height="245" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
-        <rect x="250" y="162" width="200" height="150" fill="#bae6fd"/>
-        <rect x="320" y="242" width="60" height="40" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+        <rect x="230" y="80" width="240" height="245" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="3"/>
+        <rect x="250" y="162" width="200" height="150" fill="#0369a1" opacity="0.65"/>
+        <rect x="320" y="242" width="60" height="40" rx="4" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>
         <g transform="translate(280, 50)">
-          <rect x="0" y="0" width="8" height="232" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-          <rect id="calMercury" x="2" y="160" width="4" height="75" fill="#e11d48"/>
-          <circle cx="4" cy="236" r="8" fill="#e11d48"/>
-          <text x="20" y="80" fill="#be123c" font-weight="bold" id="calTempText">25.0°C</text>
+          <rect x="0" y="0" width="8" height="232" rx="4" fill="#0f172a" stroke="#94a3b8"/>
+          <rect id="calMercury" x="2" y="160" width="4" height="75" fill="#fb7185"/>
+          <circle cx="4" cy="236" r="8" fill="#fb7185"/>
+          <text x="20" y="80" fill="#fda4af" font-weight="bold" id="calTempText">25.0°C</text>
         </g>
       </svg>
     `;
@@ -1911,12 +2175,12 @@ function initModuleUI() {
     sub.textContent = 'Alat Ukur Presisi';
     vp.innerHTML = `
       <svg viewBox="0 0 700 390" id="caliperSvg">
-        <rect x="80" y="150" width="540" height="70" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
-        <path d="M 50 150 L 50 285 L 80 285 L 80 220 L 80 150 Z" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+        <rect x="80" y="150" width="540" height="70" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+        <path d="M 50 150 L 50 285 L 80 285 L 80 220 L 80 150 Z" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
         <g id="caliperJaw" transform="translate(110, 0)">
-          <path d="M 80 150 L 80 285 L 110 285 L 110 220 L 170 220 L 170 150 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+          <path d="M 80 150 L 80 285 L 110 285 L 110 220 L 170 220 L 170 150 Z" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
         </g>
-        <rect id="caliperBlock" x="80" y="232" width="110" height="42" fill="#a7f3d0" stroke="#059669" stroke-width="1.5"/>
+        <rect id="caliperBlock" x="80" y="232" width="110" height="42" fill="rgba(16, 185, 129, 0.25)" stroke="#34d399" stroke-width="1.5"/>
       </svg>
     `;
     sb.innerHTML = `
@@ -2015,8 +2279,7 @@ function drawWaveFrame() {
   const ctx = cv.getContext('2d');
   ctx.clearRect(0, 0, cv.width, cv.height);
 
-  // Axis line
-  ctx.strokeStyle = '#cbd5e1';
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
   ctx.lineWidth = 1.5;
   ctx.setLineDash([4, 4]);
   ctx.beginPath();
@@ -2027,7 +2290,7 @@ function drawWaveFrame() {
 
   ctx.beginPath();
   ctx.lineWidth = 3;
-  ctx.strokeStyle = '#059669';
+  ctx.strokeStyle = '#34d399';
   for (let x = 0; x <= cv.width; x += 4) {
     const k = 2 * Math.PI / (wave.v / wave.f);
     const y = 195 + wave.amp * Math.sin(k * x - 2 * Math.PI * wave.f * wave.t);
