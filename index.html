@@ -11,7 +11,6 @@
   --panel2: #172541;
   --line: #263957;
   --text: #edf4ff;
-  
   --muted: #a7b7d0;
   --cyan: #5ee7f7;
   --blue: #7395ff;
@@ -316,6 +315,13 @@ pre.code-block {
   border-radius: 99px;
   margin-bottom: 8px;
 }
+.team-nim {
+  font-family: monospace;
+  font-size: 12px;
+  color: var(--green);
+  margin-bottom: 6px;
+  display: block;
+}
 
 table { width: 100%; border-collapse: collapse; font-size: 12px; }
 th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; }
@@ -383,11 +389,11 @@ footer {
       <div class="badge-ok">● Akses Publik & Offline Ready</div>
     </div>
 
-    <!-- Checklist 1: Tujuan Website & Sasaran Pembaca di Halaman Utama -->
+    <!-- Tujuan Website & Sasaran Pembaca di Halaman Utama -->
     <div class="goal-grid">
       <div class="goal-card">
         <h4>🎯 Tujuan Website</h4>
-        <p>Menyediakan media praktikum fisika virtual yang interaktif, transparan secara matematis, dan terintegrasi dengan pencatatan data pengamatan, visualisasi grafik, serta pengolahan data komputasi (Python/CSV) tanpa ketergantungan pada perangkat lunak berbayar.</p>
+        <p>Menciptakan sebuah ruang belajar yang interaktif bagi wilayah 3T. Selain itu, memahami konsep fisika lewat simulasi interaktif, tanpa alat lab dan tanpa internet. Cukup ubah parameter, amati hasilnya, catat data, lalu cetak laporan praktikum.</p>
       </div>
       <div class="goal-card">
         <h4>🎓 Sasaran Pembaca & Pengguna</h4>
@@ -434,19 +440,23 @@ footer {
           <div class="content" id="sidebarControls"></div>
         </div>
 
-        <!-- Live Observations Table -->
+        <!-- Live Observations Table (Terpisah per Modul) -->
         <div class="panel">
           <div class="panel-head">
-            <h3>📋 Buku Data Pengamatan</h3>
+            <h3 id="dataBookTitle">📋 Buku Data: Bandul Sederhana</h3>
             <button onclick="clearData()" style="padding:4px 8px;font-size:10px;">Hapus</button>
           </div>
           <div style="max-height:180px;overflow-y:auto;">
             <table>
               <thead>
-                <tr><th>No</th><th>Variabel X</th><th>Variabel Y</th></tr>
+                <tr>
+                  <th style="width:45px;">No</th>
+                  <th id="dataColX">Panjang Tali (L)</th>
+                  <th id="dataColY">Periode (T)</th>
+                </tr>
               </thead>
               <tbody id="dataTableBody">
-                <tr><td colspan="3" style="text-align:center;color:var(--muted);padding:18px;">Belum ada data pengamatan tercatat.</td></tr>
+                <tr><td colspan="3" style="text-align:center;color:var(--muted);padding:18px;">Belum ada data pengamatan untuk modul ini.</td></tr>
               </tbody>
             </table>
           </div>
@@ -687,37 +697,47 @@ plt.savefig("grafik_suhu_fisika.png", dpi=300)</pre>
       <div>
         <div class="eyebrow">PROFIL TIM & UMPAN BALIK</div>
         <h2>Tentang Kami & <span style="color:var(--cyan)">Kontak Pembaca</span></h2>
-        <p>Informasi pembagian tugas pengembang proyek serta saluran umpan balik untuk pengembangan laboratorium virtual ke depan.</p>
+        <p>Informasi pembagian tugas pengembang proyek Kelompok 9 serta saluran umpan balik untuk pengembangan laboratorium virtual ke depan.</p>
       </div>
     </div>
 
-    <!-- Pembagian Peran Anggota -->
+    <!-- Pembagian Peran Anggota Kelompok 9 -->
     <div class="panel">
       <div class="panel-head">
-        <h3>👥 Pembagian Peran Anggota Tim</h3>
+        <h3>👥 Pembagian Peran Anggota — Kelompok 9</h3>
         <span style="font-size:11px;color:var(--muted)">Program Studi Fisika — Universitas Negeri Jakarta</span>
       </div>
       <div class="content">
         <div class="team-grid">
           <div class="team-card">
             <span class="team-role">Ketua & Lead Developer</span>
-            <h4 style="font-size:15px;margin-bottom:4px;">Ikbal Hasani</h4>
+            <h4 style="font-size:15px;margin-bottom:2px;">Ikbal Hasani</h4>
+            <span class="team-nim">NIM: 1306625091</span>
             <p style="font-size:12px;color:var(--muted);line-height:1.5;">Merancang arsitektur simulasi fisika interaktif (HTML5 Canvas/SVG & JavaScript), pemodelan persamaan fisis, serta integrasi ekspor data CSV.</p>
           </div>
           <div class="team-card">
             <span class="team-role">Data Engineer & Python</span>
-            <h4 style="font-size:15px;margin-bottom:4px;">Anov Vanesa Joyce Siregar</h4>
+            <h4 style="font-size:15px;margin-bottom:2px;">Alifizwa Naksa</h4>
+            <span class="team-nim">NIM: 1306625097</span>
             <p style="font-size:12px;color:var(--muted);line-height:1.5;">Melakukan scraping data meteorologi-geofisika, pembersihan dataset dengan Pandas, serta penyusunan notebook Google Colab.</p>
           </div>
           <div class="team-card">
             <span class="team-role">Visualisasi & Dashboard</span>
-            <h4 style="font-size:15px;margin-bottom:4px;">Nadya Tasya Ramadhani</h4>
-            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Mendesain visualisasi grafik interaktif, kalibrasi skala pengukuran, serta pengujian fungsionalitas seluruh modul simulasi.</p>
+            <h4 style="font-size:15px;margin-bottom:2px;">Nadya Tasya Ramadhani</h4>
+            <span class="team-nim">NIM: 1306625047</span>
+            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Mendesain visualisasi grafik interaktif pada Dashboard, kalibrasi skala pengukuran, serta pengujian fungsionalitas seluruh modul simulasi.</p>
           </div>
           <div class="team-card">
-            <span class="team-role">Penulis Artikel & Dokumentasi</span>
-            <h4 style="font-size:15px;margin-bottom:4px;">Devandi Rifqitama</h4>
-            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Menyusun artikel populer berbasis temuan data, kurasi rujukan ilmiah, serta dokumentasi riwayat prompt Log AI.</p>
+            <span class="team-role">Penulis Artikel Populer</span>
+            <h4 style="font-size:15px;margin-bottom:2px;">Anov Vanesa Joyce Siregar</h4>
+            <span class="team-nim">NIM: 1306625077</span>
+            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Menyusun artikel populer berbasis temuan data eksperimen dan melakukan kurasi daftar rujukan ilmiah.</p>
+          </div>
+          <div class="team-card">
+            <span class="team-role">Dokumentasi & Log AI</span>
+            <h4 style="font-size:15px;margin-bottom:2px;">Tania Putri Aurellia</h4>
+            <span class="team-nim">NIM: 1306625095</span>
+            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Menyusun dokumentasi riwayat prompt Log AI, tata letak presentasi kelompok, serta pengendalian mutu kelengkapan website.</p>
           </div>
         </div>
       </div>
@@ -761,14 +781,7 @@ plt.savefig("grafik_suhu_fisika.png", dpi=300)</pre>
           <h3>💬 Riwayat Feedback Masuk</h3>
         </div>
         <div class="content" id="feedbackList">
-          <div class="callout">
-            <strong>Dr. Hendra Kusuma (Dosen Penguji)</strong> — <em>Keseluruhan Website</em><br>
-            <span style="color:var(--muted);font-size:12px;">"Simulasi berjalan responsif dan fitur pencatatan data langsung ke CSV sangat membantu verifikasi praktikum."</span>
-          </div>
-          <div class="callout">
-            <strong>Siti Rahmawati (Mahasiswa Fisika)</strong> — <em>Simulasi Gelombang & Optik</em><br>
-            <span style="color:var(--muted);font-size:12px;">"Visualisasi pembiasan Snellius pada medium air, kaca, dan intan sangat jelas untuk memahami sudut kritis."</span>
-          </div>
+          <p id="emptyFeedbackMsg" style="text-align:center;color:var(--muted);font-size:12.5px;padding:32px 12px;">Belum ada feedback masuk. Silakan kirim masukan Anda melalui formulir di samping.</p>
         </div>
       </div>
     </div>
@@ -830,7 +843,7 @@ plt.savefig("grafik_suhu_fisika.png", dpi=300)</pre>
 </main>
 
 <footer>
-  PhysLab Interactive · Laboratorium Fisika Virtual & Analisis Data · Dapat Diakses Publik & Offline
+  PhysLab Interactive · Kelompok 9 Fisika UNJ · Laboratorium Fisika Virtual & Analisis Data
 </footer>
 
 <script>
@@ -922,7 +935,6 @@ function copyPythonCode() {
 
 // --- Dashboard Charts Rendering ---
 function renderDashboardCharts() {
-  // Chart 1: L vs T^2
   const c1 = document.getElementById('chartPendulum');
   if (c1) {
     const ctx = c1.getContext('2d');
@@ -931,7 +943,6 @@ function renderDashboardCharts() {
     const w = c1.width - padL - padR;
     const h = c1.height - padT - padB;
 
-    // Grid & Axes
     ctx.strokeStyle = '#243856';
     ctx.lineWidth = 1;
     for (let i = 0; i <= 5; i++) {
@@ -944,7 +955,6 @@ function renderDashboardCharts() {
     ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + h); ctx.lineTo(padL + w, padT + h);
     ctx.stroke();
 
-    // Title & Labels
     ctx.fillStyle = '#edf4ff';
     ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'center';
@@ -958,7 +968,6 @@ function renderDashboardCharts() {
     ctx.fillText('Periode Kuadrat T² (s²)', 0, 0);
     ctx.restore();
 
-    // Data points (L from 0.2 to 2.0)
     const pts = [0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.5, 1.8, 2.0].map(L => {
       const T = 2 * Math.PI * Math.sqrt(L / 9.81);
       return { x: L, y: T * T };
@@ -986,7 +995,6 @@ function renderDashboardCharts() {
     });
   }
 
-  // Chart 2: Projectile Range vs Angle
   const c2 = document.getElementById('chartProjectile');
   if (c2) {
     const ctx = c2.getContext('2d');
@@ -1048,6 +1056,9 @@ function submitFeedback(e) {
   const mod = document.getElementById('fbModule').value;
   const msg = document.getElementById('fbMessage').value.trim();
 
+  const emptyMsg = document.getElementById('emptyFeedbackMsg');
+  if (emptyMsg) emptyMsg.remove();
+
   const list = document.getElementById('feedbackList');
   const item = document.createElement('div');
   item.className = 'callout';
@@ -1061,8 +1072,8 @@ function submitFeedback(e) {
 }
 
 function downloadAILog() {
-  const logText = `LAMPIRAN LOG AI — PROYEK WEBSITE PHYSLAB INTERACTIVE
-======================================================
+  const logText = `LAMPIRAN LOG AI — PROYEK WEBSITE PHYSLAB INTERACTIVE (KELOMPOK 9)
+===================================================================
 1. Prompt 1 (Perancangan UI & Simulasi Dasar):
    "Buatkan laboratorium fisika virtual standalone berbasis HTML, CSS, dan JavaScript dengan tema gelap yang memuat 8 modul eksperimen dan tabel pencatatan data CSV."
    Hasil: Kerangka antarmuka responsif, 8 modul eksperimen SVG/Canvas, Web Audio, dan ekspor CSV.
@@ -1082,55 +1093,85 @@ function downloadAILog() {
   a.click();
 }
 
-// --- Data Table State ---
-let observations = [];
+// --- Data Table State (Terpisah per Modul Simulasi) ---
+const moduleMetadata = {
+  pendulum:    { label: 'Bandul Sederhana',    colX: 'Panjang Tali (L)',  colY: 'Periode (T)' },
+  projectile:  { label: 'Gerak Proyektil',     colX: 'Sudut Elevasi (θ)', colY: 'Jarak Jangkauan (X)' },
+  spring:      { label: 'Osilasi Pegas',       colX: 'Massa Beban (m)',   colY: 'Periode (T)' },
+  wave:        { label: 'Gelombang Tali',      colX: 'Frekuensi (f)',     colY: 'Panjang Gelombang (λ)' },
+  ohm:         { label: 'Hukum Ohm DC',        colX: 'Tegangan (V)',      colY: 'Kuat Arus (I)' },
+  optics:      { label: 'Pembiasan Snellius',  colX: 'Sudut Datang (θ₁)', colY: 'Sudut Bias (θ₂)' },
+  calorimeter: { label: 'Kalorimeter Panas',   colX: 'Massa Logam (m)',   colY: 'Suhu Kesetimbangan (Tf)' },
+  caliper:     { label: 'Jangka Sorong',       colX: 'Bukaan Rahang',     colY: 'Hasil Pembacaan' }
+};
+
+let observationsByMod = {
+  pendulum: [],
+  projectile: [],
+  spring: [],
+  wave: [],
+  ohm: [],
+  optics: [],
+  calorimeter: [],
+  caliper: []
+};
 
 function recordData() {
   playBeep(880, 0.15);
-  let xName = '', yName = '';
+  let xVal = '', yVal = '';
 
   if (currentMod === 'pendulum') {
-    xName = 'Panjang L: ' + pendulum.L.toFixed(2) + ' m';
-    yName = 'Periode T: ' + (2 * Math.PI * Math.sqrt(pendulum.L / pendulum.g)).toFixed(3) + ' s';
+    xVal = pendulum.L.toFixed(2) + ' m';
+    yVal = (2 * Math.PI * Math.sqrt(pendulum.L / pendulum.g)).toFixed(3) + ' s';
   } else if (currentMod === 'projectile') {
     const aRad = projectile.angle * Math.PI / 180;
     const range = (projectile.v * projectile.v * Math.sin(2 * aRad)) / 9.81;
-    xName = 'Sudut θ: ' + projectile.angle + '°';
-    yName = 'Jarak X: ' + range.toFixed(1) + ' m';
+    xVal = projectile.angle + '° (v₀=' + projectile.v + ' m/s)';
+    yVal = range.toFixed(1) + ' m';
   } else if (currentMod === 'spring') {
     const T = 2 * Math.PI * Math.sqrt(spring.m / spring.k);
-    xName = 'Massa m: ' + spring.m.toFixed(2) + ' kg';
-    yName = 'Periode T: ' + T.toFixed(2) + ' s';
+    xVal = spring.m.toFixed(2) + ' kg (k=' + spring.k + ' N/m)';
+    yVal = T.toFixed(2) + ' s';
   } else if (currentMod === 'wave') {
-    xName = 'Frekuensi: ' + wave.f.toFixed(1) + ' Hz';
-    yName = 'Panjang λ: ' + (wave.v / wave.f).toFixed(1) + ' px';
+    xVal = wave.f.toFixed(1) + ' Hz';
+    yVal = (wave.v / wave.f).toFixed(1) + ' px';
   } else if (currentMod === 'ohm') {
-    xName = 'Tegangan: ' + ohm.V + ' V';
-    yName = 'Arus: ' + ((ohm.V / ohm.R) * 1000).toFixed(1) + ' mA';
+    xVal = ohm.V + ' V (R=' + ohm.R + ' Ω)';
+    yVal = ((ohm.V / ohm.R) * 1000).toFixed(1) + ' mA';
   } else if (currentMod === 'optics') {
     const theta2 = (Math.asin(Math.min(1, (1.0 / optics.n2) * Math.sin(optics.theta1 * Math.PI / 180))) * 180 / Math.PI).toFixed(1);
-    xName = 'Sudut Datang: ' + optics.theta1 + '°';
-    yName = 'Sudut Bias: ' + theta2 + '°';
+    xVal = optics.theta1 + '° (n₂=' + optics.n2.toFixed(2) + ')';
+    yVal = theta2 + '°';
   } else if (currentMod === 'calorimeter') {
     const Tf = ((cal.mm * cal.cm * cal.tm + cal.mw * 4184 * cal.tw) / (cal.mm * cal.cm + cal.mw * 4184)).toFixed(1);
-    xName = 'Massa Logam: ' + (cal.mm * 1000).toFixed(0) + ' g';
-    yName = 'Suhu Akhir: ' + Tf + ' °C';
+    xVal = (cal.mm * 1000).toFixed(0) + ' g (T₀=' + cal.tm + '°C)';
+    yVal = Tf + ' °C';
   } else if (currentMod === 'caliper') {
-    xName = 'Pengukuran Rahang';
-    yName = caliper.val.toFixed(2) + ' mm';
+    xVal = 'Skala Utama + Nonius';
+    yVal = caliper.val.toFixed(2) + ' mm';
   }
 
-  observations.push({ no: observations.length + 1, x: xName, y: yName });
+  const list = observationsByMod[currentMod];
+  list.push({ no: list.length + 1, x: xVal, y: yVal });
   renderTable();
 }
 
 function renderTable() {
+  const meta = moduleMetadata[currentMod];
+  const titleEl = document.getElementById('dataBookTitle');
+  const colXEl = document.getElementById('dataColX');
+  const colYEl = document.getElementById('dataColY');
+  if (titleEl) titleEl.textContent = '📋 Buku Data: ' + meta.label;
+  if (colXEl) colXEl.textContent = meta.colX;
+  if (colYEl) colYEl.textContent = meta.colY;
+
+  const list = observationsByMod[currentMod] || [];
   const tbody = document.getElementById('dataTableBody');
-  if (!observations.length) {
-    tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:18px;">Belum ada data pengamatan tercatat.</td></tr>';
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:18px;">Belum ada data pengamatan untuk <strong>${meta.label}</strong>.</td></tr>`;
     return;
   }
-  tbody.innerHTML = observations.map(r => `
+  tbody.innerHTML = list.map(r => `
     <tr>
       <td>${r.no}</td>
       <td style="color:#5ee7f7;">${r.x}</td>
@@ -1140,17 +1181,22 @@ function renderTable() {
 }
 
 function clearData() {
-  observations = [];
+  observationsByMod[currentMod] = [];
   renderTable();
 }
 
 function exportCSV() {
-  if (!observations.length) { alert('Catat minimal 1 data pengamatan terlebih dahulu!'); return; }
-  let csv = 'No,Variabel Bebas (X),Variabel Terikat (Y)\n' + observations.map(r => `${r.no},"${r.x}","${r.y}"`).join('\n');
+  const meta = moduleMetadata[currentMod];
+  const list = observationsByMod[currentMod] || [];
+  if (!list.length) {
+    alert(`Catat minimal 1 data pengamatan pada modul ${meta.label} terlebih dahulu!`);
+    return;
+  }
+  let csv = `No,"${meta.colX}","${meta.colY}"\n` + list.map(r => `${r.no},"${r.x}","${r.y}"`).join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'data-praktikum-fisika.csv';
+  a.download = `data-praktikum-${currentMod}.csv`;
   a.click();
 }
 
@@ -1189,6 +1235,7 @@ function switchModule(mod, btn) {
   document.querySelectorAll('.mod-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
   initModuleUI();
+  renderTable();
 }
 
 function initModuleUI() {
@@ -1211,7 +1258,7 @@ function initModuleUI() {
     `;
     sb.innerHTML = `
       <div class="field">
-        <div class="field-top"><label>Panjang Tali (L)</label><span class="val" id="pLVal">0.80 m</span></div>
+        <div class="field-top"><label>Panjang Tali (L)</label><span class="val" id="pLVal">${pendulum.L.toFixed(2)} m</span></div>
         <input type="range" min="0.2" max="2.0" step="0.05" value="${pendulum.L}" oninput="pendulum.L=parseFloat(this.value);document.getElementById('pLVal').textContent=pendulum.L.toFixed(2)+' m';updatePendulum();">
       </div>
       <div class="field">
@@ -1660,6 +1707,7 @@ function onReset() {
 // Start
 populateScrapedTable();
 initModuleUI();
+renderTable();
 animId = requestAnimationFrame(mainLoop);
 </script>
 </body>
