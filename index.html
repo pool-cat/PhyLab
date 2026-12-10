@@ -454,7 +454,17 @@ pre.code-block {
 
 .article-body { line-height: 1.75; font-size: 14.5px; color: var(--text); display: flex; flex-direction: column; gap: 14px; }
 .article-body h4 { color: var(--accent-hover); font-size: 16.5px; margin-top: 6px; }
-.ref-list { padding-left: 20px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+.formula-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: var(--font-kode);
+  font-size: 13.5px;
+  color: var(--accent-hover);
+}
+.ref-list { padding-left: 20px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; word-break: break-word; }
 
 .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 .team-card { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
@@ -577,7 +587,7 @@ footer {
       </div>
       <div class="info-card">
         <h4>🎯 Tujuan Website</h4>
-        <p>Mencipatakan sebuah ruang belajar yang interraktif bagi wilayah 3T. Selain itu, memahaami konsep fisika lewat simulasi interaktif, tanpa alat lab dan tanpa internet. Cukup ubah parameter, amati hasilnya, catat data, lalu cetak laporan praktikum.</p>
+        <p>Menciptakan sebuah ruang belajar yang interaktif bagi wilayah 3T. Selain itu, memahami konsep fisika lewat simulasi interaktif, tanpa alat lab dan tanpa internet. Cukup ubah parameter, amati hasilnya, catat data, lalu cetak laporan praktikum.</p>
       </div>
       <div class="info-card">
         <h4>🎓 Sasaran Pembaca & Pengguna</h4>
@@ -941,43 +951,143 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
   <section id="page-article" class="page-section">
     <div class="intro">
       <div>
-        <div class="eyebrow">DATA STORYTELLING & ARTIKEL POPULER</div>
-        <h2>Artikel Populer: <span style="color:var(--accent-hover)">Dari Data Scraping & Simulasi ke Pemahaman Fisis</span></h2>
-        <p>Narasi data populer yang disusun berdasarkan hasil web scraping seismik-geofisika BMKG (200 baris) dan pengujian simulasi mekanika.</p>
+        <div class="eyebrow">DATA STORYTELLING & ARTIKEL POPULER · KELOMPOK 9</div>
+        <h2>Artikel Website: <span style="color:var(--accent-hover)">PhysLab Interactive</span></h2>
+        <p>Kajian teori dan rujukan ilmiah untuk seluruh 8 modul praktikum laboratorium fisika virtual — Kelompok 9 Data Raya Pemrograman.</p>
       </div>
     </div>
 
     <div class="grid-2">
+      <!-- ARTIKEL 1: BANDUL MATEMATIS -->
       <article class="panel">
         <div class="panel-head">
-          <h3>📝 Artikel 1: Analisis pengaruh panjang tali terhadap frekuensi pada pendulum sederhana. </h3>
-          <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Bandul Sederhana</span>
+          <h3>🪀 1. Bandul Matematis</h3>
+          <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Mekanika Klasik</span>
         </div>
         <div class="content article-body">
-          <p>Berdasarkan pengujian pada modul <strong>Gerak Proyektil</strong> dan grafik analisis pada Dashboard, lintasan benda yang ditembakkan dengan kecepatan awal tetap <em>v₀</em> = 24 m/s menghasilkan kurva jangkauan simetris terhadap sudut 45°. Pada sudut 15° dan 75°, jarak tempuh horizontal tercatat identik sebesar 29,36 meter, sedangkan pada sudut 45° jaraknya mencapai puncak 58,72 meter.</p>
-          <h4>Interpretasi Fisis Temuan Data</h4>
-          <p>Fenomena ini terjadi karena gerak parabola merupakan superposisi dari gerak lurus beraturan pada sumbu horizontal dan gerak lurus berubah beraturan pada sumbu vertikal. Sudut kecil memberikan kecepatan horizontal besar namun waktu terbang terlalu singkat. Sebaliknya, sudut besar memperpanjang waktu di udara tetapi mengorbankan komponen kecepatan mendatar. Sudut 45° menyeimbangkan fungsi trigonometri sin(2θ) = 1 sehingga menghasilkan transfer momentum horizontal paling optimal dalam ruang vakum ideal.</p>
+          <p>Gerak harmonik sederhana (GHS) adalah gerak atau getaran periodik yang stabil dengan simpangan, periode, amplitudo, dan frekuensi. Selama periode tertentu, benda bergetar bergerak secara osilasi, yang memungkinkan benda kembali ke bentuk dan keadaan sebelumnya. Gerak osilasi terdiri dari ayunan bandul sederhana yang bergerak secara periodik. Sistem yang bergerak dan bergetar secara periodik yang terdiri dari benda dengan massa tertentu yang diikat dan dikaitkan dengan benang atau tali tak bermassa (dengan massa yang diabaikan) dikenal sebagai pendulum. Jika bandul dilepaskan dari titik setimbangnya dengan simpangan tertentu, bandul akan bergerak dan bergetar secara bolak-balik dan berulang melewati titik diam atau posisi setimbang dalam jangka waktu tertentu.</p>
+          <p>Frekuensi, periode, amplitudo, dan simpangan akan dimiliki oleh gerakan pendulum osilasi bandul. Jumlah waktu yang diperlukan oleh bandul untuk melakukan satu getaran atau osilasi penuh disebut periode yang dirumuskan:</p>
+          <div class="formula-box">T = 2π √(l / g)</div>
+          <p>Periode getaran (s) adalah nilai dari <em>T</em>, <em>l</em> adalah panjang benang dalam (m), dan <em>g</em> adalah percepatan gravitasi (m/s²).</p>
           <h4>Rujukan Ilmiah</h4>
           <ol class="ref-list">
-            <li>Halliday, D., Resnick, R., & Walker, J. (2022). <em>Fundamentals of Physics</em> (12th ed.). John Wiley & Sons.</li>
-            <li>Pratama, R. A., & Wijaya, S. (2023). Analisis Komputasi Gerak Proyektil dengan Hambatan Udara Menggunakan Python. <em>Jurnal Fisika dan Aplikasinya</em>, 19(2), 45–52. https://doi.org/10.12962/j24604682.v19i2.14210</li>
+            <li>Putri, D. A., Niswandia, A. Z., Rahmawati, R., Zahiro, I. H. R., Wahyuni, S., &amp; Bachtiar, R. W. (2024). Analisis pengaruh panjang tali terhadap frekuensi pada pendulum sederhana. <em>Jurnal Pendidikan MIPA</em>, 14(2), 551–555. https://doi.org/10.37630/jpm.v14i2.1594</li>
           </ol>
         </div>
       </article>
 
+      <!-- ARTIKEL 2: GERAK PROYEKTIL -->
       <article class="panel">
         <div class="panel-head">
-          <h3>📝 Artikel 2: Hubungan Kedalaman Hiposenter dan Getaran Tanah dari 200 Data BMKG</h3>
-          <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Geofisika & Kebencanaan</span>
+          <h3>🚀 2. Gerak Proyektil</h3>
+          <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Kinematika</span>
         </div>
         <div class="content article-body">
-          <p>Dari hasil <em>web scraping</em> sebanyak <strong>200 baris catatan gempabumi</strong> pada portal terbuka BMKG menggunakan Python (<code>BeautifulSoup</code> & <code>Pandas</code>), ditemukan bahwa gempa bermagnitudo sedang (M 4,5–5,2) pada kedalaman dangkal (&lt; 20 km) menghasilkan percepatan tanah puncak (<em>Peak Ground Acceleration</em> / PGA) hingga 3 kali lebih besar dibandingkan gempa bermagnitudo sama pada kedalaman menengah (&gt; 80 km).</p>
-          <h4>Atenuasi Gelombang Seismik di Kerak Bumi</h4>
-          <p>Secara fisis, energi gelombang badan (gelombang P dan S) mengalami pelemahan geometris dan hamburan seiring bertambahnya jarak tempuh dari hiposenter menuju permukaan bumi. Pemantauan berbasis <em>scraping</em> otomatis memungkinkan pemetaan cepat wilayah berisiko getaran tinggi sehingga edukasi mitigasi kebencanaan fisika dapat disampaikan secara lebih kontekstual kepada masyarakat.</p>
+          <p>Gerak proyektil adalah gerak suatu benda yang diberi kecepatan awal dan kemudian menempuh lintasan di mana percepatan gravitasi dan hambatan udara sepenuhnya mempengaruhi arahnya. Selanjutnya, efek hambatan udara terhadap gerak proyektil dapat diperhitungkan dengan penurunan jangkauan menggunakan asumsi bahwa gaya yang disebabkan oleh hambatan udara berbanding lurus dengan kecepatan proyektil.</p>
+          <p>Gerak proyektil dalam diskusi sehari-hari biasanya disebut sebagai gerak parabola. Pada gerak parabola biasanya yang ditinjau adalah sebuah proyektil yang bergerak pada bidang datar dengan kecepatan awal <strong>v₀</strong> dan percepatannya adalah <strong>g</strong> (gravitasi) yang selalu mengarah ke pusat bumi. Sebuah proyektil yang diluncurkan bisa saja berupa bola atau peluru yang ditembakkan. Gerak ini merupakan contoh gerak dua dimensi, yaitu gerak horizontal atau gerak arah sumbu <em>x</em> dan gerak vertikal atau gerak arah sumbu <em>y</em>.</p>
           <h4>Rujukan Ilmiah</h4>
           <ol class="ref-list">
-            <li>Lay, T., & Wallace, T. C. (2022). <em>Modern Global Seismology</em> (2nd ed.). Academic Press.</li>
-            <li>Nugroho, B., & Santoso, H. (2024). Pemodelan Atenuasi Percepatan Tanah Puncak (PGA) Berbasis Data Terbuka BMKG. <em>Jurnal Ilmu Fisika</em>, 16(1), 12–20. https://doi.org/10.25077/jif.16.1.12-20.2024</li>
+            <li>Naufal, M., Wiyuna, T., Bintarum, A. D., &amp; Burhanudin, A. F. (2022). Desain Simulasi Gerak Parabola Sebagai Pemanfaatan Pembelajaran Fisika SMA Kelas X Menggunakan Pygame. <em>Mitra Pilar: Jurnal Pendidikan, Inovasi, Dan Terapan Teknologi</em>, 1(2), 155–170. https://doi.org/10.58797/pilar.0102.08</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- ARTIKEL 3: OSILASI PEGAS -->
+      <article class="panel">
+        <div class="panel-head">
+          <h3>🌀 3. Osilasi Pegas</h3>
+          <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Elastisitas</span>
+        </div>
+        <div class="content article-body">
+          <p>Gerak pada beban yang dikaitkan dengan pegas disebut juga sebagai gerak osilasi yang bergerak berulang yang menghasilkan energi menuju ke titik kesetimbangan. Pada tingkat SMA biasanya pegas yang dipelajari adalah sistem massa-pegas ideal yaitu, sebuah benda bermassa yang dikaitkan di ujung pegas dengan massa yang diabaikan di atas bidang licin. Gaya pemulih pada pegas memenuhi Hukum Hooke:</p>
+          <div class="formula-box">
+            F = -kx<br>
+            <span style="font-size:12px;color:var(--muted);">Keterangan: F = Gaya pemulih (N), k = Konstanta pegas (N/m), x = Pertambahan panjang pegas dari posisi awal (m)</span>
+          </div>
+          <p>Tanda minus pada rumus di atas menunjukkan bahwa arah gaya pemulih (<em>F</em>) selalu berlawanan dengan arah perubahan panjang (<em>x</em>).</p>
+          <h4>Rujukan Ilmiah</h4>
+          <ol class="ref-list">
+            <li>Fatimah, A., Zain, N. T., Fadilla, R. R. S. A. N., &amp; Sholina, W. (2022). Pembelajaran Fisika Sekolah Menengah Atas pada Materi Osilasi: Studi Literatur. <em>Mitra Pilar: Jurnal Pendidikan, Inovasi, Dan Terapan Teknologi</em>, 1(2), 65–84. https://doi.org/10.58797/pilar.0102.03</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- ARTIKEL 4: GELOMBANG TALI -->
+      <article class="panel">
+        <div class="panel-head">
+          <h3>〰️ 4. Gelombang Tali</h3>
+          <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Gelombang &amp; Getaran</span>
+        </div>
+        <div class="content article-body">
+          <p>Dalam gelombang mekanik seperti gelombang di tali, proses perambatan hanya dapat terjadi apabila ada sumber energi yang memberikan gaya atau getaran awal pada medium. Energi ini memicu pembentukan pola gelombang, yang kemudian merambat sepanjang tali.</p>
+          <p>Kecepatan rambat adalah ukuran seberapa cepat suatu gangguan merambat melalui medium. Kecepatan gelombang dipengaruhi oleh sifat fisik tali serta frekuensi dan panjang gelombang. Pola gelombang cenderung berubah saat frekuensi gelombang meningkat, terutama pada panjang gelombangnya. Perubahan ini secara langsung mempengaruhi fase gelombang.</p>
+          <h4>Rujukan Ilmiah</h4>
+          <ol class="ref-list">
+            <li>Analisis Perubahan Fase Gelombang pada Berbagai Frekuensi dengan Ujung Tali Tak Berujung Menggunakan PhET Simulation. (2025). <em>Jurnal Media Akademik (JMA)</em>, 3(12). https://doi.org/10.62281/ykz3qr08</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- ARTIKEL 5: HUKUM OHM DC -->
+      <article class="panel">
+        <div class="panel-head">
+          <h3>⚡ 5. Hukum Ohm DC</h3>
+          <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Listrik Dinamis</span>
+        </div>
+        <div class="content article-body">
+          <p>DC adalah mesin listrik yang disuplai dengan tegangan arus searah atau <em>direct current</em> (DC) pada kumparan medan. Ini mengubah energi listrik searah menjadi energi mekanik yang digunakan untuk memutar impeller pompa, fan, atau blower, menggerakkan kompresor, mengangkat beban, dan fungsi lainnya. Dalam prinsip dasar, medan magnet muncul di sekitar suatu konduktor ketika arus lewat. Arah aliran arus pada konduktor menentukan arah medan magnet.</p>
+          <p>Hukum Ohm adalah suatu pernyataan bahwa besar arus listrik yang mengalir melalui sebuah penghantar selalu berbanding lurus dengan tegangan dan berbanding terbalik dengan hambatan. Hukum Ohm juga menyatakan bahwa arus listrik yang mengalir dalam suatu rangkaian tertutup akan sama di setiap titik pada rangkaian tersebut. Semakin besar tegangan yang diberikan, arus listrik yang mengalir juga akan semakin besar; namun, semakin besar hambatan yang dimiliki oleh penghantar, arus listrik yang mengalir akan semakin kecil.</p>
+          <h4>Rujukan Ilmiah</h4>
+          <ol class="ref-list">
+            <li>Ardaisi, Y. (2026). Studi Eksperimental Pengaruh Besar Hambatan Luar Kumparan Terhadap Kinerja Motor DC. <em>Jurnal Desiminasi Teknologi</em>, 14(2), 135–144. https://doi.org/10.52333/destek.v14i2.2065</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- ARTIKEL 6: PEMBIASAN SNELLIUS -->
+      <article class="panel">
+        <div class="panel-head">
+          <h3>🔭 6. Pembiasan Snellius</h3>
+          <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Optik Geometris</span>
+        </div>
+        <div class="content article-body">
+          <p>Hukum Snellius menjelaskan hubungan antara sudut datang dan sudut bias ketika cahaya melewati dua medium dengan indeks bias yang berbeda. Pembiasan adalah perubahan arah rambat cahaya ketika melewati dua medium dengan kerapatan berbeda. Ini terjadi ketika cahaya berpindah dari medium yang kurang rapat ke medium yang lebih rapat atau sebaliknya.</p>
+          <p>Sebagai ilustrasi, ketika cahaya bergerak dari udara ke air, arah rambatnya akan berubah menjadi lebih dekat dengan garis normal. Fenomena pembiasan dapat dengan mudah diamati dalam kehidupan sehari-hari, misalnya kolam tampak lebih dangkal daripada kedalaman sebenarnya, atau pensil yang tampak bengkok ketika dimasukkan ke dalam air.</p>
+          <h4>Rujukan Ilmiah</h4>
+          <ol class="ref-list">
+            <li>Rahmawati, R., Pamungkas, Y. H. C., Aisyah, S., Ramadhani, S. A. N., Purwiastanti, R. A., Sudarti, S., &amp; Nafisah, N. (2025). Pembuktian Hukum Pemantulan Cahaya dan Analisis Sifat Bayangan pada Cermin Datar. <em>Jurnal Ilmiah IPA dan Matematika (JIIM)</em>, 3(4), 141–146. https://doi.org/10.61116/jiim.v3i4.818</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- ARTIKEL 7: KALORIMETER PANAS -->
+      <article class="panel">
+        <div class="panel-head">
+          <h3>🌡️ 7. Kalorimeter Panas</h3>
+          <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Termodinamika</span>
+        </div>
+        <div class="content article-body">
+          <p>Salah satu alat praktikum fisika adalah kalorimeter, yang digunakan untuk mengukur perpindahan kalor dari satu zat ke zat lain. Mengukur suhu zat yang melepas kalor dan zat yang menerima kalor dapat digunakan untuk mengumpulkan informasi tentang perpindahan kalor yang terjadi dalam suatu sistem. Kalor adalah bentuk energi yang berpindah akibat adanya perbedaan suhu. Oleh karena itu, perubahan kalor pada suatu proses dapat diukur melalui perubahan suhu yang terjadi.</p>
+          <p>Alat ini juga digunakan untuk mengukur perubahan suhu dan memperkirakan kapasitas kalor wadah, yang pada sistem ideal sering diabaikan karena nilainya relatif kecil. Metode eksperimental yang dikenal sebagai kalorimetri memungkinkan pengukuran perubahan panas selama proses fisika dan kimia, dengan syarat tingkat pertukaran panas dengan lingkungan luar dijaga seminimal mungkin.</p>
+          <h4>Rujukan Ilmiah</h4>
+          <ol class="ref-list">
+            <li>Alfaris, M. L., Sundari, E., &amp; Anas, A. A. (2026). Pengaruh Isolator Glasswool dan Styrofoam pada Alat Uji Kalorimeter. <em>MACHINERY: Jurnal Teknologi Terapan</em>, 7(1), 1–10. https://doi.org/10.36257/machinery.v7i1.11155</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- ARTIKEL 8: JANGKA SORONG -->
+      <article class="panel">
+        <div class="panel-head">
+          <h3>📏 8. Jangka Sorong</h3>
+          <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Alat Ukur Presisi</span>
+        </div>
+        <div class="content article-body">
+          <p>Salah satu bentuk pengukuran adalah membandingkan suatu besaran dengan besaran lain yang telah ditetapkan sebagai standar. Alat ukur yang digunakan dalam kehidupan sehari-hari meliputi alat ukur massa, suhu, jangka sorong, mikrometer sekrup, dan alat ukur panjang lainnya. Alat ukur panjang yang lebih teliti daripada mistar ukur adalah jangka sorong atau <em>vernier caliper</em>.</p>
+          <p>Jangka sorong terdiri dari dua skala: skala utama dengan skala terkecil dalam milimeter (1 mm = 0,1 cm) dan skala nonius. Sepuluh skala utama panjangnya 1 cm, sehingga jarak antara dua garis skala utama adalah 0,1 cm. Sementara sepuluh skala nonius memiliki panjang 0,9 cm dengan jarak antar-skala nonius sebesar 0,09 cm, sehingga selisih antara satu skala utama dan satu skala nonius adalah 0,01 cm atau 0,1 mm (dan 0,05 mm untuk nonius 20 skala). Dengan tingkat ketelitian tinggi tersebut, jangka sorong dapat digunakan untuk mengukur diameter luar, diameter dalam, maupun kedalaman benda seperti cincin atau kelereng secara presisi.</p>
+          <h4>Rujukan Ilmiah</h4>
+          <ol class="ref-list">
+            <li>Jaya, S., &amp; Pamulang Barat, K. T. S. Pelatihan Pembacaan Alat Ukur Dimensi Jangka Sorong dan Mikrometer Sekrup untuk Pengukuran Teknik di SMK. https://www.academia.edu/download/103708307/12819-29980-1-SM.pdf</li>
           </ol>
         </div>
       </article>
@@ -1710,12 +1820,12 @@ function renderDashboardCharts() {
 
   document.getElementById('chart1Caption').innerHTML = `
     <strong>Keterangan Grafik Garis:</strong><br>
-    • <strong>Sumbu X:</strong> ${meta.colX} &nbsp;|&nbsp; <strong>Sumbu Y:</strong> ${meta.colY}<br>
-    • <strong>Model Fisis:</strong> ${meta.formula}.
+- <strong>Sumbu X:</strong> ${meta.colX} &nbsp;|&nbsp; <strong>Sumbu Y:</strong> ${meta.colY}<br>
+- <strong>Model Fisis:</strong> ${meta.formula}.
   `;
   document.getElementById('chart2Caption').innerHTML = `
     <strong>Ringkasan Kuantitatif (${meta.label}):</strong><br>
-    • <strong>Nilai Terendah:</strong> ${minY} ${meta.unitY} &nbsp;|&nbsp; <strong>Nilai Tertinggi (Batang Hijau):</strong> ${maxY} ${meta.unitY}
+- <strong>Nilai Terendah:</strong> ${minY} ${meta.unitY} &nbsp;|&nbsp; <strong>Nilai Tertinggi (Batang Hijau):</strong> ${maxY} ${meta.unitY}
   `;
 }
 
@@ -2029,8 +2139,8 @@ function initModuleUI() {
       </div>
       <div class="callout">
         Hasil Bacaan:<br>
-        1. Skala Utama: <strong id="calMain">18.00 mm</strong><br>
-        2. Skala Nonius: <strong id="calVern">0.35 mm</strong><br>
+1. Skala Utama: <strong id="calMain">18.00 mm</strong><br>
+2. Skala Nonius: <strong id="calVern">0.35 mm</strong><br>
         Total: <strong style="color:var(--accent-hover);font-size:15px;" id="calTotal">18.35 mm</strong>
       </div>
     `;
