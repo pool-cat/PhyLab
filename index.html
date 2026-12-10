@@ -337,6 +337,26 @@ th { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spa
   font-weight: 600;
 }
 
+.dashboard-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  background: #111d33;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+.dashboard-toolbar label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+.dashboard-toolbar select {
+  max-width: 280px;
+}
+
 footer {
   text-align: center;
   padding: 20px;
@@ -598,40 +618,60 @@ plt.savefig("grafik_suhu_fisika.png", dpi=300)</pre>
       <div>
         <div class="eyebrow">VISUALISASI & ANALISIS KUANTITATIF</div>
         <h2>Dashboard Grafik <span style="color:var(--cyan)">Hasil Eksperimen & Dataset</span></h2>
-        <p>Visualisasi hubungan antarvariabel fisis dengan judul grafik, label sumbu yang jelas, dan keterangan sumber data untuk memudahkan interpretasi ilmiah.</p>
+        <p>Pilih modul simulasi untuk memvisualisasikan data yang telah Anda catat pada Buku Data Pengamatan dalam bentuk grafik garis dan grafik batang interaktif.</p>
       </div>
       <button class="primary" onclick="renderDashboardCharts()">🔄 Perbarui Grafik dari Buku Data</button>
     </div>
 
+    <!-- Menu Pemilih Simulasi & Sumber Data Grafik -->
+    <div class="dashboard-toolbar">
+      <label for="dashboardModuleSelect">🔬 Pilih Simulasi untuk Digrafikkan:</label>
+      <select id="dashboardModuleSelect" onchange="renderDashboardCharts()">
+        <option value="pendulum">🪀 Bandul Sederhana</option>
+        <option value="projectile">🚀 Gerak Proyektil</option>
+        <option value="spring">🌀 Osilasi Pegas</option>
+        <option value="wave">〰️ Gelombang Tali</option>
+        <option value="ohm">⚡ Hukum Ohm DC</option>
+        <option value="optics">🔭 Pembiasan Snellius</option>
+        <option value="calorimeter">🌡️ Kalorimeter Panas</option>
+        <option value="caliper">📏 Jangka Sorong</option>
+      </select>
+
+      <label for="dashboardSourceMode">📂 Sumber Data:</label>
+      <select id="dashboardSourceMode" onchange="renderDashboardCharts()">
+        <option value="auto">Otomatis (Data Buku Pengamatan jika ada, atau Referensi)</option>
+        <option value="recorded">Hanya Data Hasil Pencatatan Pengguna</option>
+        <option value="reference">Data Referensi Teoretis (Contoh Kurva)</option>
+      </select>
+
+      <span id="dashboardDataBadge" class="badge-ok" style="margin-left:auto;">● Siap Menampilkan Grafik</span>
+    </div>
+
     <div class="grid-2">
-      <!-- Grafik 1: Hubungan Panjang Tali (L) vs Periode Kuadrat (T^2) -->
+      <!-- Grafik 1: Grafik Garis (Kurva Hubungan Variabel X vs Y) -->
       <div class="panel">
         <div class="panel-head">
-          <h3>📈 Grafik 1: Linearitas Panjang Tali (L) terhadap T² Bandul</h3>
+          <h3 id="chart1PanelTitle">📈 Grafik 1: Kurva Hubungan Variabel (Garis)</h3>
         </div>
         <div class="content">
-          <canvas id="chartPendulum" width="560" height="300" style="width:100%;background:#091224;border-radius:12px;border:1px solid #223554;"></canvas>
-          <div class="callout">
-            <strong>Keterangan Grafik:</strong><br>
-            • <strong>Sumbu X:</strong> Panjang Tali Bandul, <em>L</em> (meter)<br>
-            • <strong>Sumbu Y:</strong> Kuadrat Periode Osilasi, <em>T²</em> (sekon²)<br>
-            • <strong>Sumber Data:</strong> Simulasi Modul Bandul Sederhana PhysLab (<em>g</em> = 9,81 m/s², sudut simpangan kecil θ₀ ≤ 15°). Gradien garis menghasilkan nilai 4π²/g ≈ 4,02 s²/m.
+          <canvas id="chartLineCanvas" width="560" height="310" style="width:100%;background:#091224;border-radius:12px;border:1px solid #223554;"></canvas>
+          <div class="callout" id="chart1Caption">
+            <strong>Keterangan Grafik Garis:</strong><br>
+            Menampilkan tren hubungan antarvariabel berdasarkan data pengamatan yang tercatat.
           </div>
         </div>
       </div>
 
-      <!-- Grafik 2: Distribusi Jangkauan Proyektil vs Sudut Elevasi -->
+      <!-- Grafik 2: Grafik Batang (Perbandingan Nilai Pengukuran per Percobaan) -->
       <div class="panel">
         <div class="panel-head">
-          <h3>📊 Grafik 2: Jangkauan Horizontal (X) terhadap Sudut Elevasi (θ)</h3>
+          <h3 id="chart2PanelTitle">📊 Grafik 2: Perbandingan Hasil Pengukuran (Batang)</h3>
         </div>
         <div class="content">
-          <canvas id="chartProjectile" width="560" height="300" style="width:100%;background:#091224;border-radius:12px;border:1px solid #223554;"></canvas>
-          <div class="callout">
-            <strong>Keterangan Grafik:</strong><br>
-            • <strong>Sumbu X:</strong> Sudut Elevasi Peluncuran, <em>θ</em> (derajat)<br>
-            • <strong>Sumbu Y:</strong> Jarak Jangkauan Maksimum, <em>X<sub>max</sub></em> (meter)<br>
-            • <strong>Sumber Data:</strong> Komputasi Kinematika Proyektil PhysLab pada kecepatan awal konstan <em>v₀</em> = 24 m/s dan dataset gravitasi lokal Jakarta. Puncak jangkauan tercapai tepat pada <em>θ</em> = 45°.
+          <canvas id="chartBarCanvas" width="560" height="310" style="width:100%;background:#091224;border-radius:12px;border:1px solid #223554;"></canvas>
+          <div class="callout" id="chart2Caption">
+            <strong>Keterangan Grafik Batang:</strong><br>
+            Menampilkan perbandingan besar nilai keluaran pada setiap percobaan yang telah dicatat.
           </div>
         </div>
       </div>
@@ -832,7 +872,7 @@ plt.savefig("grafik_suhu_fisika.png", dpi=300)</pre>
               <td>3</td>
               <td><strong>Struktur Multi-Halaman & Kelengkapan UAS</strong></td>
               <td><code>"Tambahkan halaman sesuai checklist proyek UAS: tujuan website dan sasaran pembaca di halaman utama, halaman data & Python, dashboard grafik, artikel populer dengan rujukan, halaman tentang kami dengan peran anggota, kontak feedback, serta halaman Log AI."</code></td>
-              <td>Mengintegrasikan sistem navigasi 6 tab halaman lengkap, perbaikan loop animasi pegas dan kalorimeter, rendering grafik dashboard dinamis, serta fitur unduh lampiran Log AI.</td>
+              <td>Mengintegrasikan sistem navigasi 6 tab halaman lengkap, pencatatan buku data terpisah per simulasi, serta dashboard grafik dinamis sesuai data pengamatan pengguna.</td>
             </tr>
           </tbody>
         </table>
@@ -884,7 +924,13 @@ function switchPage(pageId, btn) {
   const target = document.getElementById('page-' + pageId);
   if (target) target.classList.add('active');
   if (btn) btn.classList.add('active');
-  if (pageId === 'dashboard') renderDashboardCharts();
+  if (pageId === 'dashboard') {
+    const sel = document.getElementById('dashboardModuleSelect');
+    if (sel && observationsByMod[currentMod] && observationsByMod[currentMod].length > 0) {
+      sel.value = currentMod;
+    }
+    renderDashboardCharts();
+  }
 }
 
 // --- Scraped Dataset (Sample 12 Bulan Terakhir dari 24 Bulan) ---
@@ -933,176 +979,127 @@ function copyPythonCode() {
   navigator.clipboard.writeText(code).then(() => alert('Skrip Python berhasil disalin ke clipboard!'));
 }
 
-// --- Dashboard Charts Rendering ---
-function renderDashboardCharts() {
-  const c1 = document.getElementById('chartPendulum');
-  if (c1) {
-    const ctx = c1.getContext('2d');
-    ctx.clearRect(0, 0, c1.width, c1.height);
-    const padL = 55, padB = 45, padT = 35, padR = 25;
-    const w = c1.width - padL - padR;
-    const h = c1.height - padT - padB;
-
-    ctx.strokeStyle = '#243856';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 5; i++) {
-      const y = padT + (h / 5) * i;
-      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + w, y); ctx.stroke();
-    }
-    ctx.strokeStyle = '#7c96bd';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + h); ctx.lineTo(padL + w, padT + h);
-    ctx.stroke();
-
-    ctx.fillStyle = '#edf4ff';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Hubungan Panjang Tali (L) vs Kuadrat Periode (T²)', padL + w / 2, 20);
-    ctx.fillStyle = '#a7b7d0';
-    ctx.font = '11px sans-serif';
-    ctx.fillText('Panjang Tali L (m)', padL + w / 2, c1.height - 10);
-    ctx.save();
-    ctx.translate(16, padT + h / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.fillText('Periode Kuadrat T² (s²)', 0, 0);
-    ctx.restore();
-
-    const pts = [0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.5, 1.8, 2.0].map(L => {
-      const T = 2 * Math.PI * Math.sqrt(L / 9.81);
-      return { x: L, y: T * T };
-    });
-
-    ctx.strokeStyle = '#5ee7f7';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    pts.forEach((p, idx) => {
-      const px = padL + (p.x / 2.0) * w;
-      const py = padT + h - (p.y / 8.5) * h;
-      if (idx === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    });
-    ctx.stroke();
-
-    pts.forEach(p => {
-      const px = padL + (p.x / 2.0) * w;
-      const py = padT + h - (p.y / 8.5) * h;
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '10px monospace';
-      ctx.fillText(p.x.toFixed(1), px, padT + h + 16);
-    });
-  }
-
-  const c2 = document.getElementById('chartProjectile');
-  if (c2) {
-    const ctx = c2.getContext('2d');
-    ctx.clearRect(0, 0, c2.width, c2.height);
-    const padL = 55, padB = 45, padT = 35, padR = 25;
-    const w = c2.width - padL - padR;
-    const h = c2.height - padT - padB;
-
-    ctx.strokeStyle = '#243856';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 5; i++) {
-      const y = padT + (h / 5) * i;
-      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + w, y); ctx.stroke();
-    }
-    ctx.strokeStyle = '#7c96bd';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + h); ctx.lineTo(padL + w, padT + h);
-    ctx.stroke();
-
-    ctx.fillStyle = '#edf4ff';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Jangkauan Horizontal (X) vs Sudut Elevasi (θ) pada v₀ = 24 m/s', padL + w / 2, 20);
-    ctx.fillStyle = '#a7b7d0';
-    ctx.font = '11px sans-serif';
-    ctx.fillText('Sudut Elevasi θ (Derajat)', padL + w / 2, c2.height - 10);
-    ctx.save();
-    ctx.translate(16, padT + h / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.fillText('Jarak Jangkauan X (m)', 0, 0);
-    ctx.restore();
-
-    const angles = [15, 25, 35, 45, 55, 65, 75, 85];
-    const barW = (w / angles.length) * 0.55;
-    angles.forEach((deg, idx) => {
-      const range = (24 * 24 * Math.sin(2 * deg * Math.PI / 180)) / 9.81;
-      const bx = padL + (idx + 0.5) * (w / angles.length) - barW / 2;
-      const bh = (range / 65) * h;
-      const by = padT + h - bh;
-
-      ctx.fillStyle = deg === 45 ? '#8af0bf' : '#3b82f6';
-      ctx.fillRect(bx, by, barW, bh);
-
-      ctx.fillStyle = '#edf4ff';
-      ctx.font = '10px monospace';
-      ctx.fillText(range.toFixed(1), bx + barW / 2, by - 5);
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillText(deg + '°', bx + barW / 2, padT + h + 16);
-    });
-  }
-}
-
-// --- Feedback & AI Log Handlers ---
-function submitFeedback(e) {
-  e.preventDefault();
-  playBeep(780, 0.12);
-  const name = document.getElementById('fbName').value.trim();
-  const mod = document.getElementById('fbModule').value;
-  const msg = document.getElementById('fbMessage').value.trim();
-
-  const emptyMsg = document.getElementById('emptyFeedbackMsg');
-  if (emptyMsg) emptyMsg.remove();
-
-  const list = document.getElementById('feedbackList');
-  const item = document.createElement('div');
-  item.className = 'callout';
-  item.innerHTML = `<strong>${name}</strong> — <em>${mod}</em><br><span style="color:#d7e7ff;font-size:12px;">"${msg}"</span>`;
-  list.prepend(item);
-
-  const status = document.getElementById('fbStatus');
-  status.textContent = '✓ Terima kasih! Feedback Anda telah berhasil dicatat.';
-  status.style.display = 'block';
-  e.target.reset();
-}
-
-function downloadAILog() {
-  const logText = `LAMPIRAN LOG AI — PROYEK WEBSITE PHYSLAB INTERACTIVE (KELOMPOK 9)
-===================================================================
-1. Prompt 1 (Perancangan UI & Simulasi Dasar):
-   "Buatkan laboratorium fisika virtual standalone berbasis HTML, CSS, dan JavaScript dengan tema gelap yang memuat 8 modul eksperimen dan tabel pencatatan data CSV."
-   Hasil: Kerangka antarmuka responsif, 8 modul eksperimen SVG/Canvas, Web Audio, dan ekspor CSV.
-
-2. Prompt 2 (Skrip Scraping & Pembersihan Data):
-   "Buatkan skrip Python untuk mengambil data suhu dan tekanan atmosfer Jakarta dari Open-Meteo API, menghitung indeks bias udara dengan persamaan Edlen, dan menyimpannya ke CSV."
-   Hasil: Skrip Python berbasis requests, pandas, dan matplotlib untuk pengolahan dataset.
-
-3. Prompt 3 (Struktur Multi-Halaman & Kelengkapan UAS):
-   "Tambahkan halaman sesuai checklist proyek UAS: tujuan website dan sasaran pembaca di halaman utama, halaman data & Python, dashboard grafik, artikel populer dengan rujukan, halaman tentang kami dengan peran anggota, kontak feedback, serta halaman Log AI."
-   Hasil: Navigasi 6 halaman lengkap, grafik dashboard berlabel, artikel populer berrujukan, serta lampiran Log AI.
-`;
-  const blob = new Blob([logText], { type: 'text/plain;charset=utf-8;' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'Lampiran-Log-AI-PhysLab.txt';
-  a.click();
-}
-
-// --- Data Table State (Terpisah per Modul Simulasi) ---
+// --- Data Table State & Metadata (Terpisah per Modul Simulasi) ---
 const moduleMetadata = {
-  pendulum:    { label: 'Bandul Sederhana',    colX: 'Panjang Tali (L)',  colY: 'Periode (T)' },
-  projectile:  { label: 'Gerak Proyektil',     colX: 'Sudut Elevasi (θ)', colY: 'Jarak Jangkauan (X)' },
-  spring:      { label: 'Osilasi Pegas',       colX: 'Massa Beban (m)',   colY: 'Periode (T)' },
-  wave:        { label: 'Gelombang Tali',      colX: 'Frekuensi (f)',     colY: 'Panjang Gelombang (λ)' },
-  ohm:         { label: 'Hukum Ohm DC',        colX: 'Tegangan (V)',      colY: 'Kuat Arus (I)' },
-  optics:      { label: 'Pembiasan Snellius',  colX: 'Sudut Datang (θ₁)', colY: 'Sudut Bias (θ₂)' },
-  calorimeter: { label: 'Kalorimeter Panas',   colX: 'Massa Logam (m)',   colY: 'Suhu Kesetimbangan (Tf)' },
-  caliper:     { label: 'Jangka Sorong',       colX: 'Bukaan Rahang',     colY: 'Hasil Pembacaan' }
+  pendulum: {
+    label: 'Bandul Sederhana',
+    colX: 'Panjang Tali (L)',
+    colY: 'Periode (T)',
+    unitX: 'm',
+    unitY: 's',
+    formula: 'T = 2π √(L / g) pada g = 9,81 m/s²',
+    refPoints: [
+      { no: 1, rawX: 0.4, rawY: 1.269, x: '0.40 m', y: '1.269 s', shortLabel: '0.40m' },
+      { no: 2, rawX: 0.8, rawY: 1.794, x: '0.80 m', y: '1.794 s', shortLabel: '0.80m' },
+      { no: 3, rawX: 1.2, rawY: 2.198, x: '1.20 m', y: '2.198 s', shortLabel: '1.20m' },
+      { no: 4, rawX: 1.6, rawY: 2.538, x: '1.60 m', y: '2.538 s', shortLabel: '1.60m' },
+      { no: 5, rawX: 2.0, rawY: 2.837, x: '2.00 m', y: '2.837 s', shortLabel: '2.00m' }
+    ]
+  },
+  projectile: {
+    label: 'Gerak Proyektil',
+    colX: 'Sudut Elevasi (θ)',
+    colY: 'Jarak Jangkauan (X)',
+    unitX: '°',
+    unitY: 'm',
+    formula: 'X_max = (v₀² sin 2θ) / g',
+    refPoints: [
+      { no: 1, rawX: 15, rawY: 29.4, x: '15° (v₀=24 m/s)', y: '29.4 m', shortLabel: '15°' },
+      { no: 2, rawX: 30, rawY: 50.9, x: '30° (v₀=24 m/s)', y: '50.9 m', shortLabel: '30°' },
+      { no: 3, rawX: 45, rawY: 58.7, x: '45° (v₀=24 m/s)', y: '58.7 m', shortLabel: '45°' },
+      { no: 4, rawX: 60, rawY: 50.9, x: '60° (v₀=24 m/s)', y: '50.9 m', shortLabel: '60°' },
+      { no: 5, rawX: 75, rawY: 29.4, x: '75° (v₀=24 m/s)', y: '29.4 m', shortLabel: '75°' }
+    ]
+  },
+  spring: {
+    label: 'Osilasi Pegas',
+    colX: 'Massa Beban (m)',
+    colY: 'Periode (T)',
+    unitX: 'kg',
+    unitY: 's',
+    formula: 'T = 2π √(m / k)',
+    refPoints: [
+      { no: 1, rawX: 0.25, rawY: 0.44, x: '0.25 kg (k=50 N/m)', y: '0.44 s', shortLabel: '0.25kg' },
+      { no: 2, rawX: 0.50, rawY: 0.63, x: '0.50 kg (k=50 N/m)', y: '0.63 s', shortLabel: '0.50kg' },
+      { no: 3, rawX: 1.00, rawY: 0.89, x: '1.00 kg (k=50 N/m)', y: '0.89 s', shortLabel: '1.00kg' },
+      { no: 4, rawX: 1.50, rawY: 1.09, x: '1.50 kg (k=50 N/m)', y: '1.09 s', shortLabel: '1.50kg' },
+      { no: 5, rawX: 2.00, rawY: 1.26, x: '2.00 kg (k=50 N/m)', y: '1.26 s', shortLabel: '2.00kg' }
+    ]
+  },
+  wave: {
+    label: 'Gelombang Tali',
+    colX: 'Frekuensi (f)',
+    colY: 'Panjang Gelombang (λ)',
+    unitX: 'Hz',
+    unitY: 'px',
+    formula: 'λ = v / f pada cepat rambat v = 120 px/s',
+    refPoints: [
+      { no: 1, rawX: 0.5, rawY: 240.0, x: '0.5 Hz', y: '240.0 px', shortLabel: '0.5Hz' },
+      { no: 2, rawX: 1.0, rawY: 120.0, x: '1.0 Hz', y: '120.0 px', shortLabel: '1.0Hz' },
+      { no: 3, rawX: 1.5, rawY: 80.0,  x: '1.5 Hz', y: '80.0 px',  shortLabel: '1.5Hz' },
+      { no: 4, rawX: 2.0, rawY: 60.0,  x: '2.0 Hz', y: '60.0 px',  shortLabel: '2.0Hz' },
+      { no: 5, rawX: 3.0, rawY: 40.0,  x: '3.0 Hz', y: '40.0 px',  shortLabel: '3.0Hz' }
+    ]
+  },
+  ohm: {
+    label: 'Hukum Ohm DC',
+    colX: 'Tegangan (V)',
+    colY: 'Kuat Arus (I)',
+    unitX: 'V',
+    unitY: 'mA',
+    formula: 'I = V / R pada hambatan konstan R = 100 Ω',
+    refPoints: [
+      { no: 1, rawX: 4,  rawY: 40.0,  x: '4 V (R=100 Ω)',  y: '40.0 mA',  shortLabel: '4V' },
+      { no: 2, rawX: 8,  rawY: 80.0,  x: '8 V (R=100 Ω)',  y: '80.0 mA',  shortLabel: '8V' },
+      { no: 3, rawX: 12, rawY: 120.0, x: '12 V (R=100 Ω)', y: '120.0 mA', shortLabel: '12V' },
+      { no: 4, rawX: 18, rawY: 180.0, x: '18 V (R=100 Ω)', y: '180.0 mA', shortLabel: '18V' },
+      { no: 5, rawX: 24, rawY: 240.0, x: '24 V (R=100 Ω)', y: '240.0 mA', shortLabel: '24V' }
+    ]
+  },
+  optics: {
+    label: 'Pembiasan Snellius',
+    colX: 'Sudut Datang (θ₁)',
+    colY: 'Sudut Bias (θ₂)',
+    unitX: '°',
+    unitY: '°',
+    formula: 'n₁ · sin(θ₁) = n₂ · sin(θ₂)',
+    refPoints: [
+      { no: 1, rawX: 15, rawY: 11.2, x: '15° (n₂=1.33)', y: '11.2°', shortLabel: '15°' },
+      { no: 2, rawX: 30, rawY: 22.1, x: '30° (n₂=1.33)', y: '22.1°', shortLabel: '30°' },
+      { no: 3, rawX: 45, rawY: 32.1, x: '45° (n₂=1.33)', y: '32.1°', shortLabel: '45°' },
+      { no: 4, rawX: 60, rawY: 40.6, x: '60° (n₂=1.33)', y: '40.6°', shortLabel: '60°' },
+      { no: 5, rawX: 75, rawY: 46.6, x: '75° (n₂=1.33)', y: '46.6°', shortLabel: '75°' }
+    ]
+  },
+  calorimeter: {
+    label: 'Kalorimeter Panas',
+    colX: 'Massa Logam (m)',
+    colY: 'Suhu Kesetimbangan (Tf)',
+    unitX: 'g',
+    unitY: '°C',
+    formula: 'Asas Black: Q_lepas = Q_terima',
+    refPoints: [
+      { no: 1, rawX: 50,  rawY: 26.3, x: '50 g (T₀=95°C)',  y: '26.3 °C', shortLabel: '50g' },
+      { no: 2, rawX: 100, rawY: 27.5, x: '100 g (T₀=95°C)', y: '27.5 °C', shortLabel: '100g' },
+      { no: 3, rawX: 150, rawY: 28.7, x: '150 g (T₀=95°C)', y: '28.7 °C', shortLabel: '150g' },
+      { no: 4, rawX: 200, rawY: 29.8, x: '200 g (T₀=95°C)', y: '29.8 °C', shortLabel: '200g' },
+      { no: 5, rawX: 300, rawY: 32.0, x: '300 g (T₀=95°C)', y: '32.0 °C', shortLabel: '300g' }
+    ]
+  },
+  caliper: {
+    label: 'Jangka Sorong',
+    colX: 'Percobaan Ke-',
+    colY: 'Hasil Pembacaan (mm)',
+    unitX: '#',
+    unitY: 'mm',
+    formula: 'Hasil = Skala Utama + (Skala Nonius × 0,05 mm)',
+    refPoints: [
+      { no: 1, rawX: 1, rawY: 12.40, x: 'Percobaan 1', y: '12.40 mm', shortLabel: 'P1' },
+      { no: 2, rawX: 2, rawY: 18.35, x: 'Percobaan 2', y: '18.35 mm', shortLabel: 'P2' },
+      { no: 3, rawX: 3, rawY: 24.75, x: 'Percobaan 3', y: '24.75 mm', shortLabel: 'P3' },
+      { no: 4, rawX: 4, rawY: 31.10, x: 'Percobaan 4', y: '31.10 mm', shortLabel: 'P4' }
+    ]
+  }
 };
 
 let observationsByMod = {
@@ -1118,41 +1115,93 @@ let observationsByMod = {
 
 function recordData() {
   playBeep(880, 0.15);
-  let xVal = '', yVal = '';
+  const list = observationsByMod[currentMod];
+  const nextNo = list.length + 1;
+  let entry = null;
 
   if (currentMod === 'pendulum') {
-    xVal = pendulum.L.toFixed(2) + ' m';
-    yVal = (2 * Math.PI * Math.sqrt(pendulum.L / pendulum.g)).toFixed(3) + ' s';
+    const T = 2 * Math.PI * Math.sqrt(pendulum.L / pendulum.g);
+    entry = {
+      no: nextNo,
+      rawX: pendulum.L,
+      rawY: parseFloat(T.toFixed(3)),
+      x: pendulum.L.toFixed(2) + ' m',
+      y: T.toFixed(3) + ' s',
+      shortLabel: pendulum.L.toFixed(2) + 'm'
+    };
   } else if (currentMod === 'projectile') {
     const aRad = projectile.angle * Math.PI / 180;
     const range = (projectile.v * projectile.v * Math.sin(2 * aRad)) / 9.81;
-    xVal = projectile.angle + '° (v₀=' + projectile.v + ' m/s)';
-    yVal = range.toFixed(1) + ' m';
+    entry = {
+      no: nextNo,
+      rawX: projectile.angle,
+      rawY: parseFloat(range.toFixed(1)),
+      x: projectile.angle + '° (v₀=' + projectile.v + ' m/s)',
+      y: range.toFixed(1) + ' m',
+      shortLabel: projectile.angle + '°/' + projectile.v + 'm/s'
+    };
   } else if (currentMod === 'spring') {
     const T = 2 * Math.PI * Math.sqrt(spring.m / spring.k);
-    xVal = spring.m.toFixed(2) + ' kg (k=' + spring.k + ' N/m)';
-    yVal = T.toFixed(2) + ' s';
+    entry = {
+      no: nextNo,
+      rawX: spring.m,
+      rawY: parseFloat(T.toFixed(2)),
+      x: spring.m.toFixed(2) + ' kg (k=' + spring.k + ' N/m)',
+      y: T.toFixed(2) + ' s',
+      shortLabel: spring.m.toFixed(2) + 'kg'
+    };
   } else if (currentMod === 'wave') {
-    xVal = wave.f.toFixed(1) + ' Hz';
-    yVal = (wave.v / wave.f).toFixed(1) + ' px';
+    const lam = wave.v / wave.f;
+    entry = {
+      no: nextNo,
+      rawX: wave.f,
+      rawY: parseFloat(lam.toFixed(1)),
+      x: wave.f.toFixed(1) + ' Hz',
+      y: lam.toFixed(1) + ' px',
+      shortLabel: wave.f.toFixed(1) + 'Hz'
+    };
   } else if (currentMod === 'ohm') {
-    xVal = ohm.V + ' V (R=' + ohm.R + ' Ω)';
-    yVal = ((ohm.V / ohm.R) * 1000).toFixed(1) + ' mA';
+    const I_mA = (ohm.V / ohm.R) * 1000;
+    entry = {
+      no: nextNo,
+      rawX: ohm.V,
+      rawY: parseFloat(I_mA.toFixed(1)),
+      x: ohm.V + ' V (R=' + ohm.R + ' Ω)',
+      y: I_mA.toFixed(1) + ' mA',
+      shortLabel: ohm.V + 'V/' + ohm.R + 'Ω'
+    };
   } else if (currentMod === 'optics') {
-    const theta2 = (Math.asin(Math.min(1, (1.0 / optics.n2) * Math.sin(optics.theta1 * Math.PI / 180))) * 180 / Math.PI).toFixed(1);
-    xVal = optics.theta1 + '° (n₂=' + optics.n2.toFixed(2) + ')';
-    yVal = theta2 + '°';
+    const theta2 = Math.asin(Math.min(1, (1.0 / optics.n2) * Math.sin(optics.theta1 * Math.PI / 180))) * 180 / Math.PI;
+    entry = {
+      no: nextNo,
+      rawX: optics.theta1,
+      rawY: parseFloat(theta2.toFixed(1)),
+      x: optics.theta1 + '° (n₂=' + optics.n2.toFixed(2) + ')',
+      y: theta2.toFixed(1) + '°',
+      shortLabel: optics.theta1 + '°'
+    };
   } else if (currentMod === 'calorimeter') {
-    const Tf = ((cal.mm * cal.cm * cal.tm + cal.mw * 4184 * cal.tw) / (cal.mm * cal.cm + cal.mw * 4184)).toFixed(1);
-    xVal = (cal.mm * 1000).toFixed(0) + ' g (T₀=' + cal.tm + '°C)';
-    yVal = Tf + ' °C';
+    const Tf = (cal.mm * cal.cm * cal.tm + cal.mw * 4184 * cal.tw) / (cal.mm * cal.cm + cal.mw * 4184);
+    entry = {
+      no: nextNo,
+      rawX: Math.round(cal.mm * 1000),
+      rawY: parseFloat(Tf.toFixed(1)),
+      x: (cal.mm * 1000).toFixed(0) + ' g (T₀=' + cal.tm + '°C)',
+      y: Tf.toFixed(1) + ' °C',
+      shortLabel: Math.round(cal.mm * 1000) + 'g'
+    };
   } else if (currentMod === 'caliper') {
-    xVal = 'Skala Utama + Nonius';
-    yVal = caliper.val.toFixed(2) + ' mm';
+    entry = {
+      no: nextNo,
+      rawX: nextNo,
+      rawY: parseFloat(caliper.val.toFixed(2)),
+      x: 'Percobaan ' + nextNo,
+      y: caliper.val.toFixed(2) + ' mm',
+      shortLabel: 'P' + nextNo
+    };
   }
 
-  const list = observationsByMod[currentMod];
-  list.push({ no: list.length + 1, x: xVal, y: yVal });
+  list.push(entry);
   renderTable();
 }
 
@@ -1210,6 +1259,295 @@ function downloadSelf() {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'physlab-laboratorium-fisika.html';
+  a.click();
+}
+
+// --- Dynamic Dashboard Charts Rendering ---
+function drawEmptyCanvasState(canvas, message) {
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = '#243856';
+  ctx.setLineDash([5, 5]);
+  ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#a7b7d0';
+  ctx.font = '13px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(message, canvas.width / 2, canvas.height / 2 - 8);
+  ctx.fillStyle = '#5ee7f7';
+  ctx.font = '11px sans-serif';
+  ctx.fillText('Buka tab Beranda & Simulasi lalu klik "＋ Catat ke Buku Data"', canvas.width / 2, canvas.height / 2 + 16);
+}
+
+function renderDashboardCharts() {
+  const modKey = document.getElementById('dashboardModuleSelect').value;
+  const sourceMode = document.getElementById('dashboardSourceMode').value;
+  const meta = moduleMetadata[modKey];
+  const recorded = observationsByMod[modKey] || [];
+  const badge = document.getElementById('dashboardDataBadge');
+
+  let points = [];
+  let isUserRecord = false;
+
+  if (sourceMode === 'recorded') {
+    points = recorded;
+    isUserRecord = true;
+  } else if (sourceMode === 'reference') {
+    points = meta.refPoints;
+    isUserRecord = false;
+  } else {
+    if (recorded.length > 0) {
+      points = recorded;
+      isUserRecord = true;
+    } else {
+      points = meta.refPoints;
+      isUserRecord = false;
+    }
+  }
+
+  document.getElementById('chart1PanelTitle').textContent = `📈 Grafik 1 (Garis): ${meta.colX} vs ${meta.colY}`;
+  document.getElementById('chart2PanelTitle').textContent = `📊 Grafik 2 (Batang): Perbandingan ${meta.colY} (${meta.label})`;
+
+  const cLine = document.getElementById('chartLineCanvas');
+  const cBar = document.getElementById('chartBarCanvas');
+
+  if (!points.length) {
+    badge.textContent = `⚠ Belum Ada Data Tercatat (${meta.label})`;
+    badge.style.color = '#fbbf24';
+    badge.style.borderColor = 'rgba(251, 191, 36, 0.45)';
+    badge.style.background = 'rgba(251, 191, 36, 0.12)';
+    drawEmptyCanvasState(cLine, `Belum ada data pengamatan untuk ${meta.label}`);
+    drawEmptyCanvasState(cBar, `Belum ada data pengamatan untuk ${meta.label}`);
+    document.getElementById('chart1Caption').innerHTML = `<strong>Status Data:</strong> Belum ada data tercatat untuk modul <strong>${meta.label}</strong>. Silakan catat data pada halaman simulasi atau ubah Sumber Data ke <em>Data Referensi Teoretis</em>.`;
+    document.getElementById('chart2Caption').innerHTML = `<strong>Status Data:</strong> Menunggu pencatatan data pada modul <strong>${meta.label}</strong>.`;
+    return;
+  }
+
+  if (isUserRecord) {
+    badge.textContent = `● Menampilkan ${points.length} Data Pengamatan Pengguna (${meta.label})`;
+    badge.style.color = '#8af0bf';
+    badge.style.borderColor = 'rgba(16, 185, 129, 0.45)';
+    badge.style.background = 'rgba(16, 185, 129, 0.15)';
+  } else {
+    badge.textContent = `● Menampilkan Data Referensi Teoretis (${meta.label})`;
+    badge.style.color = '#5ee7f7';
+    badge.style.borderColor = 'rgba(94, 231, 247, 0.45)';
+    badge.style.background = 'rgba(94, 231, 247, 0.12)';
+  }
+
+  const yVals = points.map(p => p.rawY);
+  const minY = Math.min(...yVals);
+  const maxY = Math.max(...yVals);
+  const yTop = maxY === minY ? (maxY === 0 ? 10 : maxY * 1.25) : maxY * 1.15;
+
+  // --- Render Grafik 1: Line Chart ---
+  {
+    const ctx = cLine.getContext('2d');
+    ctx.clearRect(0, 0, cLine.width, cLine.height);
+    const padL = 62, padB = 52, padT = 38, padR = 28;
+    const w = cLine.width - padL - padR;
+    const h = cLine.height - padT - padB;
+
+    // Grid & Y Ticks
+    ctx.font = '10px monospace';
+    ctx.textAlign = 'right';
+    for (let i = 0; i <= 5; i++) {
+      const y = padT + (h / 5) * i;
+      const tickVal = yTop * (1 - i / 5);
+      ctx.strokeStyle = '#243856';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + w, y); ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText(tickVal.toFixed(1), padL - 8, y + 3);
+    }
+
+    // Axes
+    ctx.strokeStyle = '#7c96bd';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + h); ctx.lineTo(padL + w, padT + h);
+    ctx.stroke();
+
+    // Titles
+    ctx.fillStyle = '#edf4ff';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`Kurva ${meta.colY} terhadap ${meta.colX}`, padL + w / 2, 20);
+
+    ctx.fillStyle = '#a7b7d0';
+    ctx.font = '11px sans-serif';
+    ctx.fillText(`${meta.colX} (Urutan Pengamatan)`, padL + w / 2, cLine.height - 10);
+
+    ctx.save();
+    ctx.translate(16, padT + h / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText(meta.colY, 0, 0);
+    ctx.restore();
+
+    // Plot Line
+    const coords = points.map((p, idx) => {
+      const ratioX = points.length === 1 ? 0.5 : idx / (points.length - 1);
+      const px = padL + ratioX * w;
+      const py = padT + h - (p.rawY / yTop) * h;
+      return { px, py, p };
+    });
+
+    if (coords.length > 1) {
+      ctx.strokeStyle = '#5ee7f7';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      coords.forEach((c, idx) => {
+        if (idx === 0) ctx.moveTo(c.px, c.py);
+        else ctx.lineTo(c.px, c.py);
+      });
+      ctx.stroke();
+    }
+
+    // Plot Markers & Labels
+    coords.forEach(c => {
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath(); ctx.arc(c.px, c.py, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#091224';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#edf4ff';
+      ctx.font = 'bold 10px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(c.p.rawY, c.px, c.py - 10);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px monospace';
+      ctx.fillText(c.p.shortLabel || ('#' + c.p.no), c.px, padT + h + 16);
+    });
+  }
+
+  // --- Render Grafik 2: Bar Chart ---
+  {
+    const ctx = cBar.getContext('2d');
+    ctx.clearRect(0, 0, cBar.width, cBar.height);
+    const padL = 62, padB = 52, padT = 38, padR = 28;
+    const w = cBar.width - padL - padR;
+    const h = cBar.height - padT - padB;
+
+    ctx.font = '10px monospace';
+    ctx.textAlign = 'right';
+    for (let i = 0; i <= 5; i++) {
+      const y = padT + (h / 5) * i;
+      const tickVal = yTop * (1 - i / 5);
+      ctx.strokeStyle = '#243856';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + w, y); ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText(tickVal.toFixed(1), padL - 8, y + 3);
+    }
+
+    ctx.strokeStyle = '#7c96bd';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + h); ctx.lineTo(padL + w, padT + h);
+    ctx.stroke();
+
+    ctx.fillStyle = '#edf4ff';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`Distribusi ${meta.colY} per Percobaan (${meta.label})`, padL + w / 2, 20);
+
+    ctx.fillStyle = '#a7b7d0';
+    ctx.font = '11px sans-serif';
+    ctx.fillText(`Percobaan (${meta.colX})`, padL + w / 2, cBar.height - 10);
+
+    ctx.save();
+    ctx.translate(16, padT + h / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText(meta.colY, 0, 0);
+    ctx.restore();
+
+    const slotW = w / points.length;
+    const barW = Math.min(48, slotW * 0.56);
+
+    points.forEach((p, idx) => {
+      const bx = padL + (idx + 0.5) * slotW - barW / 2;
+      const bh = (p.rawY / yTop) * h;
+      const by = padT + h - bh;
+
+      ctx.fillStyle = (p.rawY === maxY && points.length > 1) ? '#8af0bf' : '#3b82f6';
+      ctx.fillRect(bx, by, barW, bh);
+
+      ctx.fillStyle = '#edf4ff';
+      ctx.font = 'bold 10px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(p.rawY, bx + barW / 2, by - 6);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px monospace';
+      ctx.fillText(p.shortLabel || ('#' + p.no), bx + barW / 2, padT + h + 16);
+    });
+  }
+
+  const sourceLabel = isUserRecord
+    ? `Buku Data Pengamatan Pengguna (${points.length} titik data tercatat)`
+    : `Dataset Referensi Teoretis (${points.length} titik simulasi)`;
+
+  document.getElementById('chart1Caption').innerHTML = `
+    <strong>Keterangan Grafik Garis:</strong><br>
+    • <strong>Sumbu X:</strong> ${meta.colX}<br>
+    • <strong>Sumbu Y:</strong> ${meta.colY}<br>
+    • <strong>Sumber Data:</strong> ${sourceLabel} — ${meta.formula}.
+  `;
+
+  document.getElementById('chart2Caption').innerHTML = `
+    <strong>Ringkasan Kuantitatif (${meta.label}):</strong><br>
+    • <strong>Jumlah Sampel:</strong> ${points.length} percobaan<br>
+    • <strong>Nilai Terendah:</strong> ${minY} ${meta.unitY} &nbsp;|&nbsp; <strong>Nilai Tertinggi (Batang Hijau):</strong> ${maxY} ${meta.unitY}<br>
+    • <strong>Catatan:</strong> Ubah parameter di halaman simulasi dan klik <em>Catat ke Buku Data</em> untuk menambah titik baru.
+  `;
+}
+
+// --- Feedback & AI Log Handlers ---
+function submitFeedback(e) {
+  e.preventDefault();
+  playBeep(780, 0.12);
+  const name = document.getElementById('fbName').value.trim();
+  const mod = document.getElementById('fbModule').value;
+  const msg = document.getElementById('fbMessage').value.trim();
+
+  const emptyMsg = document.getElementById('emptyFeedbackMsg');
+  if (emptyMsg) emptyMsg.remove();
+
+  const list = document.getElementById('feedbackList');
+  const item = document.createElement('div');
+  item.className = 'callout';
+  item.innerHTML = `<strong>${name}</strong> — <em>${mod}</em><br><span style="color:#d7e7ff;font-size:12px;">"${msg}"</span>`;
+  list.prepend(item);
+
+  const status = document.getElementById('fbStatus');
+  status.textContent = '✓ Terima kasih! Feedback Anda telah berhasil dicatat.';
+  status.style.display = 'block';
+  e.target.reset();
+}
+
+function downloadAILog() {
+  const logText = `LAMPIRAN LOG AI — PROYEK WEBSITE PHYSLAB INTERACTIVE (KELOMPOK 9)
+===================================================================
+1. Prompt 1 (Perancangan UI & Simulasi Dasar):
+   "Buatkan laboratorium fisika virtual standalone berbasis HTML, CSS, dan JavaScript dengan tema gelap yang memuat 8 modul eksperimen dan tabel pencatatan data CSV."
+   Hasil: Kerangka antarmuka responsif, 8 modul eksperimen SVG/Canvas, Web Audio, dan ekspor CSV.
+
+2. Prompt 2 (Skrip Scraping & Pembersihan Data):
+   "Buatkan skrip Python untuk mengambil data suhu dan tekanan atmosfer Jakarta dari Open-Meteo API, menghitung indeks bias udara dengan persamaan Edlen, dan menyimpannya ke CSV."
+   Hasil: Skrip Python berbasis requests, pandas, dan matplotlib untuk pengolahan dataset.
+
+3. Prompt 3 (Struktur Multi-Halaman & Kelengkapan UAS):
+   "Tambahkan halaman sesuai checklist proyek UAS: tujuan website dan sasaran pembaca di halaman utama, halaman data & Python, dashboard grafik, artikel populer dengan rujukan, halaman tentang kami dengan peran anggota, kontak feedback, serta halaman Log AI."
+   Hasil: Navigasi 6 halaman lengkap, buku data terpisah per simulasi, serta dashboard grafik interaktif sesuai data pengamatan pengguna.
+`;
+  const blob = new Blob([logText], { type: 'text/plain;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Lampiran-Log-AI-PhysLab.txt';
   a.click();
 }
 
