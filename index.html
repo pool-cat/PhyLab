@@ -6,11 +6,36 @@
 <title>PhysLab Interactive — Laboratorium Fisika Virtual & Analisis Data</title>
 
 <!-- ========================================================================= -->
-<!-- BAGIAN 1: PENGATURAN WARNA & TEMA (MODE GELAP & MODE TERANG)              -->
-<!-- Edit kode warna di dalam :root (Mode Gelap) atau body.light-mode (Terang) -->
+<!-- BAGIAN 1: PENGATURAN FONT & PALET WARNA (MODE GELAP & MODE TERANG)        -->
+<!-- Edit jenis huruf (font) dan warna pada bagian ini                         -->
 <!-- ========================================================================= -->
 <style>
+/* --- OPSIONAL: JIKA INGIN MENYERTAKAN FILE FONT LOKAL (.ttf / .otf) --- */
+/* Letakkan file font di folder yang sama dengan file HTML ini jika ingin     */
+/* web tetap memakai font asli saat dibuka di HP atau laptop lain:           */
+@font-face {
+  font-family: 'Britannic Bold Custom';
+  src: local('Britannic Bold'), local('Britannic'), url('BritannicBold.ttf') format('truetype');
+  font-weight: bold;
+}
+@font-face {
+  font-family: 'Bahnschrift SemiConden Custom';
+  src: local('Bahnschrift SemiBold SemiCondensed'), local('Bahnschrift SemiBold'), local('Bahnschrift'), url('bahnschrift.ttf') format('truetype');
+  font-weight: 600;
+  font-stretch: semi-condensed;
+}
+@font-face {
+  font-family: 'Dreaming Outloud Pro Custom';
+  src: local('Dreaming Outloud Pro'), local('DreamingOutloudPro-Regular'), url('DreamingOutloudPro.otf') format('opentype'), url('DreamingOutloudPro.ttf') format('truetype');
+}
+
 :root {
+  /* --- PENGATURAN 3 JENIS FONT UTAMA WEBSITE --- */
+  --font-judul: 'Britannic Bold', 'Britannic Bold Custom', 'Britannic', Impact, Georgia, serif;
+  --font-subjudul: 'Bahnschrift SemiBold SemiCondensed', 'Bahnschrift SemiConden Custom', 'Bahnschrift', 'Arial Narrow', sans-serif;
+  --font-teks: 'Dreaming Outloud Pro', 'Dreaming Outloud Pro Custom', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+  --font-kode: 'Consolas', 'Courier New', monospace;
+
   /* --- PALET WARNA DEFAULT: MODE GELAP (DARK MODE) --- */
   --bg: #070b14;
   --bg-grad: radial-gradient(circle at 20% 0%, #0f1b33 0%, #070b14 55%);
@@ -65,20 +90,44 @@ body.light-mode {
 }
 
 /* ========================================================================= */
-/* BAGIAN 2: TATA LETAK DASAR, TOMBOL, DAN HEADER                            */
+/* BAGIAN 2: PENERAPAN FONT PADA JUDUL, SUBJUDUL, & TEKS                     */
 /* ========================================================================= */
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* 1. TEKS UTAMA -> Menggunakan "Dreaming Outloud Pro" */
+body, p, td, li, input, select, textarea, .callout, .metric-box .label {
+  font-family: var(--font-teks);
+}
+
+/* 2. JUDUL UTAMA -> Menggunakan "Britannic Bold" */
+h1, h2, .brand h1, .hero-banner h2, .intro h2 {
+  font-family: var(--font-judul);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* 3. SUBJUDUL & LABEL NAVIGASI -> Menggunakan "Bahnschrift SemiBold SemiConden" */
+h3, h4, th, button, .eyebrow, .nav-tab, .mod-btn, .catalog-tag, .team-role, .badge-ok, .field-top label, .dashboard-toolbar label, .brand p {
+  font-family: var(--font-subjudul);
+  font-weight: 600;
+  font-stretch: semi-condensed;
+}
+
+/* 4. KODE & ANGKA PRESISI -> Tetap Monospace agar sejajar rapi */
+code, pre, .code-block, .scraper-log, .val, .catalog-formula, .team-nim {
+  font-family: var(--font-kode);
+}
+
 body {
   background: var(--bg-grad);
   background-color: var(--bg);
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   color: var(--text);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   transition: background 0.25s ease, color 0.25s ease;
 }
-button, input, select, textarea { font: inherit; }
+
 button {
   cursor: pointer;
   border: 1px solid var(--line);
@@ -86,8 +135,7 @@ button {
   padding: 8px 14px;
   color: var(--text);
   background: var(--surface-alt);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 13.5px;
   transition: all .16s ease;
   display: inline-flex;
   align-items: center;
@@ -115,7 +163,9 @@ button.success {
 }
 button:disabled { opacity: 0.42; cursor: not-allowed; }
 
-/* Header & Navigasi Atas */
+/* ========================================================================= */
+/* BAGIAN 3: HEADER, NAVIGASI ATAS, & HERO BERANDA                           */
+/* ========================================================================= */
 header {
   border-bottom: 1px solid var(--line);
   background: var(--header-bg);
@@ -142,9 +192,10 @@ header {
   color: var(--accent-hover);
   font-size: 20px;
   font-weight: 900;
+  font-family: var(--font-judul);
 }
-.brand h1 { font-size: 18px; margin: 0; font-weight: 800; letter-spacing: -0.3px; color: var(--text); }
-.brand p { font-size: 11px; color: var(--muted); margin: 2px 0 0; }
+.brand h1 { font-size: 20px; margin: 0; color: var(--text); }
+.brand p { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
 
 .page-nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .nav-tab {
@@ -154,8 +205,7 @@ header {
   border-radius: 7px 7px 0 0;
   color: var(--muted);
   padding: 8px 11px;
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 13px;
 }
 .nav-tab:hover { color: var(--text); background: var(--accent-soft); }
 .nav-tab.active {
@@ -165,9 +215,6 @@ header {
   font-weight: 700;
 }
 
-/* ========================================================================= */
-/* BAGIAN 3: KONTEN UTAMA, HERO BERANDA, KARTU INFORMASI & KATALOG MODUL     */
-/* ========================================================================= */
 main {
   flex: 1;
   width: 100%;
@@ -194,13 +241,11 @@ main {
   box-shadow: var(--shadow);
 }
 .hero-banner h2 {
-  font-size: clamp(24px, 3.4vw, 36px);
-  font-weight: 800;
+  font-size: clamp(26px, 3.6vw, 38px);
   line-height: 1.2;
-  letter-spacing: -0.5px;
   margin: 8px 0 12px;
 }
-.hero-banner p { color: var(--muted); font-size: 14px; max-width: 680px; line-height: 1.65; }
+.hero-banner p { color: var(--muted); font-size: 14.5px; max-width: 680px; line-height: 1.65; }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 
 .intro {
@@ -212,10 +257,13 @@ main {
   border-bottom: 1px solid var(--line);
   padding-bottom: 14px;
 }
-.eyebrow { color: var(--accent-hover); font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
-.intro h2 { font-size: clamp(20px, 2.8vw, 28px); margin: 4px 0; font-weight: 800; letter-spacing: -0.4px; }
-.intro p { color: var(--muted); font-size: 13px; max-width: 720px; line-height: 1.6; }
+.eyebrow { color: var(--accent-hover); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
+.intro h2 { font-size: clamp(22px, 3vw, 30px); margin: 4px 0; }
+.intro p { color: var(--muted); font-size: 13.5px; max-width: 720px; line-height: 1.6; }
 
+/* ========================================================================= */
+/* BAGIAN 4: KARTU INFORMASI, KATALOG MODUL, SIMULASI, & TABEL               */
+/* ========================================================================= */
 .info-grid-3 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -231,11 +279,11 @@ main {
   flex-direction: column;
   gap: 8px;
 }
-.info-card h4 { color: var(--accent-hover); font-size: 14px; display: flex; align-items: center; gap: 8px; }
-.info-card p { color: var(--muted); font-size: 13px; line-height: 1.65; }
+.info-card h4 { color: var(--accent-hover); font-size: 15.5px; display: flex; align-items: center; gap: 8px; }
+.info-card p { color: var(--muted); font-size: 13.5px; line-height: 1.65; }
 
 .section-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-.section-heading h3 { font-size: 18px; font-weight: 800; color: var(--text); }
+.section-heading h3 { font-size: 20px; color: var(--text); }
 
 .module-catalog-grid {
   display: grid;
@@ -268,18 +316,16 @@ main {
   font-size: 21px;
 }
 .catalog-tag {
-  font-size: 10.5px;
-  font-weight: 700;
+  font-size: 11.5px;
   color: var(--sky);
   background: rgba(56, 189, 248, 0.12);
   border: 1px solid rgba(56, 189, 248, 0.25);
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 99px;
 }
-.catalog-card h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
-.catalog-card p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.catalog-card h4 { font-size: 16.5px; color: var(--text); margin-bottom: 5px; }
+.catalog-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
 .catalog-formula {
-  font-family: monospace;
   font-size: 11.5px;
   color: var(--accent-hover);
   background: var(--surface-alt);
@@ -288,9 +334,6 @@ main {
   border: 1px solid var(--line);
 }
 
-/* ========================================================================= */
-/* BAGIAN 4: RUANG SIMULASI, PANEL PARAMETER, TABEL DATA, & GRAFIK           */
-/* ========================================================================= */
 .sim-module-bar {
   display: flex;
   gap: 8px;
@@ -306,8 +349,7 @@ main {
   border-radius: 9px;
   padding: 7px 12px;
   color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 13px;
 }
 .mod-btn:hover { color: var(--text); border-color: var(--accent); }
 .mod-btn.active {
@@ -339,7 +381,7 @@ main {
   align-items: center;
   gap: 10px;
 }
-.panel-head h3 { font-size: 13.5px; margin: 0; font-weight: 700; display: flex; align-items: center; gap: 8px; color: var(--text); }
+.panel-head h3 { font-size: 15px; margin: 0; display: flex; align-items: center; gap: 8px; color: var(--text); }
 
 .viewport {
   height: 390px;
@@ -363,9 +405,9 @@ main {
 .content { padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
 
 .field { display: flex; flex-direction: column; gap: 6px; }
-.field-top { display: flex; justify-content: space-between; font-size: 12.5px; }
-.field-top label { color: var(--text); font-weight: 600; }
-.field-top .val { color: var(--accent-hover); font-weight: 700; font-family: monospace; }
+.field-top { display: flex; justify-content: space-between; font-size: 13px; }
+.field-top label { color: var(--text); }
+.field-top .val { color: var(--accent-hover); font-weight: 700; }
 input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 select, input[type="text"], input[type="email"], input[type="number"], textarea {
   width: 100%;
@@ -374,7 +416,7 @@ select, input[type="text"], input[type="email"], input[type="number"], textarea 
   border-radius: 8px;
   padding: 8px 11px;
   color: var(--text);
-  font-size: 13px;
+  font-size: 13.5px;
 }
 textarea { resize: vertical; min-height: 90px; }
 
@@ -385,9 +427,9 @@ textarea { resize: vertical; min-height: 90px; }
   border-radius: 10px;
   padding: 11px 12px;
 }
-.metric-box .label { font-size: 11px; color: var(--muted); }
-.metric-box .num { font-size: 19px; font-weight: 800; color: var(--text); margin-top: 3px; }
-.metric-box .num span { font-size: 11px; color: var(--accent-hover); font-weight: 600; margin-left: 2px; }
+.metric-box .label { font-size: 11.5px; color: var(--muted); }
+.metric-box .num { font-size: 19px; font-weight: 800; color: var(--text); margin-top: 3px; font-family: var(--font-subjudul); }
+.metric-box .num span { font-size: 12px; color: var(--accent-hover); margin-left: 2px; }
 
 .callout {
   background: var(--surface-alt);
@@ -395,7 +437,7 @@ textarea { resize: vertical; min-height: 90px; }
   border-left: 3px solid var(--accent);
   border-radius: 9px;
   padding: 11px 13px;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.55;
   color: var(--text);
 }
@@ -404,23 +446,21 @@ pre.code-block {
   border: 1px solid var(--line-strong);
   border-radius: 10px;
   padding: 14px;
-  font-family: 'Consolas', 'Courier New', monospace;
   font-size: 12px;
   color: var(--code-text);
   overflow-x: auto;
   line-height: 1.5;
 }
 
-.article-body { line-height: 1.75; font-size: 14px; color: var(--text); display: flex; flex-direction: column; gap: 14px; }
-.article-body h4 { color: var(--accent-hover); font-size: 15.5px; margin-top: 6px; }
-.ref-list { padding-left: 20px; font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+.article-body { line-height: 1.75; font-size: 14.5px; color: var(--text); display: flex; flex-direction: column; gap: 14px; }
+.article-body h4 { color: var(--accent-hover); font-size: 16.5px; margin-top: 6px; }
+.ref-list { padding-left: 20px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
 
 .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 .team-card { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
 .team-role {
   display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 11.5px;
   color: var(--accent-hover);
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
@@ -428,20 +468,19 @@ pre.code-block {
   border-radius: 99px;
   margin-bottom: 8px;
 }
-.team-nim { font-family: monospace; font-size: 12px; color: var(--indigo); font-weight: 600; margin-bottom: 6px; display: block; }
+.team-nim { font-size: 12px; color: var(--indigo); font-weight: 600; margin-bottom: 6px; display: block; }
 
-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; }
-th { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.7px; background: var(--surface-alt); }
+th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.7px; background: var(--surface-alt); }
 
 .badge-ok {
-  font-size: 11px;
+  font-size: 11.5px;
   padding: 4px 10px;
   border-radius: 99px;
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
   color: var(--accent-hover);
-  font-weight: 600;
 }
 
 .dashboard-toolbar {
@@ -454,13 +493,12 @@ th { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-s
   border-radius: 12px;
   padding: 13px 16px;
 }
-.dashboard-toolbar label { font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.dashboard-toolbar label { font-size: 13px; color: var(--text); white-space: nowrap; }
 .dashboard-toolbar select { max-width: 280px; }
 
 .scraper-log {
   background: var(--code-bg);
   color: #34d399;
-  font-family: monospace;
   font-size: 11.5px;
   padding: 10px 12px;
   border-radius: 8px;
@@ -474,9 +512,10 @@ footer {
   text-align: center;
   padding: 18px;
   border-top: 1px solid var(--line);
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--muted);
   background: var(--surface);
+  font-family: var(--font-subjudul);
 }
 </style>
 </head>
@@ -484,7 +523,6 @@ footer {
 
 <!-- ========================================================================= -->
 <!-- BAGIAN 5: HEADER & NAVIGASI HALAMAN                                       -->
-<!-- Ubah nama website, subjudul, atau tombol navigasi di sini                 -->
 <!-- ========================================================================= -->
 <header>
   <div class="brand" onclick="switchPage('home', document.getElementById('tab-home'))">
@@ -495,7 +533,6 @@ footer {
     </div>
   </div>
 
-  <!-- Navigasi Utama (7 Halaman Terpisah) -->
   <nav class="page-nav" aria-label="Navigasi Halaman">
     <button class="nav-tab active" id="tab-home" onclick="switchPage('home', this)">🏠 Beranda</button>
     <button class="nav-tab" id="tab-sim" onclick="switchPage('sim', this)">🔬 Simulasi</button>
@@ -506,7 +543,6 @@ footer {
     <button class="nav-tab" id="tab-ailog" onclick="switchPage('ailog', this)">🤖 Log AI</button>
   </nav>
 
-  <!-- Tombol Pengaturan Tema (Gelap/Terang), Suara, & Unduh HTML -->
   <div style="display:flex;gap:8px;align-items:center;">
     <button id="themeToggle" onclick="toggleTheme()" title="Ganti Tema Gelap / Terang">☀️ Mode Terang</button>
     <button id="soundToggle" onclick="toggleSound()">🔊 Suara</button>
@@ -518,7 +554,6 @@ footer {
 
   <!-- ======================================================================= -->
   <!-- HALAMAN 1: BERANDA (DIBUKA PERTAMA KALI)                                -->
-  <!-- Berisi Judul, Latar Belakang, Tujuan, Sasaran Pembaca, & Katalog Modul  -->
   <!-- ======================================================================= -->
   <section id="page-home" class="page-section active">
     <div class="hero-banner">
@@ -535,7 +570,6 @@ footer {
       <div class="badge-ok">● 8 Modul Simulasi · Mode Gelap & Terang</div>
     </div>
 
-    <!-- Kartu Latar Belakang, Tujuan Website, & Sasaran Pembaca -->
     <div class="info-grid-3">
       <div class="info-card">
         <h4>📖 Latar Belakang</h4>
@@ -551,13 +585,12 @@ footer {
       </div>
     </div>
 
-    <!-- Katalog 8 Modul Simulasi Fisika -->
     <div class="section-heading">
       <div>
         <div class="eyebrow">KATALOG EKSPERIMEN VIRTUAL</div>
         <h3>Pilih Modul Simulasi Fisika</h3>
       </div>
-      <span style="font-size:12px;color:var(--muted);">Klik salah satu kartu modul untuk masuk ke ruang simulasi</span>
+      <span style="font-size:12.5px;color:var(--muted);">Klik salah satu kartu modul untuk masuk ke ruang simulasi</span>
     </div>
 
     <div class="module-catalog-grid">
@@ -636,7 +669,7 @@ footer {
   </section>
 
   <!-- ======================================================================= -->
-  <!-- HALAMAN 2: SIMULASI INTERAKTIF (TERPISAH DARI BERANDA)                  -->
+  <!-- HALAMAN 2: SIMULASI INTERAKTIF                                          -->
   <!-- ======================================================================= -->
   <section id="page-sim" class="page-section">
     <div class="intro">
@@ -648,7 +681,6 @@ footer {
       <button onclick="switchPage('home', document.getElementById('tab-home'))">← Kembali ke Beranda</button>
     </div>
 
-    <!-- Bilah Pemilih 8 Modul -->
     <div class="sim-module-bar" aria-label="Pilih Modul Simulasi">
       <button class="mod-btn active" data-mod="pendulum" onclick="switchModule('pendulum', this)">🪀 Bandul Sederhana</button>
       <button class="mod-btn" data-mod="projectile" onclick="switchModule('projectile', this)">🚀 Gerak Proyektil</button>
@@ -660,12 +692,11 @@ footer {
       <button class="mod-btn" data-mod="caliper" onclick="switchModule('caliper', this)">📏 Jangka Sorong</button>
     </div>
 
-    <!-- Area Utama Simulasi + Panel Kontrol -->
     <div class="layout">
       <div class="panel">
         <div class="panel-head">
           <h3 id="panelTitle">🪀 Bandul Sederhana — Harmonik Sederhana</h3>
-          <span id="subLabel" style="font-size:11px;color:var(--muted)">Mekanika Klasik</span>
+          <span id="subLabel" style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Mekanika Klasik</span>
         </div>
 
         <div class="viewport" id="viewport"></div>
@@ -689,7 +720,7 @@ footer {
         <div class="panel">
           <div class="panel-head">
             <h3 id="dataBookTitle">📋 Buku Data: Bandul Sederhana</h3>
-            <button onclick="clearData()" style="padding:4px 8px;font-size:11px;">Hapus</button>
+            <button onclick="clearData()" style="padding:4px 8px;font-size:12px;">Hapus</button>
           </div>
           <div style="max-height:195px;overflow-y:auto;">
             <table>
@@ -706,8 +737,8 @@ footer {
             </table>
           </div>
           <div style="padding:10px 14px;display:flex;gap:8px;border-top:1px solid var(--line);background:var(--surface-alt);">
-            <button onclick="exportCSV()" style="font-size:11.5px;">⬇ Unduh CSV</button>
-            <button onclick="printReport()" style="font-size:11.5px;">🖨 Cetak Laporan</button>
+            <button onclick="exportCSV()" style="font-size:12px;">⬇ Unduh CSV</button>
+            <button onclick="printReport()" style="font-size:12px;">🖨 Cetak Laporan</button>
           </div>
         </div>
       </div>
@@ -716,7 +747,6 @@ footer {
 
   <!-- ======================================================================= -->
   <!-- HALAMAN 3: WEB SCRAPING PRIMER & SKRIP PYTHON                           -->
-  <!-- Edit sumber target scraping, tabel hasil, dan kode Python di sini       -->
   <!-- ======================================================================= -->
   <section id="page-data" class="page-section">
     <div class="intro">
@@ -753,7 +783,7 @@ footer {
       <div class="panel">
         <div class="panel-head">
           <h3>🕷️ Hasil Ekstraksi Web Scraper (200 Baris Data Primer)</h3>
-          <span id="scrapeCountBadge" style="font-size:11px;color:var(--accent-hover);font-weight:700;">200 Baris Siap Ekspor</span>
+          <span id="scrapeCountBadge" style="font-size:12px;color:var(--accent-hover);font-family:var(--font-subjudul);">200 Baris Siap Ekspor</span>
         </div>
         <div class="content" style="padding-bottom:8px;">
           <div class="scraper-log" id="scraperLogBox">
@@ -778,18 +808,18 @@ footer {
           </table>
         </div>
         <div class="panel-controls">
-          <span style="font-size:11px;color:var(--muted);">Menampilkan 20 dari <strong>200 baris</strong> hasil scraping (unduh CSV untuk seluruh 200 baris).</span>
-          <button onclick="downloadScrapingDataset()" style="font-size:11.5px;">⬇ Unduh 200 Baris CSV</button>
+          <span style="font-size:12px;color:var(--muted);">Menampilkan 20 dari <strong>200 baris</strong> hasil scraping (unduh CSV untuk seluruh 200 baris).</span>
+          <button onclick="downloadScrapingDataset()" style="font-size:12px;">⬇ Unduh 200 Baris CSV</button>
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-head">
           <h3>🐍 Skrip Python (BeautifulSoup + Data Cleansing)</h3>
-          <button onclick="copyPythonCode()" style="padding:4px 10px;font-size:11px;">📋 Salin Kode</button>
+          <button onclick="copyPythonCode()" style="padding:4px 10px;font-size:12px;">📋 Salin Kode</button>
         </div>
         <div class="content">
-          <p style="font-size:12.5px;color:var(--muted);">Skrip Python untuk dijalankan di <strong>VS Code</strong> atau <strong>Google Colab</strong> menggunakan <code>requests</code> dan <code>BeautifulSoup</code> untuk mengekstrak HTML mentah, menerapkan jeda etis, membersihkan data (<em>data cleansing</em>), dan menyimpannya ke CSV:</p>
+          <p style="font-size:13px;color:var(--muted);">Skrip Python untuk dijalankan di <strong>VS Code</strong> atau <strong>Google Colab</strong> menggunakan <code>requests</code> dan <code>BeautifulSoup</code> untuk mengekstrak HTML mentah, menerapkan jeda etis, membersihkan data (<em>data cleansing</em>), dan menyimpannya ke CSV:</p>
           <pre class="code-block" id="pythonCodeBlock">import time
 import requests
 from bs4 import BeautifulSoup
@@ -907,7 +937,6 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
 
   <!-- ======================================================================= -->
   <!-- HALAMAN 5: ARTIKEL POPULER BERBASIS TEMUAN DATA & RUJUKAN                -->
-  <!-- Edit judul, isi artikel, dan daftar pustaka di bawah ini                -->
   <!-- ======================================================================= -->
   <section id="page-article" class="page-section">
     <div class="intro">
@@ -922,7 +951,7 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
       <article class="panel">
         <div class="panel-head">
           <h3>📝 Artikel 1: Mengapa Sudut 45° Menjadi Kunci Jangkauan Maksimum Proyektil?</h3>
-          <span style="font-size:11px;color:var(--muted)">Mekanika Klasik</span>
+          <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Mekanika Klasik</span>
         </div>
         <div class="content article-body">
           <p>Berdasarkan pengujian pada modul <strong>Gerak Proyektil</strong> dan grafik analisis pada Dashboard, lintasan benda yang ditembakkan dengan kecepatan awal tetap <em>v₀</em> = 24 m/s menghasilkan kurva jangkauan simetris terhadap sudut 45°. Pada sudut 15° dan 75°, jarak tempuh horizontal tercatat identik sebesar 29,36 meter, sedangkan pada sudut 45° jaraknya mencapai puncak 58,72 meter.</p>
@@ -939,7 +968,7 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
       <article class="panel">
         <div class="panel-head">
           <h3>📝 Artikel 2: Hubungan Kedalaman Hiposenter dan Getaran Tanah dari 200 Data BMKG</h3>
-          <span style="font-size:11px;color:var(--muted)">Geofisika & Kebencanaan</span>
+          <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Geofisika & Kebencanaan</span>
         </div>
         <div class="content article-body">
           <p>Dari hasil <em>web scraping</em> sebanyak <strong>200 baris catatan gempabumi</strong> pada portal terbuka BMKG menggunakan Python (<code>BeautifulSoup</code> & <code>Pandas</code>), ditemukan bahwa gempa bermagnitudo sedang (M 4,5–5,2) pada kedalaman dangkal (&lt; 20 km) menghasilkan percepatan tanah puncak (<em>Peak Ground Acceleration</em> / PGA) hingga 3 kali lebih besar dibandingkan gempa bermagnitudo sama pada kedalaman menengah (&gt; 80 km).</p>
@@ -957,7 +986,6 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
 
   <!-- ======================================================================= -->
   <!-- HALAMAN 6: TENTANG KAMI (PERAN ANGGOTA) & KONTAK FEEDBACK               -->
-  <!-- Edit nama anggota, NIM, peran, atau formulir kontak di sini             -->
   <!-- ======================================================================= -->
   <section id="page-about" class="page-section">
     <div class="intro">
@@ -971,39 +999,39 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
     <div class="panel">
       <div class="panel-head">
         <h3>👥 Pembagian Peran Anggota — Kelompok 9</h3>
-        <span style="font-size:11px;color:var(--muted)">Program Studi Fisika — Universitas Negeri Jakarta</span>
+        <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Program Studi Fisika — Universitas Negeri Jakarta</span>
       </div>
       <div class="content">
         <div class="team-grid">
           <div class="team-card">
             <span class="team-role">Ketua & Lead Developer</span>
-            <h4 style="font-size:15px;margin-bottom:2px;">Ikbal Hasani</h4>
+            <h4 style="font-size:16px;margin-bottom:2px;">Ikbal Hasani</h4>
             <span class="team-nim">NIM: 1306625091</span>
-            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Merancang arsitektur simulasi fisika interaktif (HTML5 Canvas/SVG & JavaScript), pemodelan persamaan fisis, serta integrasi ekspor data CSV.</p>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">Merancang arsitektur simulasi fisika interaktif (HTML5 Canvas/SVG & JavaScript), pemodelan persamaan fisis, serta integrasi ekspor data CSV.</p>
           </div>
           <div class="team-card">
             <span class="team-role">Web Scraper & Data Engineer</span>
-            <h4 style="font-size:15px;margin-bottom:2px;">Alifizwa Naksa</h4>
+            <h4 style="font-size:16px;margin-bottom:2px;">Alifizwa Naksa</h4>
             <span class="team-nim">NIM: 1306625097</span>
-            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Melakukan web scraping 200 baris data primer dengan BeautifulSoup & Python, pembersihan dataset dengan Pandas, serta penyusunan notebook Colab.</p>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">Melakukan web scraping 200 baris data primer dengan BeautifulSoup & Python, pembersihan dataset dengan Pandas, serta penyusunan notebook Colab.</p>
           </div>
           <div class="team-card">
             <span class="team-role">Visualisasi & Dashboard</span>
-            <h4 style="font-size:15px;margin-bottom:2px;">Nadya Tasya Ramadhani</h4>
+            <h4 style="font-size:16px;margin-bottom:2px;">Nadya Tasya Ramadhani</h4>
             <span class="team-nim">NIM: 1306625047</span>
-            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Mendesain visualisasi grafik interaktif pada Dashboard, kalibrasi skala pengukuran, serta pengujian fungsionalitas seluruh modul simulasi.</p>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">Mendesain visualisasi grafik interaktif pada Dashboard, kalibrasi skala pengukuran, serta pengujian fungsionalitas seluruh modul simulasi.</p>
           </div>
           <div class="team-card">
             <span class="team-role">Penulis Artikel Populer</span>
-            <h4 style="font-size:15px;margin-bottom:2px;">Anov Vanesa Joyce Siregar</h4>
+            <h4 style="font-size:16px;margin-bottom:2px;">Anov Vanesa Joyce Siregar</h4>
             <span class="team-nim">NIM: 1306625077</span>
-            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Menyusun narasi data (data storytelling) dalam bentuk artikel populer berbasis temuan eksperimen & scraping beserta kurasi rujukan ilmiah.</p>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">Menyusun narasi data (data storytelling) dalam bentuk artikel populer berbasis temuan eksperimen & scraping beserta kurasi rujukan ilmiah.</p>
           </div>
           <div class="team-card">
             <span class="team-role">Dokumentasi & Log AI</span>
-            <h4 style="font-size:15px;margin-bottom:2px;">Tania Putri Aurellia</h4>
+            <h4 style="font-size:16px;margin-bottom:2px;">Tania Putri Aurellia</h4>
             <span class="team-nim">NIM: 1306625095</span>
-            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Menyusun dokumentasi riwayat prompt Log AI, kepatuhan etika UU PDP No. 27 Tahun 2022, serta pengendalian mutu kelengkapan website.</p>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">Menyusun dokumentasi riwayat prompt Log AI, kepatuhan etika UU PDP No. 27 Tahun 2022, serta pengendalian mutu kelengkapan website.</p>
           </div>
         </div>
       </div>
@@ -1016,15 +1044,15 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
         </div>
         <form class="content" onsubmit="submitFeedback(event)">
           <div class="field">
-            <label style="font-size:12px;font-weight:600;">Nama Lengkap</label>
+            <label style="font-size:13px;font-family:var(--font-subjudul);">Nama Lengkap</label>
             <input type="text" id="fbName" placeholder="Masukkan nama Anda..." required>
           </div>
           <div class="field">
-            <label style="font-size:12px;font-weight:600;">Email / Instansi</label>
+            <label style="font-size:13px;font-family:var(--font-subjudul);">Email / Instansi</label>
             <input type="email" id="fbEmail" placeholder="nama@email.com" required>
           </div>
           <div class="field">
-            <label style="font-size:12px;font-weight:600;">Modul yang Dinilai</label>
+            <label style="font-size:13px;font-family:var(--font-subjudul);">Modul yang Dinilai</label>
             <select id="fbModule">
               <option value="Keseluruhan Website">Keseluruhan Website</option>
               <option value="Simulasi Bandul & Proyektil">Simulasi Bandul & Proyektil</option>
@@ -1033,11 +1061,11 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
             </select>
           </div>
           <div class="field">
-            <label style="font-size:12px;font-weight:600;">Saran, Masukan, atau Laporan Bug</label>
+            <label style="font-size:13px;font-family:var(--font-subjudul);">Saran, Masukan, atau Laporan Bug</label>
             <textarea id="fbMessage" placeholder="Tuliskan feedback Anda untuk pengembangan PhysLab..." required></textarea>
           </div>
           <button type="submit" class="primary" style="justify-content:center;">📨 Kirim Feedback</button>
-          <div id="fbStatus" style="font-size:12px;color:var(--accent-hover);font-weight:600;display:none;"></div>
+          <div id="fbStatus" style="font-size:13px;color:var(--accent-hover);font-weight:600;display:none;"></div>
         </form>
       </div>
 
@@ -1046,7 +1074,7 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
           <h3>💬 Riwayat Feedback Masuk</h3>
         </div>
         <div class="content" id="feedbackList">
-          <p id="emptyFeedbackMsg" style="text-align:center;color:var(--muted);font-size:12.5px;padding:32px 12px;">Belum ada feedback masuk. Silakan kirim masukan Anda melalui formulir di samping.</p>
+          <p id="emptyFeedbackMsg" style="text-align:center;color:var(--muted);font-size:13px;padding:32px 12px;">Belum ada feedback masuk. Silakan kirim masukan Anda melalui formulir di samping.</p>
         </div>
       </div>
     </div>
@@ -1068,7 +1096,7 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
     <div class="panel">
       <div class="panel-head">
         <h3>📜 Log Interaksi AI (Terverifikasi)</h3>
-        <span style="font-size:11px;color:var(--muted)">Model: Gemini AI Assistant</span>
+        <span style="font-size:12px;color:var(--muted);font-family:var(--font-subjudul);">Model: Gemini AI Assistant</span>
       </div>
       <div style="overflow-x:auto;">
         <table>
@@ -1101,9 +1129,9 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
             </tr>
             <tr>
               <td>4</td>
-              <td><strong>Pemisahan Beranda & Dua Mode Tema (Gelap/Terang)</strong></td>
-              <td><code>"Pisahkan halaman beranda dengan simulasi, serta buat 2 mode gelap dan terang dengan pembatas dan penjelasan pada setiap bagian agar mudah diedit."</code></td>
-              <td>Menambahkan sakelar pengalih Mode Gelap dan Mode Terang yang otomatis memperbarui warna UI, kanvas simulasi, serta grafik Dashboard, lengkap dengan komentar pembatas struktur kode.</td>
+              <td><strong>Kustomisasi Tipografi & Mode Gelap/Terang</strong></td>
+              <td><code>"Ganti font judul menjadi Britannic Bold, subjudul menjadi Bahnschrift SemiBold SemiConden, dan teks menjadi Dreaming Outloud Pro dengan 2 mode gelap dan terang."</code></td>
+              <td>Menerapkan hierarki tipografi kustom pada seluruh elemen judul, subjudul, dan paragraf teks yang mendukung mode gelap serta mode terang.</td>
             </tr>
           </tbody>
         </table>
@@ -1119,12 +1147,6 @@ print(f"Scraping selesai: {len(df)} baris data bersih tersimpan.")</pre>
 
 <!-- ========================================================================= -->
 <!-- BAGIAN 6: LOGIKA JAVASCRIPT                                               -->
-<!-- Terbagi menjadi:                                                          -->
-<!--   6A. Kontrol Tema (Gelap/Terang), Suara, & Navigasi Halaman              -->
-<!--   6B. Generator & Ekspor Data Web Scraping (200 Baris)                    -->
-<!--   6C. Buku Data Pengamatan per Modul & Grafik Dashboard                   -->
-<!--   6D. Formulir Feedback & Unduh Log AI                                    -->
-<!--   6E. Mesin Fisika & Gambar SVG/Canvas 8 Modul Simulasi                   -->
 <!-- ========================================================================= -->
 <script>
 /* ------------------------------------------------------------------------- */
@@ -1141,7 +1163,6 @@ function toggleTheme() {
   btn.textContent = isLightMode ? '🌙 Mode Gelap' : '☀️ Mode Terang';
   playBeep(620, 0.06);
 
-  // Perbarui warna SVG/Canvas simulasi dan grafik agar sesuai dengan mode tema aktif
   initModuleUI();
   if (document.getElementById('page-dashboard').classList.contains('active')) {
     renderDashboardCharts();
@@ -1235,11 +1256,11 @@ function populateScrapedTable() {
   tbody.innerHTML = preview.map(d => `
     <tr>
       <td>${d.no}</td>
-      <td style="font-family:monospace;font-size:11.5px;">${d.waktu}</td>
-      <td style="color:var(--muted);font-size:11.5px;">${d.koordinat}</td>
+      <td style="font-family:var(--font-kode);font-size:11.5px;">${d.waktu}</td>
+      <td style="color:var(--muted);font-size:12px;">${d.koordinat}</td>
       <td style="color:var(--amber);font-weight:700;">M ${d.mag.toFixed(1)}</td>
       <td>${d.depth} km</td>
-      <td style="color:var(--accent-hover);font-weight:700;font-family:monospace;">${d.pga.toFixed(2)} gal</td>
+      <td style="color:var(--accent-hover);font-weight:700;font-family:var(--font-kode);">${d.pga.toFixed(2)} gal</td>
     </tr>
   `).join('');
 }
@@ -1470,11 +1491,10 @@ function downloadSelf() {
   const blob = new Blob([html], { type: 'text/html;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'physlab-dual-theme.html';
+  a.download = 'physlab-custom-fonts.html';
   a.click();
 }
 
-// --- Grafik Dashboard Responsif terhadap Mode Gelap & Mode Terang ---
 function drawEmptyCanvasState(canvas, message) {
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1486,11 +1506,11 @@ function drawEmptyCanvasState(canvas, message) {
   ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
   ctx.setLineDash([]);
   ctx.fillStyle = isLightMode ? '#182230' : '#e2e8f0';
-  ctx.font = 'bold 13px sans-serif';
+  ctx.font = 'bold 14px "Britannic Bold", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(message, canvas.width / 2, canvas.height / 2 - 8);
   ctx.fillStyle = isLightMode ? '#059669' : '#34d399';
-  ctx.font = '11.5px sans-serif';
+  ctx.font = '12px "Dreaming Outloud Pro", sans-serif';
   ctx.fillText('Buka tab Simulasi lalu klik "＋ Catat ke Buku Data"', canvas.width / 2, canvas.height / 2 + 16);
 }
 
@@ -1558,7 +1578,7 @@ function renderDashboardCharts() {
     const w = cLine.width - padL - padR;
     const h = cLine.height - padT - padB;
 
-    ctx.font = '10px monospace';
+    ctx.font = '10px Consolas, monospace';
     ctx.textAlign = 'right';
     for (let i = 0; i <= 5; i++) {
       const y = padT + (h / 5) * i;
@@ -1577,12 +1597,12 @@ function renderDashboardCharts() {
     ctx.stroke();
 
     ctx.fillStyle = textCol;
-    ctx.font = 'bold 12px sans-serif';
+    ctx.font = '600 13px "Bahnschrift SemiBold SemiCondensed", "Bahnschrift", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(`Kurva ${meta.colY} terhadap ${meta.colX}`, padL + w / 2, 20);
 
     ctx.fillStyle = mutedCol;
-    ctx.font = '11px sans-serif';
+    ctx.font = '11.5px "Dreaming Outloud Pro", sans-serif';
     ctx.fillText(`${meta.colX} (Urutan Sampel)`, padL + w / 2, cLine.height - 10);
 
     ctx.save();
@@ -1612,12 +1632,12 @@ function renderDashboardCharts() {
       ctx.stroke();
 
       ctx.fillStyle = textCol;
-      ctx.font = 'bold 10px monospace';
+      ctx.font = 'bold 10px Consolas, monospace';
       ctx.textAlign = 'center';
       ctx.fillText(c.p.rawY, c.px, c.py - 10);
 
       ctx.fillStyle = mutedCol;
-      ctx.font = '10px monospace';
+      ctx.font = '10px Consolas, monospace';
       ctx.fillText(c.p.shortLabel || ('#' + c.p.no), c.px, padT + h + 16);
     });
   }
@@ -1633,7 +1653,7 @@ function renderDashboardCharts() {
     const w = cBar.width - padL - padR;
     const h = cBar.height - padT - padB;
 
-    ctx.font = '10px monospace';
+    ctx.font = '10px Consolas, monospace';
     ctx.textAlign = 'right';
     for (let i = 0; i <= 5; i++) {
       const y = padT + (h / 5) * i;
@@ -1652,12 +1672,12 @@ function renderDashboardCharts() {
     ctx.stroke();
 
     ctx.fillStyle = textCol;
-    ctx.font = 'bold 12px sans-serif';
+    ctx.font = '600 13px "Bahnschrift SemiBold SemiCondensed", "Bahnschrift", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(`Distribusi ${meta.colY} (${meta.label})`, padL + w / 2, 20);
 
     ctx.fillStyle = mutedCol;
-    ctx.font = '11px sans-serif';
+    ctx.font = '11.5px "Dreaming Outloud Pro", sans-serif';
     ctx.fillText(`Sampel (${meta.colX})`, padL + w / 2, cBar.height - 10);
 
     ctx.save();
@@ -1678,12 +1698,12 @@ function renderDashboardCharts() {
       ctx.fillRect(bx, by, barW, bh);
 
       ctx.fillStyle = textCol;
-      ctx.font = 'bold 10px monospace';
+      ctx.font = 'bold 10px Consolas, monospace';
       ctx.textAlign = 'center';
       ctx.fillText(p.rawY, bx + barW / 2, by - 6);
 
       ctx.fillStyle = mutedCol;
-      ctx.font = '10px monospace';
+      ctx.font = '10px Consolas, monospace';
       ctx.fillText(p.shortLabel || ('#' + p.no), bx + barW / 2, padT + h + 16);
     });
   }
@@ -1715,7 +1735,7 @@ function submitFeedback(e) {
   const list = document.getElementById('feedbackList');
   const item = document.createElement('div');
   item.className = 'callout';
-  item.innerHTML = `<strong>${name}</strong> — <em>${mod}</em><br><span style="color:var(--muted);font-size:12px;">"${msg}"</span>`;
+  item.innerHTML = `<strong>${name}</strong> — <em>${mod}</em><br><span style="color:var(--muted);font-size:12.5px;">"${msg}"</span>`;
   list.prepend(item);
 
   const status = document.getElementById('fbStatus');
@@ -1730,7 +1750,7 @@ function downloadAILog() {
 1. Prompt 1: Perancangan UI & 8 Modul Simulasi Fisika Interaktif.
 2. Prompt 2: Web Scraping 200 Baris Data Primer BMKG dengan BeautifulSoup & Python.
 3. Prompt 3: Pemisahan Halaman Beranda, Buku Data per Simulasi, & Dashboard Grafik.
-4. Prompt 4: Dukungan 2 Mode Tema (Gelap & Terang) serta Pembatas Komentar Kode.
+4. Prompt 4: Kustomisasi Font (Britannic Bold, Bahnschrift SemiBold SemiConden, Dreaming Outloud Pro) & Mode Gelap/Terang.
 `;
   const blob = new Blob([logText], { type: 'text/plain;charset=utf-8;' });
   const a = document.createElement('a');
@@ -1771,7 +1791,6 @@ function initModuleUI() {
   const title = document.getElementById('panelTitle');
   const sub = document.getElementById('subLabel');
 
-  // Palet warna dinamis untuk gambar SVG di dalam kanvas simulasi
   const cText = isLightMode ? '#182230' : '#f1f5f9';
   const cMuted = isLightMode ? '#5a6577' : '#94a3b8';
   const cStroke = isLightMode ? '#475569' : '#cbd5e1';
@@ -1944,7 +1963,7 @@ function initModuleUI() {
         <input type="range" min="5" max="80" step="1" value="${optics.theta1}" oninput="optics.theta1=parseInt(this.value);document.getElementById('optAVal').textContent=optics.theta1+'°';updateOptics();">
       </div>
       <div class="field">
-        <label style="font-size:12px;font-weight:600;margin-bottom:4px;display:block;">Pilih Medium 2:</label>
+        <label style="font-size:13px;font-family:var(--font-subjudul);margin-bottom:4px;display:block;">Pilih Medium 2:</label>
         <select onchange="optics.n2=parseFloat(this.value);updateOptics();">
           <option value="1.33" ${optics.n2===1.33?'selected':''}>Air (n = 1.33)</option>
           <option value="1.52" ${optics.n2===1.52?'selected':''}>Kaca (n = 1.52)</option>
@@ -2280,7 +2299,6 @@ function onReset() {
   }
 }
 
-// Inisialisasi Awal
 populateScrapedTable();
 initModuleUI();
 renderTable();
